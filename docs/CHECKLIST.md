@@ -54,7 +54,7 @@ Markdown only.
 | Applying design/architectural patterns | ✅ | §10.7. |
 | Testing | ✅ | 40 of 40 case rows executed and recorded; the browser-run subset is captured on video in [demo/](demo/README.md). |
 | UML diagrams (draw.io / StarUML) | ✅ | `.drawio` editable pages **and** PlantUML sources + SVG/PNG. |
-| Git / GitHub version control | ❌ | **No commit and no remote yet.** `git status` shows the Settings and language code (`SettingsController.php`, `LanguageController.php`, `app/Lang/`, `app/Views/settings/`, `app/Views/partials/map-links.php`, `app/Models/Preference.php`, `app/Models/SavedSearch.php`, migration 006), the diagnostics layer (`app/Core/Diagnostics.php`, `partials/setup-error.php`, `tools/doctor.php`) and screenshots 16–21 as **untracked**, and most staged paths modified again since staging — commit history is the evidence of individual contribution. |
+| Git / GitHub version control | 🟡 | A local baseline commit now exists (`a57f4e5`, 199 files) and the worktree is clean. No GitHub remote is configured, so the push is pending. Individual contribution evidence still requires future commits by the respective team members. |
 | Own work only (plagiarism fails the course) | ✅ | Diagrams generated from this project's own `design.md`; code written against the audited implementation. Keep third-party code out. |
 
 ---
@@ -67,9 +67,9 @@ Markdown only.
    editable draft from these files. Nothing else in the checklist moves until the report format is
    decided, because items 4 and 6 have to land *inside* that document.
 2. **Member names and roles** in both tables (5 minutes, unblocks the "role of each member" rule).
-3. **Commit and push** to a private GitHub repo (identity + repo creation are yours to do) — the
-   Settings/language/diagnostics files listed above are not even staged yet, and the 8.8 MB of WebM
-   is well under GitHub's limit.
+3. **Push to GitHub** — create a private repository, configure it as the remote, and push the
+   existing `main` branch. The local baseline commit is already in place; use each contributor's
+   own account for future commits to preserve individual contribution evidence.
 4. **A URL the teammates and supervisor can open** (asked for; not a sheet item). You chose a hosted
    URL over "install XAMPP yourself", and that is the only route here that needs no PHP or MySQL on
    their machine — but it needs a host account, which only you can create. The repo already documents
