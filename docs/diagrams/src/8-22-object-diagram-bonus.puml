@@ -1,0 +1,71 @@
+@startuml
+title Object diagram — instances alive while POST action=interest is served
+skinparam objectBorderColor #426A83
+
+object "index.php\n(front controller)" as FC {
+  action = "interest"
+  routes = 25 entries
+}
+object "ListingController\n:lc1" as LC {
+  ROOM_TYPES = private | shared | studio
+  CURRENCIES = EGP | EUR | USD
+}
+object "Listing\n(static data-access class)" as LM
+object "Database\n(static)" as DBS
+object "PDO\n:pdo1" as PDO {
+  dsn = mysql:host=127.0.0.1;port=3306;dbname=pg_accommodation
+  ERRMODE = EXCEPTION
+  EMULATE_PREPARES = false
+}
+object "PDOStatement\n:st41" as INS {
+  sql = INSERT IGNORE INTO interests …
+  params = [102, 204]
+  rowCount = 1
+}
+object "PDOStatement\n:st42" as CHK {
+  sql = SELECT 1 FROM interests WHERE …
+  params = [204, 102]
+  fetchColumn = 1
+}
+object "$_SESSION" as SESS {
+  user = id 102, name "Sara", role "user"
+  csrf_token = "9c1f…e7"
+  flash = success: "Your interest has been recorded…"
+}
+object "listings row\n:204" as L {
+  owner_id = 101
+  status = "available"
+  price = 3500.00
+  currency = "EGP"
+  room_type = "private"
+}
+object "interests row\n:77" as I {
+  listing_id = 204
+  user_id = 102
+  created_at = "2026-10-29 18:42:11"
+}
+object "users row\n:101 (owner)" as OWNER {
+  name = "Omar"
+  phone = "+20 100 000 0000"
+  status = "active"
+}
+
+FC --> LC : 1 dispatch lc1.interest()
+LC --> SESS : 2 require_login()\nverify_csrf()
+LC --> LM : 3 Listing::addInterest(204, 102)
+LM --> DBS : 4 Database::connection()
+DBS --> PDO : 5 returns the one\nrequest-cached instance
+PDO --> INS : 6 prepare + execute
+PDO --> CHK : 7 prepare + execute
+INS --> I : 8 creates
+CHK --> I : 9 confirms existence
+LM ..> L : 10 status guard\n(INSERT … SELECT … WHERE status='available')
+L --> OWNER : 11 owner_id
+LC --> SESS : 12 writes flash, then 303 redirect
+note bottom of SESS
+  No new instance graph is kept between
+  requests: PHP rebuilds these objects per
+  request, so the diagram is a snapshot of a
+  single request, not a persistent object net.
+end note
+@enduml

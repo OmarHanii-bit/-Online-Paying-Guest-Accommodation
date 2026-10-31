@@ -1,0 +1,23 @@
+@startuml
+actor Visitor
+participant "PG Accommodation System" as System
+database MySQL
+Visitor -> System: POST register(name, email, phone, password, csrfToken)
+System -> System: Verify CSRF token and validate field lengths/formats
+System -> MySQL: Select account by email (uniqueness check)
+alt email free
+  System -> MySQL: Insert user with password hash
+  System --> Visitor: 303 redirect to log-in page with success flash
+else email taken (SQL 23000)
+  System --> Visitor: Re-render form: "An account with that email already exists."
+end
+Visitor -> System: POST login(email, password, csrfToken)
+System -> MySQL: Select user row by email
+System -> System: password_verify() and status = active check
+alt credentials valid
+  System -> System: session_regenerate_id(true); store identity in session
+  System --> Visitor: 303 redirect to search page
+else invalid or blocked
+  System --> Visitor: Re-render form with generic refusal
+end
+@enduml

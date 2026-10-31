@@ -1,0 +1,118 @@
+[
+  {
+    "file": "1-01-use-case-diagram.puml",
+    "section": "1 Use-case diagram"
+  },
+  {
+    "file": "2-1-02-expressing-interest.puml",
+    "section": "2.1 Expressing interest"
+  },
+  {
+    "file": "2-2-03-register-then-log-in.puml",
+    "section": "2.2 Register, then log in"
+  },
+  {
+    "file": "2-3-04-publish-or-edit-a-listing-with-photos.puml",
+    "section": "2.3 Publish or edit a listing with photos"
+  },
+  {
+    "file": "2-4-05-search-available-listings.puml",
+    "section": "2.4 Search available listings"
+  },
+  {
+    "file": "2-5-06-administrator-moderation.puml",
+    "section": "2.5 Administrator moderation"
+  },
+  {
+    "file": "2-6-07-swimlane-view-the-seeker-s-end-to-end-path.puml",
+    "section": "2.6 Swimlane view — the seeker's end-to-end path"
+  },
+  {
+    "file": "3-1-08-system-sequence-diagram-search-listing.puml",
+    "section": "3.1 System sequence diagram — search listing"
+  },
+  {
+    "file": "3-2-09-system-sequence-diagram-view-and-submit-li.puml",
+    "section": "3.2 System sequence diagram — view and submit listing ratings"
+  },
+  {
+    "file": "3-3-10-detailed-sequence-publish-listing-with-pho.puml",
+    "section": "3.3 Detailed sequence — publish listing with photos"
+  },
+  {
+    "file": "3-4-11-system-sequence-diagram-register-and-log-i.puml",
+    "section": "3.4 System sequence diagram — register and log in"
+  },
+  {
+    "file": "3-5-12-system-sequence-diagram-express-interest-a.puml",
+    "section": "3.5 System sequence diagram — express interest and reveal contact"
+  },
+  {
+    "file": "3-6-13-system-sequence-diagram-owner-changes-list.puml",
+    "section": "3.6 System sequence diagram — owner changes listing status"
+  },
+  {
+    "file": "3-7-14-system-sequence-diagram-administrator-mode.puml",
+    "section": "3.7 System sequence diagram — administrator moderates users"
+  },
+  {
+    "file": "3-8-15-detailed-sequence-profile-and-password-mai.puml",
+    "section": "3.8 Detailed sequence — profile and password maintenance"
+  },
+  {
+    "file": "3-9-16-combined-fragment-coverage-listing-detail-.puml",
+    "section": "3.9 Combined-fragment coverage — listing detail, interest and moderation"
+  },
+  {
+    "file": "3-10-17-system-sequence-diagram-change-the-interfa.puml",
+    "section": "3.10 System sequence diagram — change the interface language"
+  },
+  {
+    "file": "4-1-18-physical-er-diagram-crow-s-foot.puml",
+    "section": "4.1 Physical ER diagram (crow's foot)"
+  },
+  {
+    "file": "4-2-19-logical-relationship-model-cardinality-par.puml",
+    "section": "4.2 Logical relationship model (cardinality, participation, identifying status)"
+  },
+  {
+    "file": "6-20-domain-class-diagram-conceptual-view.puml",
+    "section": "6 Domain class diagram — conceptual view"
+  },
+  {
+    "file": "7-21-class-diagram-mvc-implementation-view.puml",
+    "section": "7 Class diagram — MVC implementation view"
+  },
+  {
+    "file": "8-22-object-diagram-bonus.puml",
+    "section": "8 Object diagram (bonus)"
+  },
+  {
+    "file": "9-23-communication-diagram-bonus.puml",
+    "section": "9 Communication diagram (bonus)"
+  },
+  {
+    "file": "10-1-24-structural-view.puml",
+    "section": "10.1 Structural view"
+  },
+  {
+    "file": "10-2-25-deployment-view-target-local-environment.puml",
+    "section": "10.2 Deployment view (target local environment)"
+  },
+  {
+    "file": "15-1-26-listing-lifecycle.puml",
+    "section": "15.1 Listing lifecycle"
+  },
+  {
+    "file": "15-2-27-account-lifecycle.puml",
+    "section": "15.2 Account lifecycle"
+  },
+  {
+    "file": "15-3-28-rating-lifecycle.puml",
+    "section": "15.3 Rating lifecycle"
+  },
+  {
+    "file": "01-0-full-use-case-diagram.puml",
+    "section": "1 use-case diagram (full-size source)"
+  }
+]

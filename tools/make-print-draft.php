@@ -1,0 +1,207 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Converter: docs/SRS.md + docs/design.md + docs/CHECKLIST.md into one print-ready HTML draft,
+ * with each PlantUML fence replaced by its rendered PNG. No dependencies, no network.
+ *   php tools/make-print-draft.php        (run from the repository root)
+ * Re-run it after editing any of the three Markdown files; docs/report-print.html is generated,
+ * so hand-editing it is lost on the next run.
+ */
+
+$docs = dirname(__DIR__) . '/docs';
+$out = $docs . '/report-print.html';
+
+$index = json_decode((string) file_get_contents($docs . '/diagrams/src/index.json'), true);
+$figures = [];
+foreach ($index as $entry) {
+    // Normalise so "2.2 Register, then log in" and "2.2 Register, then log in" meet in the middle.
+    $key = preg_replace("/[’']/u", '', $entry['section']);
+    $key = preg_replace('/\s+/', ' ', $key);
+    $figures[strtolower(trim($key))] = basename($entry['file'], '.puml') . '.png';
+}
+
+function inlineMarkdown(string $text): string
+{
+    $html = htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $html = preg_replace('/`([^`]+)`/', '<code>$1</code>', $html);
+    $html = preg_replace('/\*\*([^*]+)\*\*/', '<strong>$1</strong>', $html);
+    $html = preg_replace('/(?<!\*)\*([^*]+)\*(?!\*)/', '<em>$1</em>', $html);
+    // Relative .md links point inside this same document; image-free otherwise.
+    $html = preg_replace_callback(
+        '/\[([^\]]+)\]\(([^)]+)\)/',
+        static function (array $m): string {
+            $target = $m[2];
+            if (preg_match('/^(?:\.\.\/)?docs\//', $target) || str_ends_with($target, '.md')) {
+                return '<span class="xref">' . $m[1] . '</span>';
+            }
+            return '<a href="' . $target . '">' . $m[1] . '</a>';
+        },
+        $html
+    );
+    return $html;
+}
+
+/**
+ * A block parser for the subset of Markdown these three files actually use: headings, unordered
+ * lists, pipe tables, fenced code, and paragraphs.
+ */
+function renderMarkdown(string $markdown, array $figures): string
+{
+    // Split on newlines only. Never \R: PCRE also treats the single byte 0x85 as NEL, and that
+    // byte is the tail of U+2705, so \R cuts every check-mark emoji in half.
+    $lines = preg_split("/\r\n|\n|\r/", $markdown);
+    $html = [];
+    $heading = '';
+    $count = count($lines);
+    $i = 0;
+    while ($i < $count) {
+        $line = $lines[$i];
+        if (preg_match('/^(#{1,4})\s+(.*)$/', $line, $m)) {
+            $level = strlen($m[1]);
+            $heading = trim($m[2]);
+            $html[] = "<h{$level}>" . inlineMarkdown($heading) . "</h{$level}>";
+            $i++;
+            continue;
+        }
+        if (preg_match('/^```/', $line)) {
+            $language = strtolower(substr($line, 3));
+            $body = [];
+            $i++;
+            while ($i < $count && !preg_match('/^```/', $lines[$i])) {
+                $body[] = $lines[$i];
+                $i++;
+            }
+            $i++; // the closing fence
+            $source = implode("\n", $body);
+            if ($language === 'plantuml') {
+                $key = strtolower(trim(preg_replace('/\s+/', ' ', preg_replace("/[’']/u", '', $heading))));
+                $key = preg_replace('/^(\d+(?:\.\d+)?)\.?\s+/', '$1 ', $key);
+                $png = $figures[$key] ?? null;
+                if ($png !== null) {
+                    $html[] = '<figure class="diagram"><img src="diagrams/png/' . $png . '" alt="' . htmlspecialchars($heading, ENT_QUOTES) . '">'
+                        . '<figcaption>' . inlineMarkdown($heading) . ' — rendered from <code>docs/diagrams/src/' . $png . '</code>, editable in <code>docs/diagrams/drawio/</code></figcaption></figure>';
+                } else {
+                    $html[] = '<p class="warn">No rendered figure found for the heading <code>' . htmlspecialchars($heading, ENT_QUOTES) . '</code>; the source follows.</p><pre>' . htmlspecialchars($source, ENT_QUOTES) . '</pre>';
+                }
+            } else {
+                $html[] = '<pre>' . htmlspecialchars($source, ENT_QUOTES) . '</pre>';
+            }
+            continue;
+        }
+        if (preg_match('/^\s*\|/', $line)) {
+            $rows = [];
+            while ($i < $count && preg_match('/^\s*\|/', $lines[$i])) {
+                $cells = array_map('trim', preg_split('/\s*\|\s*/', trim(trim($lines[$i]), '|')));
+                if (!preg_match('/^[\s:|-]+$/', implode('|', $cells))) {
+                    $rows[] = $cells;
+                }
+                $i++;
+            }
+            if ($rows !== []) {
+                $html[] = '<table>';
+                $html[] = '<thead><tr>' . implode('', array_map(static fn (string $c): string => '<th>' . inlineMarkdown($c) . '</th>', $rows[0])) . '</tr></thead>';
+                $html[] = '<tbody>' . implode('', array_map(
+                    static fn (array $r): string => '<tr>' . implode('', array_map(static fn (string $c): string => '<td>' . inlineMarkdown($c) . '</td>', $r)) . '</tr>',
+                    array_slice($rows, 1)
+                )) . '</tbody></table>';
+            }
+            continue;
+        }
+        if (preg_match('/^[-*]\s+/', $line)) {
+            $items = [];
+            while ($i < $count && preg_match('/^[-*]\s+/', $lines[$i])) {
+                $items[] = '<li>' . inlineMarkdown(preg_replace('/^[-*]\s+/', '', $lines[$i])) . '</li>';
+                $i++;
+            }
+            $html[] = '<ul>' . implode('', $items) . '</ul>';
+            continue;
+        }
+        if (trim($line) === '') {
+            $i++;
+            continue;
+        }
+        $paragraph = [];
+        while ($i < $count && trim($lines[$i]) !== '' && !preg_match('/^(#{1,4}\s|```|\s*\||[-*]\s)/', $lines[$i])) {
+            $paragraph[] = $lines[$i];
+            $i++;
+        }
+        $html[] = '<p>' . inlineMarkdown(implode(' ', $paragraph)) . '</p>';
+    }
+
+    return implode("\n", $html);
+}
+
+$parts = [
+    ['SRS.md', 'Software Requirements Specification'],
+    ['design.md', 'Design document — Phase 1 and Phase 2'],
+    ['CHECKLIST.md', 'Submission checklist'],
+];
+
+$body = [];
+foreach ($parts as [$file, $label]) {
+    $markdown = (string) file_get_contents($docs . '/' . $file);
+    // The files start with their own title line; the cover below replaces it, so drop the first h1.
+    $markdown = preg_replace('/^#\s.+?\r?\n/', '', $markdown, 1);
+    $body[] = '<section class="part"><h1 class="part-title">' . htmlspecialchars($label, ENT_QUOTES) . '</h1>'
+        . renderMarkdown($markdown, $figures) . '</section>';
+}
+
+$html = <<<HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 15 — Online Paying Guest Accommodation — report draft</title>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: "Times New Roman", Times, serif; font-size: 10.5pt; line-height: 1.42; color: #111; margin: 0 auto; max-width: 178mm; }
+h1 { font-size: 14pt; margin: 1.4em 0 .5em; }
+h2 { font-size: 12pt; margin: 1.3em 0 .4em; }
+h3 { font-size: 11pt; margin: 1.1em 0 .35em; }
+h4 { font-size: 10.5pt; margin: 1em 0 .3em; font-style: italic; }
+h1, h2, h3, h4 { break-after: avoid; }
+p, ul, ol { orphans: 3; widows: 3; }
+ul { padding-left: 1.3em; margin: .4em 0 .8em; }
+code, pre { font-family: "Consolas", "DejaVu Sans Mono", monospace; font-size: 8.6pt; }
+code { background: #f1f1f1; padding: 0 2px; }
+pre { background: #fafafa; border: 1px solid #ddd; padding: 7px 9px; white-space: pre-wrap; break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: .6em 0 1em; font-size: 8.8pt; }
+th, td { border: 1px solid #bbb; padding: 3px 5px; vertical-align: top; text-align: left; }
+th { background: #eee; }
+tr { break-inside: avoid; }
+figure.diagram { margin: 1em 0; text-align: center; break-inside: avoid; }
+figure.diagram img { max-width: 100%; max-height: 205mm; }
+figcaption { font-size: 8.6pt; color: #444; margin-top: .35em; }
+.part { break-before: page; }
+.cover { text-align: left; }
+.cover .course { font-size: 11pt; letter-spacing: .02em; text-transform: uppercase; color: #333; }
+.cover h1 { font-size: 18pt; text-align: center; margin: .6em 0 .2em; }
+.cover .subtitle { text-align: center; font-size: 12pt; margin-bottom: 2em; }
+table.meta { font-size: 10pt; width: 100%; }
+table.meta th { width: 30%; background: none; border-left: none; border-right: none; border-top: none; }
+table.meta td { border-left: none; border-right: none; border-top: none; }
+.xref { font-style: italic; }
+.note { border: 1px solid #999; background: #f7f7f7; padding: 8px 10px; font-size: 9.4pt; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <p class="course">Project 15 · Online Paying Guest Accommodation</p>
+  <h1>Requirements, design and test report</h1>
+  <p class="subtitle">Printable draft of <code>docs/SRS.md</code>, <code>docs/design.md</code> and <code>docs/CHECKLIST.md</code></p>
+  <table class="meta">
+    <tr><th>Module</th><td>Object Oriented Programming (PHP 8.2, MySQL/MariaDB, Bootstrap 5)</td></tr>
+    <tr><th>Members</th><td>Student A — role · Student B — role · Student C — role · Student D — role · Student E — role <em>(replace before submitting; the brief requires each member's role stated in every report)</em></td></tr>
+    <tr><th>Week 5 report</th><td>200–500 words, roles included</td></tr>
+    <tr><th>Submission</th><td>IEEE template: copy this draft into it, keep the section order, and paste each figure from <code>docs/diagrams/png/</code> at its caption</td></tr>
+  </table>
+  <p class="note"><strong>Before submitting:</strong> only your own work may be handed in; suspected plagiarism is referred to the Faculty under procedures that can fail the whole course. Sign in to the IEEE template with your own account, fill the member table above, and delete this note.</p>
+</section>
+HTML
+    . implode("\n", $body) . "\n</body>\n</html>\n";
+
+file_put_contents($out, $html);
+printf("wrote %s (%d bytes, %d lines)\n", $out, strlen($html), substr_count($html, "\n"));
+printf("figures matched: %d of %d known renderings\n", count($figures), count($index));

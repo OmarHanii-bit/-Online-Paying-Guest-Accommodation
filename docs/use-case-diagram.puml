@@ -1,0 +1,115 @@
+@startuml
+title Online Paying Guest Accommodation\nUse-Case Diagram
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #52677A
+skinparam ActorBorderColor #284B63
+skinparam ActorFontColor #1F2933
+skinparam UsecaseBackgroundColor #F1F6FA
+skinparam UsecaseBorderColor #426A83
+skinparam UsecaseFontColor #1F2933
+skinparam RectangleBorderColor #284B63
+skinparam RectangleFontColor #1F2933
+
+actor Visitor
+actor "Registered User" as User
+actor Owner
+actor Seeker
+actor Administrator as Admin
+
+Owner --|> User
+Seeker --|> User
+Admin --|> User
+
+rectangle "Online Paying Guest Accommodation System" {
+  package "Accounts" {
+    usecase "Register, log in,\nand log out" as UC_Account
+    usecase "Manage profile\nand password" as UC_Profile
+  }
+
+  package "Accommodation" {
+    usecase "Search listings" as UC_Search
+    usecase "View listing details\nand ratings" as UC_View
+    usecase "Create or edit listing" as UC_Edit
+    usecase "Validate listing details" as UC_Validate
+    usecase "Delete listing" as UC_Delete
+    usecase "Change listing status" as UC_Status
+    usecase "Upload listing photos" as UC_Photos
+    usecase "Review interested seekers" as UC_ReviewInterest
+  }
+
+  package "Interests and ratings" {
+    usecase "Express interest" as UC_Interest
+    usecase "Record interest" as UC_RecordInterest
+    usecase "View owner contact" as UC_Contact
+    usecase "Submit or update rating" as UC_Rate
+  }
+
+  package "Administration" {
+    usecase "Moderate users\nand listings" as UC_Moderate
+    usecase "View system counts" as UC_Counts
+  }
+
+  package "Settings" {
+    usecase "Manage appearance,\nnotifications and\nsaved searches" as UC_Settings
+    usecase "Change the\ninterface language" as UC_Language
+  }
+}
+
+Visitor -- UC_Account
+Visitor -- UC_Search
+Visitor -- UC_View
+Visitor -- UC_Language
+
+User -- UC_Profile
+User -- UC_Account
+User -- UC_Search
+User -- UC_View
+User -- UC_Rate
+User -- UC_Settings
+User -- UC_Language
+
+Owner -- UC_Edit
+Owner -- UC_Delete
+Owner -- UC_Status
+Owner -- UC_Photos
+Owner -- UC_ReviewInterest
+
+Seeker -- UC_Interest
+Seeker -- UC_Contact
+Admin -- UC_Moderate
+Admin -- UC_Counts
+Admin -- UC_Contact
+
+UC_Edit ..> UC_Validate : <<include>>\n[always, before saving]
+UC_Edit ..> UC_Photos : <<include>>\n[when files are submitted]
+UC_Interest ..> UC_RecordInterest : <<include>>\n[always]
+UC_Interest ..> UC_Contact : <<extend>>\n[only after an interest row exists]
+UC_Rate ..> UC_View : <<extend>>\n[ signed-in user who is not the owner ]
+UC_ReviewInterest ..> UC_View : <<extend>>\n[from the interest count link]
+UC_Moderate ..> UC_Counts : <<extend>>\n[dashboard opened before acting]
+UC_Settings ..> UC_Search : <<extend>>\n[reopening a saved search from the card]
+
+legend bottom
+  A --> (UC)         association: actor participates in the use case
+  User <|-- Owner    generalization: role specialisation
+                       (also Seeker, Administrator)
+  (A) ..> (B) <<include>>  mandatory behaviour, always executed
+  (A) ..> (B) <<extend>>   conditional behaviour with its own guard
+endlegend
+
+note right of UC_Contact
+  Contact details are available to the owner,
+  an administrator, or a seeker who expressed interest.
+end note
+
+note bottom of UC_Rate
+  Owners cannot rate their own listings.
+end note
+
+@enduml

@@ -1,0 +1,59 @@
+@startuml
+left to right direction
+actor Visitor
+actor User
+actor Owner
+actor Seeker
+actor Administrator
+User <|-- Owner
+User <|-- Seeker
+User <|-- Administrator
+rectangle "PG Accommodation System" {
+  usecase "Register / log in / log out" as UC1
+  usecase "Search and view listings" as UC2
+  usecase "Manage profile and password" as UC3
+  usecase "Create / edit / delete listing" as UC4
+  usecase "Set listing status" as UC5
+  usecase "Upload listing photos" as UC6
+  usecase "Express interest" as UC7
+  usecase "View owner contact" as UC8
+  usecase "Review listing interests" as UC9
+  usecase "Moderate users and listings" as UC10
+  usecase "View system counts" as UC11
+  usecase "View listing and owner ratings" as UC12
+  usecase "Submit or update ratings" as UC13
+  usecase "Manage settings and saved searches" as UC14
+  usecase "Change the interface language" as UC15
+}
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC15
+User --> UC3
+Owner --> UC4
+Owner --> UC5
+Owner --> UC6
+Seeker --> UC7
+Seeker --> UC8
+Owner --> UC9
+Administrator --> UC10
+Administrator --> UC11
+Visitor --> UC12
+User --> UC12
+Seeker --> UC13
+User --> UC14
+User --> UC15
+UC4 ..> UC6 : <<include>>\n[on save with photos]
+UC4 ..> UC5 : <<include>>\n[from My listings]
+UC1 ..> UC3 : <<include>>\n[profile setup after login]
+UC7 ..> UC8 : <<extend>>\n[only once an interest row exists]
+UC13 ..> UC2 : <<extend>>\n[reached from a listing card]
+UC14 ..> UC2 : <<extend>>\n[saved from the results page while signed in]
+UC10 ..> UC11 : <<extend>>\n[dashboard opened first]
+legend bottom
+  A --> (UC)      association: actor participates
+  User <|-- Owner generalization: role/specialisation
+                     (also Seeker, Administrator)
+  UC4 ..> UC6 <<include>>  mandatory behaviour, always run
+  UC7 ..> UC8 <<extend>>   conditional behaviour, own guard
+endlegend
+@enduml

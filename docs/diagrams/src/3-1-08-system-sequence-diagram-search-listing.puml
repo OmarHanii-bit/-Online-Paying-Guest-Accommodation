@@ -1,0 +1,10 @@
+@startuml
+actor Seeker
+participant "PG Accommodation System" as System
+database MySQL
+Seeker -> System: Search(area, minPrice, maxPrice, currency, roomType)
+System -> System: Validate and normalize filters
+System -> MySQL: Select available listings and owner names
+MySQL --> System: Matching listing rows
+System --> Seeker: Listing cards or empty result message
+@enduml

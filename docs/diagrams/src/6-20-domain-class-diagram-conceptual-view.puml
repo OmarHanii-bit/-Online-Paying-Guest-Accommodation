@@ -1,0 +1,212 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class User {
+  - id: int
+  - name: string
+  - email: string
+  - phone: string
+  - passwordHash: string
+  - role: UserRole
+  - status: UserStatus
+  + updateProfile(name, email, phone): void
+  + changePassword(password): void
+  + setPreferences(theme, flags): void
+  + publishListing(details): Listing
+  + expressInterest(listing): Interest
+}
+
+class Listing {
+  - id: int
+  - title: string
+  - description: string
+  - price: decimal
+  - currency: Currency
+  - area: string
+  - address: string
+  - roomType: RoomType
+  - status: ListingStatus
+  + edit(details): void
+  + changeStatus(status): void
+  + addPhoto(file): ListingPhoto
+  + remove(): void
+}
+
+class ListingPhoto {
+  - id: int
+  - fileName: string
+  + getPublicPath(): string
+}
+
+class Interest {
+  - id: int
+  - createdAt: DateTime
+  + record(user, listing): Interest
+}
+
+class ListingRating {
+  - id: int
+  - listingScore: int
+  - ownerScore: int
+  - isDemo: bool
+  - createdAt: DateTime
+  + submitOrUpdate(listingScore, ownerScore): void
+}
+
+class Preference {
+  - theme: Theme
+  - language: Language
+  - notifyInterest: bool
+  - notifyRating: bool
+  - notifyNewListings: bool
+  - updatedAt: DateTime
+  + save(theme, flags): void
+  + saveLanguage(language): void
+}
+
+class SavedSearch {
+  - id: int
+  - label: string
+  - area: string
+  - roomType: RoomType
+  - currency: Currency
+  - minPrice: decimal
+  - maxPrice: decimal
+  + reopen(): Listing[*]
+}
+
+enum UserRole {
+  user
+  admin
+}
+
+enum UserStatus {
+  active
+  blocked
+}
+
+enum Currency {
+  EGP
+  EUR
+  USD
+}
+
+enum RoomType {
+  private
+  shared
+  studio
+}
+
+enum ListingStatus {
+  available
+  reserved
+  rented
+  removed
+}
+
+enum Theme {
+  light
+  dark
+}
+
+class Owner {
+  + publishListing(details): Listing
+  + setListingStatus(listing, status): void
+  + reviewInterests(listing): Interest[*]
+}
+
+class Seeker {
+  + search(area, priceRange, roomType, currency): Listing[*]
+  + saveSearch(label, filters): SavedSearch
+  + expressInterest(listing): Interest
+  + rate(listing, listingScore, ownerScore): ListingRating
+}
+
+class Administrator {
+  + moderateUsers(operation, userId): void
+  + removeListing(listingId): void
+  + systemCounts(): RatingSummary
+}
+
+class RatingSummary {
+  - communityListingAvg: real {derived}
+  - communityOwnerAvg: real {derived}
+  - demoListingAvg: real {derived}
+  - sampleCount: int {derived}
+}
+
+Owner --|> User : generalization\n{role specialisation}
+Seeker --|> User : generalization\n{same table, role.is in user.class}
+Administrator --|> User : generalization\n{discriminated by role = admin}
+
+User "1" <--> "0..*" Listing : R-1 owns\n{bidirectional navigation\nvia owner_id}
+Listing "1" *--> "0..5" ListingPhoto : R-2 contains\n{composition}
+User "0..*" <--> "0..*" Listing : R-3 interest\n{logical M:N,\nresolved by Interest}
+Listing "1" -- "0..*" Interest : R-3a recorded for
+User "1" -- "0..*" Interest : R-3b recorded by
+User "0..1" -- "0..*" ListingRating : R-5 submits\n{0..1 end allows demo rows}
+Listing "1" *--> "0..*" ListingRating : R-4 receives\n{composition}
+User "1" -- "0..1" Preference : R-6 chooses\n{no row until the first save}
+User "1" -- "0..*" SavedSearch : R-7 saves\n{one row per label}
+Listing "1" --> "0..1" RatingSummary : {derived view}
+Listing ..> Currency : <<use>>
+Listing ..> RoomType : <<use>>
+Listing ..> ListingStatus : <<use>>
+Preference ..> Theme : <<use>>
+SavedSearch ..> RoomType : <<use>>
+SavedSearch ..> Currency : <<use>>
+User ..> UserRole : <<use>>
+User ..> UserStatus : <<use>>
+Seeker ..> Listing : <<use>> searches
+Seeker ..> SavedSearch : <<create>> names a filter set
+Owner ..> Listing : <<create>> publishes
+
+note right of Interest
+  **Association class.** `Interest` resolves the
+  M:N association between User and Listing; the
+  physical table adds id and created_at, and
+  UNIQUE(listing_id, user_id) caps each pair at
+  one row. Same treatment for `ListingRating`.
+end note
+
+note bottom of ListingPhoto
+  **Composition** (filled diamond, `*-->`): a photo's
+  lifetime is bound to its listing — FK cascade plus
+  `removePhotoFiles()` unlink. `ListingRating` holds
+  the same bond.
+  **Aggregation** (open diamond, `o-->`) appears in no
+  diagram of this project: every whole/part pair is
+  destroyed together, so claiming the weaker bond
+  would misstate the schema.
+end note
+
+note bottom of Preference
+  **Flags without delivery.** The three switches are
+  stored, read back and rendered checked or not, but
+  no code sends anything to anybody: the prototype
+  has no mail server and no push channel (§10.8 D-8).
+  `SavedSearch` is likewise read-only evidence of a
+  past filter set — nothing is matched against new
+  listings automatically.
+end note
+
+note bottom of Administrator
+  Generalization models the *roles* named in SRS §1.3.
+  One account can hold the owner and seeker roles at
+  once, and the role column discriminates the admin
+  subclass, so roles are modelled as subclasses of
+  one `users` row rather than separate tables.
+end note
+
+legend bottom
+  "1" <--> "0..*"   bidirectional navigable association
+  "1" --> "0..1"    unidirectional navigable association
+  "1" *--> "0..5"   composition (filled diamond)
+  "1" o--> "0..*"   aggregation (open diamond) — unused, see note
+  Sub --|> Super     generalization (inheritance)
+  Impl ..|> Iface    realisation — not present in code, see §10.8 D-6
+  A ..> B : <<use>>  dependency (uses without owning)
+  A ..> B : <<create>> dependency (creates instances)
+  1 / 0..1 / 0..* / 0..5   multiplicity;  {derived} = computed, not stored
+endlegend
+@enduml

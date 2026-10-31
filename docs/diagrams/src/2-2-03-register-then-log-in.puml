@@ -1,0 +1,29 @@
+@startuml
+start
+:Open Register;
+:Submit name, email, phone, password;
+if (POST with valid CSRF token?) then (no)
+  :Reject request (400);
+  stop
+endif
+if (Fields valid\n(name ≤120, email format, phone ≤32, password ≥10)?) then (no)
+  :Redisplay form with field errors;
+  stop
+endif
+if (Email already registered?) then (yes)
+  :Redisplay form: "An account with that email already exists.";
+  stop
+endif
+:Store account with hashed password;
+:Flash "Account created. Please log in.";
+:Redirect to Log in (303);
+:Submit email and password;
+if (Credentials match AND status = active?) then (yes)
+  :Regenerate session ID;
+  :Store user identity in session;
+  :Redirect to search page;
+else (no)
+  :Show "email or password is incorrect"\nor "account unavailable";
+endif
+stop
+@enduml

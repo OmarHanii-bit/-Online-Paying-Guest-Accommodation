@@ -1,0 +1,54 @@
+@startuml
+title Logical model — cardinality (crow's foot) with participation annotated
+hide circle
+skinparam linetype ortho
+entity users {
+  * id : BIGINT <<PK>>
+}
+entity listings {
+  * id : BIGINT <<PK>>
+  ..
+  o owner_id : BIGINT <<FK, NOT NULL>>
+}
+entity listing_photos {
+  * id : BIGINT <<PK>>
+  ..
+  o listing_id : BIGINT <<FK, NOT NULL>>
+}
+entity interests {
+  * id : BIGINT <<PK>>
+  ..
+  o listing_id : BIGINT <<FK, NOT NULL>>
+  o user_id : BIGINT <<FK, NOT NULL>>
+}
+entity listing_ratings {
+  * id : BIGINT <<PK>>
+  ..
+  o listing_id : BIGINT <<FK, NOT NULL>>
+  o user_id : BIGINT <<FK, nullable>>
+}
+entity user_preferences {
+  * user_id : BIGINT <<PK, FK>>
+}
+entity saved_searches {
+  * id : BIGINT <<PK>>
+  ..
+  o user_id : BIGINT <<FK, NOT NULL>>
+}
+users ||--o{ listings : "R-1 owns\nowner total / user partial\n{non-identifying, cascade}"
+listings ||--o{ listing_photos : "R-2 has (0..5)\nphoto total / listing partial\n{non-identifying, cascade}"
+users ||--o{ interests : "R-3 expresses\n{non-identifying, cascade}"
+listings ||--o{ interests : "R-3 receives\n{unique pair -> 1:1 per pair}"
+listings ||--o{ listing_ratings : "R-4 receives\n{CHECK 1..5, cascade}"
+users |o--o{ listing_ratings : "R-5 submits\n{user side optional: demo rows}"
+users ||--o| user_preferences : "R-6 chooses\nuser partial / row total\n{identifying: PK is the FK}"
+users ||--o{ saved_searches : "R-7 saves\n{unique label per user, cascade}"
+note bottom of listing_ratings
+  `||` total participation on the required end,
+  `|o` optional participation where the FK is nullable,
+  `o|` the zero-or-one end that makes R-6 a 1:0..1 link.
+  Six of the seven relationships are non-identifying:
+  no FK enters their primary keys. R-6 is the exception —
+  `user_preferences.user_id` is both.
+end note
+@enduml

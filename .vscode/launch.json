@@ -1,0 +1,24 @@
+{
+  // Debugging PHP step-by-step needs the Xdebug extension in php.ini, which XAMPP
+  // does not enable by default. Until then, "Open the running app" is the useful
+  // config: start the "php: dev server (public/)" task, then press F5.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Open the running app",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:8000/?action=home",
+      "webRoot": "${workspaceFolder}/public"
+    },
+    {
+      "name": "Listen for Xdebug (needs xdebug in php.ini)",
+      "type": "php",
+      "request": "launch",
+      "port": 9003,
+      "pathMappings": [
+        { "localRoot": "${workspaceFolder}", "remoteRoot": "${workspaceFolder}" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+@startuml
+skinparam classAttributeIconSize 0
+allowmixing
+
+class FrontController <<script, public/index.php>> {
+  + dispatch(): void
+  --
+  route table: 25 action values
+}
+
+class AuthController {
+  + register(): void
+  + login(): void
+  + logout(): void
+  + profile(): void
+  + password(): void
+}
+
+class ListingController {
+  - ROOM_TYPES: string[]
+  - CURRENCIES: string[]
+  + index(): void
+  + show(): void
+  + rate(): void
+  + create(): void
+  + edit(): void
+  + delete(): void
+  + updateStatus(): void
+  + myListings(): void
+  + interest(): void
+  + interests(): void
+  + saveSearch(): void
+  - hasInterest(listingId, userId): bool
+  - filtersFromRequest(source): array
+  - validatedData(): array
+  - savePhotos(listingId): void
+}
+
+class SettingsController {
+  + index(): void
+  + update(): void
+  + removeSavedSearch(): void
+}
+
+class LanguageController {
+  + update(): void
+  - returnTarget(): string
+}
+
+class AdminController {
+  + dashboard(): void
+  + users(): void
+  + userAction(): void
+  + listings(): void
+  + removeListing(): void
+}
+
+class User <<model>> {
+  {static} + create(name, email, phone, password): int
+  {static} + byEmail(email): ?array
+  {static} + byId(id): ?array
+  {static} + updateProfile(id, name, email, phone): void
+  {static} + changePassword(id, password): void
+}
+
+class Listing <<model>> {
+  {static} + search(filters): array
+  {static} + find(id): ?array
+  {static} + ratingSummary(listingId): array
+  {static} + userRating(listingId, userId): ?array
+  {static} + saveRating(listingId, userId, listingScore, ownerScore): void
+  {static} + create(ownerId, data): int
+  {static} + update(id, data): void
+  {static} + addPhoto(listingId, fileName): void
+  {static} + ownedBy(id, userId): bool
+  {static} + updateStatus(id, ownerId, status): void
+  {static} + delete(id): void
+  {static} + addInterest(listingId, userId): void
+  {static} + deleteUser(userId): void
+  {static} + interestsForOwner(listingId, ownerId): array
+  {static} + ownerListings(ownerId): array
+  {static} + adminCounts(): array
+  {static} + allForAdmin(): array
+}
+
+class Preference <<model>> {
+  + THEMES: string[]
+  + FLAGS: string[]
+  + LANGUAGES: string[]
+  {static} + defaults(): array
+  {static} + forUser(userId): array
+  {static} + save(userId, preferences): void
+  {static} + saveLanguage(userId, language): void
+}
+
+class SavedSearch <<model>> {
+  {static} + forUser(userId): array
+  {static} + find(id, userId): ?array
+  {static} + save(userId, label, filters): bool
+  {static} + delete(id, userId): void
+  {static} - price(value): ?string
+}
+
+class Database <<core>> {
+  {static} - connection: ?PDO
+  {static} + settings(): array
+  {static} + connection(): PDO
+}
+
+class Diagnostics <<core>> {
+  {static} + forError(error): ?array
+  {static} + environment(): array
+  {static} - schemaCheck(connection, setup): array
+  {static} - photosCheck(root): array
+  {static} - missingColumn(message, database): array
+  {static} - missingTable(message, database): array
+  {static} - unreachable(message, setup): array
+}
+
+package "Server-rendered PHP templates" {
+  artifact "layout.php + partials" as LAYOUT
+  artifact "partials/setup-error.php" as SetupView
+  artifact "Auth templates" as AuthViews
+  artifact "Listing templates" as ListingViews
+  artifact "Admin templates" as AdminViews
+  artifact "Settings template" as SettingsViews
+}
+
+class Helpers <<global function library, app/Core/helpers.php>> {
+  {static} + e(value): string
+  {static} + url(path): string
+  {static} + maps_url(address, engine): string
+  {static} + current_theme(): string
+  {static} + redirect(path): void
+  {static} + csrf_token(): string
+  {static} + verify_csrf(): void
+  {static} + current_user(): ?array
+  {static} + require_login(): array
+  {static} + require_admin(): array
+  {static} + flash(type, message): void
+  {static} + render(view, data): void
+}
+
+class PDO <<external, ext-pdo_mysql>> {
+  + prepare(sql): PDOStatement
+  + query(sql): PDOStatement
+  + lastInsertId(): string
+}
+
+class PDOStatement <<external>> {
+  + execute(params): bool
+  + fetch(): array
+  + fetchColumn(): mixed
+}
+
+FrontController "1" *--> "1" AuthController : <<instantiate>>\nnew + route table
+FrontController "1" *--> "1" ListingController : <<instantiate>>
+FrontController "1" *--> "1" AdminController : <<instantiate>>
+FrontController "1" *--> "1" SettingsController : <<instantiate>>
+FrontController "1" *--> "1" LanguageController : <<instantiate>>
+FrontController ..> Helpers : <<use>>
+Database "1" *--> "0..1" PDO : caches one\nrequest-scoped instance
+Database ..> PDO : <<create>>
+FrontController ..> Diagnostics : <<use>> forError()\nenvironment()
+FrontController ..> SetupView : <<render>> require\nfrom the catch block
+Diagnostics ..> Database : <<use>> settings()
+Diagnostics ..> PDO : <<create>> server-level\nprobe
+User ..> Database : <<use>> connection()
+Listing ..> Database : <<use>> connection()
+Preference ..> Database : <<use>> connection()
+SavedSearch ..> Database : <<use>> connection()
+Listing ..> PDOStatement : <<create>> prepare()
+Preference ..> PDOStatement : <<create>> prepare()
+SavedSearch ..> PDOStatement : <<create>> prepare()
+AuthController ..> User : <<use>>
+AuthController ..> Helpers : <<use>>
+AuthController ..> AuthViews : <<render>>
+ListingController ..> Listing : <<use>>
+ListingController ..> SavedSearch : <<use>>
+ListingController ..> Helpers : <<use>>
+ListingController ..> ListingViews : <<render>>
+SettingsController ..> Preference : <<use>>
+SettingsController ..> SavedSearch : <<use>>
+SettingsController ..> Listing : <<use>> inbox count
+SettingsController ..> Helpers : <<use>>
+SettingsController ..> SettingsViews : <<render>>
+LanguageController ..> Preference : <<use>> saveLanguage()
+LanguageController ..> Helpers : <<use>>
+AdminController ..> Listing : <<use>>
+AdminController ..> Helpers : <<use>>
+AdminController ..> AdminViews : <<render>>
+Helpers ..> Database : <<use>> user_is_active()
+Helpers ..> Preference : <<use>> current_theme()\naccount_preferences()
+Helpers ..> LAYOUT : <<use>> render()
+
+note right of FrontController
+  Routes incoming actions to controllers.
+end note
+
+note bottom of Helpers
+  **Relationship types present here:** composition
+  (`*-->`, the front controller owns exactly one
+  instance of each controller for the request, and
+  `Database` owns one PDO), dependency (`..>` with
+  `<<use>>` / `<<create>>` / `<<render>>`), and the
+  unidirectional navigability implied by each call.
+  **Absent, truthfully:** generalization — every class
+  is declared `final` with no parent, so no inheritance
+  net exists; realisation — no interface or abstract
+  class is implemented today (see §10.8 D-6 for the
+  DAO interface that would add it). Neither is faked
+  on this diagram.
+end note
+
+legend bottom
+  A "1" *--> "1" B   composition: A creates and owns B
+  A ..> B            dependency (<<use>>, <<create>>, <<render>>)
+  --|>               generalization — not applicable (all classes final)
+  ..|>               realisation — not applicable (no interfaces yet, D-6)
+  o-->               aggregation — not applicable (no shared-lifetime parts)
+endlegend
+@enduml

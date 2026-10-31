@@ -1,0 +1,16 @@
+{
+  // Extensions the group agreed on. VS Code prompts to install these when a member
+  // first opens the cloned repository.
+  "recommendations": [
+    // PHP language intelligence: symbol navigation, error squiggles, completions.
+    "bmewburn.vscode-intelephense-client",
+    // Step debugging against the XAMPP PHP CLI with the launch config below.
+    "xdebug.php-debug",
+    // Renders docs/diagrams/src/*.puml inside the editor.
+    "jebbs.plantuml",
+    // Opens docs/diagrams/drawio/*.drawio as editable canvases without a browser.
+    "hediet.vscode-drawio",
+    // SQL formatting for database/schema.sql and the migrations.
+    "mtxr.sqltools"
+  ]
+}

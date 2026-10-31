@@ -1,0 +1,139 @@
+{
+  // Run these from Terminal > Run Task... (Shift+Ctrl+B runs the default build task,
+  // which is "php: lint all files").
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "php: lint all files",
+      "detail": "php -l across every .php file in app/, public/ and database-free source. Reports OK/Syntax error per file.",
+      "type": "shell",
+      "command": "find app public -name '*.php' -exec php -l {} \\;",
+      "windows": {
+        "command": "powershell -NoProfile -Command \"Get-ChildItem -Recurse -Path app,public -Filter *.php | ForEach-Object { C:\\xampp\\php\\php.exe -l $_.FullName }\""
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "php: prove comments changed no code",
+      "detail": "Compares the executable token digest of every tracked PHP file against the version staged in git. Passes only if the differences are comments and layout. Stage the code BEFORE writing comments so the index holds the baseline.",
+      "type": "shell",
+      "command": "php tools/verify-comment-only.php",
+      "windows": {
+        "command": "C:/xampp/php/php.exe tools/verify-comment-only.php"
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "php: check translation catalogues",
+      "detail": "Runs tools/check-languages.php: collects every t('English source') call in app/ and public/ with PHP's own tokenizer, then reports any of the six languages whose app/Lang/<code>.php is missing a string, holds a string no code asks for, or changes a %1$s placeholder. Passes only when all five catalogues cover every key.",
+      "type": "shell",
+      "command": "php tools/check-languages.php",
+      "windows": {
+        "command": "C:/xampp/php/php.exe tools/check-languages.php"
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "php: check the setup (doctor)",
+      "detail": "Runs tools/doctor.php: PHP version, pdo_mysql, whether the database server answers, whether the schema holds every table and column the code reads (it names the migration that is missing), and whether public/uploads is writable. Run it before concluding that a page or a login is broken — a setup gap looks like a dead button from the browser.",
+      "type": "shell",
+      "command": "php tools/doctor.php",
+      "windows": {
+        "command": "C:/xampp/php/php.exe tools/doctor.php"
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "php: dev server (public/)",
+      "detail": "Serves the front controller at http://127.0.0.1:8000 — an alternative to putting the folder in XAMPP htdocs. Needs MySQL running.",
+      "type": "shell",
+      "command": "php -S 127.0.0.1:8000 -t public",
+      "windows": {
+        "command": "C:/xampp/php/php.exe -S 127.0.0.1:8000 -t public"
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "db: rebuild from schema.sql + demo data",
+      "detail": "Fresh-install path. Drops nothing: schema.sql uses CREATE TABLE, so it stops if pg_accommodation already exists — run db: drop pg_accommodation first for a clean rebuild. schema.sql is the complete current state, so it already contains migrations 001-006; loading those on top fails by design. Use db: upgrade an older database for that.",
+      "type": "shell",
+      "command": "for f in database/schema.sql database/demo_listing.sql database/demo_neighbourhood_listings.sql database/demo_ratings.sql; do echo \"== $f\"; mysql -u root --protocol=tcp pg_accommodation < \"$f\" || exit 1; done",
+      "windows": {
+        "command": "powershell -NoProfile -Command \"$m='C:\\xampp\\mysql\\bin\\mysql.exe'; $f=@('database\\schema.sql','database\\demo_listing.sql','database\\demo_neighbourhood_listings.sql','database\\demo_ratings.sql'); foreach($x in $f){ Write-Host \"== $x\"; Get-Content -Raw $x | & $m -u root --protocol=tcp pg_accommodation; if($LASTEXITCODE -ne 0){ Write-Error \"failed: $x\"; exit 1 } }\""
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "db: upgrade an older database (migrations 001-006)",
+      "detail": "Upgrade path, for a schema imported before these files existed. Each migration names the database on the command line, so no file holds a USE statement. Stopping at 002 or 003 with 'Duplicate column name' or 'table already exists' means that step is already inside schema.sql — nothing is damaged; skip ahead to the next number.",
+      "type": "shell",
+      "command": "for f in database/migrations/*.sql; do echo \"== $f\"; mysql -u root --protocol=tcp pg_accommodation < \"$f\" || exit 1; done",
+      "windows": {
+        "command": "powershell -NoProfile -Command \"$m='C:\\xampp\\mysql\\bin\\mysql.exe'; Get-ChildItem database\\migrations -Filter *.sql | ForEach-Object { Write-Host ('== ' + $_.FullName); Get-Content -Raw $_.FullName | & $m -u root --protocol=tcp pg_accommodation; if($LASTEXITCODE -ne 0){ Write-Error ('already applied or failed: ' + $_.Name); exit 1 } }\""
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "db: drop pg_accommodation",
+      "detail": "DESTRUCTIVE — removes all accounts, listings and interest records in the local database. Only run against your own XAMPP instance.",
+      "type": "shell",
+      "command": "mysql -u root --protocol=tcp -e \"DROP DATABASE IF EXISTS pg_accommodation\"",
+      "windows": {
+        "command": "C:/xampp/mysql/bin/mysql.exe -u root --protocol=tcp -e \"DROP DATABASE IF EXISTS pg_accommodation\""
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "diagrams: regenerate svg + png",
+      "detail": "Renders docs/diagrams/src/*.puml with the PlantUML jar (downloads it into docs/diagrams/tools on first run).",
+      "type": "shell",
+      "command": "sh docs/diagrams/tools/render.sh",
+      "windows": {
+        "command": "bash docs/diagrams/tools/render.sh"
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "diagrams: rebuild draw.io files",
+      "detail": "Parses the same .puml sources and emits the 8 multi-page .drawio deliverables in docs/diagrams/drawio.",
+      "type": "shell",
+      "command": "node docs/diagrams/tools/make-drawio.js",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "diagrams: validate against sources",
+      "detail": "Fails unless every .drawio page reconciles 1:1 with its .puml symbols (vertices, edges, well-formed XML).",
+      "type": "shell",
+      "command": "node docs/diagrams/tools/check-drawio.js",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "docs: rebuild the printable draft",
+      "detail": "Converts docs/SRS.md + docs/design.md + docs/CHECKLIST.md into docs/report-print.html, replacing each PlantUML fence with its rendered PNG. Run it after editing those files, or after 'diagrams: regenerate svg + png'.",
+      "type": "shell",
+      "command": "php tools/make-print-draft.php",
+      "windows": {
+        "command": "C:/xampp/php/php.exe tools/make-print-draft.php"
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

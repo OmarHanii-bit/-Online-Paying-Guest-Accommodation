@@ -1,0 +1,20 @@
+@startuml
+actor Seeker
+participant "PG Accommodation System" as System
+database MySQL
+Seeker -> System: GET show(id)
+System -> MySQL: Select listing, owner, photos, rating summary
+System --> Seeker: Listing without owner contact + "I'm interested" button
+Seeker -> System: POST interest(id, csrfToken)
+System -> System: require_login() and verify_csrf()
+System -> MySQL: INSERT IGNORE interest, guarded by listing.status = available AND owner.status = active
+System -> MySQL: Confirm the interest row exists
+alt interest stored
+  System --> Seeker: 303 redirect to listing with success flash
+  Seeker -> System: GET show(id)
+  System -> MySQL: Select interest for (listing, seeker)
+  System --> Seeker: Listing with owner contact card
+else listing not available
+  System --> Seeker: 303 redirect to listing with "This accommodation is not available."
+end
+@enduml

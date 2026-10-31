@@ -1,0 +1,12 @@
+# Normalise line endings so a Windows and a macOS checkout produce identical files.
+# Without this, git's autocrlf rewrites the diagram sources on every clone and the
+# regenerated .drawio/.svg output shows as a whole-file change.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.webm binary
+
+*.sh  text eol=lf

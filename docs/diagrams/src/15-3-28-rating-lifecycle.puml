@@ -1,0 +1,21 @@
+@startuml
+title One user's community rating on one listing
+hide empty description
+state "no rating" as N
+state "rating submitted" as R
+state "rating updated" as R2
+state "gone with listing or user" as X
+
+[*] --> N : listing created
+N --> R : non-owner rates 1..5 for both scores\n[CSRF valid, viewer is not the owner]
+R --> R2 : same user resubmits\n/do: ON DUPLICATE KEY UPDATE, still one row
+R2 --> R2 : further updates
+R --> X : listing removed or user deleted\n/do: FK cascade, average recomputes
+R2 --> X : listing removed or user deleted
+X --> [*]
+note bottom of R
+  Demo rows (`is_demo = 1`, `user_id = NULL`) are
+  seeded by the fixture script and never enter this
+  lifecycle; their average is displayed separately.
+end note
+@enduml

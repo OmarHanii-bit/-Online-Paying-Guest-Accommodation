@@ -1,0 +1,32 @@
+@startuml
+start
+:Open Post accommodation / Edit;
+:Trim and read title, description, price,
+currency, area, address and room type;
+if (All required fields valid\n(price > 0, currency and room type in allow-list)?) then (no)
+  :Redisplay form with errors;
+  stop
+endif
+:Create or update the listing row;
+repeat
+  :Read next uploaded photo slot;
+  if (A file was submitted in this slot?) then (no)
+    :Leave the empty slot untouched;
+  else (yes)
+    if (Upload OK, ≤5 MB, MIME is JPG/PNG/WebP, total ≤5?) then (no)
+      :Reject the upload;
+      if (Listing was newly created?) then (yes)
+        :Delete the partial listing\nand any photos already stored;
+      endif
+      :Redisplay form with the error message;
+      stop
+    else (yes)
+      :Store file under a generated random name;
+      :Insert the photo reference;
+    endif
+  endif
+repeat while (More uploaded files?) is (yes)
+:Flash "Accommodation created/saved.";
+:Redirect to listing details (303);
+stop
+@enduml

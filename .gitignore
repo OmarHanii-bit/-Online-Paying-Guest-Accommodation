@@ -1,0 +1,27 @@
+# Runtime data — uploaded photos are user content, not source
+public/uploads/*
+!public/uploads/.htaccess
+
+# Local environment / tooling
+.env
+*.log
+php.ini
+/vendor/
+node_modules/
+
+# Third-party renderer fetched by docs/diagrams/tools/render.sh
+docs/diagrams/tools/plantuml.jar
+
+# OS and editor cruft
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+*.sublime-workspace
+
+# VS Code: share the four workspace files the group agreed on, ignore personal state
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json

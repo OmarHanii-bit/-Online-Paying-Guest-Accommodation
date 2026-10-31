@@ -1,0 +1,31 @@
+@startuml
+title Deployment — XAMPP local development
+node "Client device" as CLIENT {
+  artifact "Browser (desktop / mobile)\nBootstrap 5 responsive pages" as BROWSER2
+}
+node "XAMPP host 127.0.0.1" as HOST {
+  node "Apache HTTPD" as APACHE {
+    artifact "Document root public/\nindex.php, assets/, uploads/" as WEBROOT
+  }
+  node "PHP 8 runtime" as PHPRT {
+    artifact "app/Controllers, app/Models,\napp/Core, app/Views" as APPCODE
+  }
+  node "MySQL 8 (InnoDB)" as MY {
+    database "pg_accommodation" as SQL2
+  }
+  file "public/uploads/" as UPL
+  file "PHP error log" as LOGF
+}
+artifact "Git / GitHub (source control)" as GIT
+
+BROWSER2 --> WEBROOT : HTTPS (HTTP locally)
+WEBROOT --> APPCODE : front controller include
+APPCODE --> SQL2 : PDO prepared statements
+APPCODE --> UPL : listing photo files
+APPCODE --> LOGF : error_log()
+GIT ..> APPCODE : versioned
+note bottom of UPL
+  Names are server-generated random hex, so a
+  guessed URL cannot enumerate uploaded files.
+end note
+@enduml

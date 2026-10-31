@@ -1,0 +1,23 @@
+@startuml
+actor Administrator
+participant "PG Accommodation System" as System
+database MySQL
+Administrator -> System: GET admin
+System -> System: require_admin()
+System -> MySQL: Count users, non-removed listings, interests
+MySQL --> System: Counts
+System --> Administrator: Dashboard with three stat cards
+Administrator -> System: GET admin-users
+System -> MySQL: Select all accounts ordered by created_at
+System --> Administrator: User table with Block/Delete actions
+Administrator -> System: POST admin-user-action(id, operation, csrfToken)
+System -> System: require_admin(), verify_csrf(), refuse self-moderation
+alt operation = block | unblock
+  System -> MySQL: UPDATE users SET status
+else operation = delete
+  System -> MySQL: Select owned listing photo names
+  System -> MySQL: DELETE FROM users (cascades to listings, photos, interests, ratings)
+  System -> System: Unlink retrieved photo files from public/uploads
+end
+System --> Administrator: 303 redirect to admin-users with confirmation flash
+@enduml

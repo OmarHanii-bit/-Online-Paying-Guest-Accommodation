@@ -1,0 +1,37 @@
+@startuml
+start
+:Open Administration;
+if (Session role = admin?) then (no)
+  :Reject with 403;
+  stop
+endif
+:Show user, listing and interest counts;
+repeat
+  :Choose Manage users or Review listings;
+  :Select a moderation operation;
+  if (Operation is block/unblock/delete on own admin account?) then (yes)
+    :Flash "You cannot change your own administrator account here.";
+  else (no)
+    if (POST with valid CSRF token?) then (no)
+      :Reject request (400);
+      stop
+    endif
+    if (Operation = delete user?) then (yes)
+      :Delete account;
+      :Cascade listings, photos, interests, ratings;
+      :Delete photo files from storage;
+    elseif (Operation = remove listing?) then (yes)
+      :Delete listing;
+      :Cascade photos, interests, ratings;
+      :Delete photo files from storage;
+    else (block / unblock)
+      :Set user status to blocked or active;
+      :Blocked user loses any live session on next request;
+    endif
+    :Flash "moderation updated";
+  endif
+  :Redirect back to the moderation list (303);
+repeat while (More moderation work?) is (yes)
+-> no;
+stop
+@enduml

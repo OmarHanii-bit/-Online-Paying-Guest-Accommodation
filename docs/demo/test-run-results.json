@@ -1,0 +1,106 @@
+[
+  {
+    "id": "TC-02",
+    "title": "Duplicate email rejected",
+    "expected": "Registration rejected; no duplicate account",
+    "verdict": "PASS",
+    "detail": "rejectionMessageShown=yes exactlyOneAccountForThatEmail=yes",
+    "notes": "rows for tc-seeker-a@example.test = 1"
+  },
+  {
+    "id": "TC-05",
+    "title": "Profile email clash rejected",
+    "expected": "Save rejected; current profile intact",
+    "verdict": "PASS",
+    "detail": "rejectionMessageShown=yes seekerBEmailIntact=yes seekerAEmailUnchanged=yes",
+    "notes": "B row = tc-seeker-b@example.test, A row = tc-seeker-a@example.test"
+  },
+  {
+    "id": "TC-06",
+    "title": "Wrong current password rejected",
+    "expected": "Password remains unchanged",
+    "verdict": "PASS",
+    "detail": "rejectionMessageShown=yes storedHashUnchanged=yes originalPasswordStillLogsIn=yes",
+    "notes": "hash before = $2y$10$hPWRh..., hash after = $2y$10$hPWRh..."
+  },
+  {
+    "id": "TC-11",
+    "title": "Repeated interest stays one row",
+    "expected": "Only one row per listing/seeker pair",
+    "verdict": "PASS",
+    "detail": "firstSubmitFlash=yes contactHiddenBeforeInterest=yes oneRowAfterFirstSubmit=yes stillOneRowAfterCraftedSecondSubmit=yes ownerContactRevealed=yes",
+    "notes": "interest rows after 1st = 1, after crafted 2nd = 1; owner-contact panels before/after = 0/1"
+  },
+  {
+    "id": "TC-26a",
+    "title": "Owner rating own listing denied",
+    "expected": "Owner rating is denied; nothing saved",
+    "verdict": "PASS",
+    "detail": "noRateFormOfferedToOwner=yes httpStatus403=yes denialMessageShown=yes noRatingRowSaved=yes",
+    "notes": "crafted POST answered HTTP 403, owner rating rows = 0"
+  },
+  {
+    "id": "TC-26b",
+    "title": "Out-of-range rating rejected",
+    "expected": "Invalid scores rejected without saving",
+    "verdict": "PASS",
+    "detail": "rejectionMessageShown=yes noRowSaved=yes stillNoRow=yes",
+    "notes": "rating rows before = 0, after = 0"
+  },
+  {
+    "id": "TC-28",
+    "title": "Dark appearance applies everywhere",
+    "expected": "Choice is stored per account and renders on every page",
+    "verdict": "PASS",
+    "detail": "darkOnSettingsPage=yes darkOnSearchPage=yes storedThemeIsDark=yes",
+    "notes": "html data-bs-theme: settings=dark home=dark; stored theme=dark"
+  },
+  {
+    "id": "TC-29",
+    "title": "Unknown theme value refused",
+    "expected": "Rejected with a message; stored appearance unchanged",
+    "verdict": "PASS",
+    "detail": "rejectionMessageShown=yes storedThemeStillDark=yes noThemeColumnOverwritten=yes",
+    "notes": "crafted POST answered HTTP 303, stored theme after it = dark"
+  },
+  {
+    "id": "TC-30",
+    "title": "Settings save needs the token",
+    "expected": "A wrong token is refused and nothing is stored",
+    "verdict": "PASS",
+    "detail": "httpStatus400=yes refusalTextReturned=yes storedThemeUnchanged=yes",
+    "notes": "answered HTTP 400, stored theme still = dark"
+  },
+  {
+    "id": "TC-31",
+    "title": "Settings is login-guarded",
+    "expected": "Anonymous visitor reaches the login page, not Settings",
+    "verdict": "PASS",
+    "detail": "redirectedToLogin=yes noSettingsControlsShown=yes",
+    "notes": "landed on http://127.0.0.1:8000/index.php?action=login, theme controls = 0"
+  },
+  {
+    "id": "TC-32",
+    "title": "Saved search stores once",
+    "expected": "Over-long label rejected; repeating a label updates one row",
+    "verdict": "PASS",
+    "detail": "overLongLabelSavedNothing=yes exactlyOneRowAfterRepeatingTheLabel=yes firstSaveStoredTheFilters=yes repeatUpdatedThatSameRow=yes settingsPageListsIt=yes",
+    "notes": "crafted POST answered HTTP 303; stored row after save = Maadi under 12000|Maadi|12000.00; after repeat = Maadi under 12000|Maadi|9000.00"
+  },
+  {
+    "id": "TC-33",
+    "title": "Another account cannot delete it",
+    "expected": "Deleting by id alone removes nothing belonging to someone else",
+    "verdict": "PASS",
+    "detail": "rowStillExistsAfterForeignDelete=yes attackerSeesNoErrorPage=yes",
+    "notes": "crafted POST answered HTTP 303, rows with that id afterwards = 1"
+  },
+  {
+    "id": "TC-19",
+    "title": "Mobile width stays usable",
+    "expected": "Controls usable, no horizontal page overflow",
+    "verdict": "PASS",
+    "detail": "noOverflowOnSearchPage=yes noOverflowOnDetailPage=yes noOverflowOnListingForm=yes",
+    "notes": "overflow px (home/detail/form) = 0/0/0 at 390 x 844"
+  }
+]
