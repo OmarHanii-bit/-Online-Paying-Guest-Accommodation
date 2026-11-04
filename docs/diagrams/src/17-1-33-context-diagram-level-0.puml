@@ -1,0 +1,14 @@
+@startuml
+title DFD Level 0 — Online Paying Guest Accommodation
+left to right direction
+actor "Visitor / seeker" as Seeker
+actor "Accommodation owner" as Owner
+actor Administrator
+usecase "0. Online Paying Guest\nAccommodation System" as System
+Seeker --> System : search criteria, registration,\ninterest and rating input
+System --> Seeker : search results, listing details,\ncontact after interest
+Owner --> System : account, listing, photo,\nand profile data
+System --> Owner : saved listings, interest records,\nand listing status
+Administrator --> System : moderation commands
+System --> Administrator : account/listing records\nand system counts
+@enduml

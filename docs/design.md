@@ -7,69 +7,124 @@ after editing a block: `node docs/diagrams/tools/split-puml.js && sh docs/diagra
 
 ## 1. Use-case diagram
 
-The compact overview below shows actor coverage. [`use-case-diagram.puml`](use-case-diagram.puml) is the full-sized version with the package breakdown and `<<include>>`/`<<extend>>` relations, and §2–§9 of this document plus SRS §4.1 give the behavioral descriptions.
+The actor-focused diagrams keep each association set small and easy to follow. The full-sized
+[`use-case-diagram.puml`](use-case-diagram.puml) adds the actor generalizations and
+`<<include>>`/`<<extend>>` relationships; §2–§9 of this document and SRS §4.1 describe the flows.
+
+### 1.1 Visitor use cases
 
 ```plantuml
 @startuml
 left to right direction
+skinparam shadowing false
+skinparam ActorBorderColor #284B63
+skinparam UsecaseBackgroundColor #F1F6FA
+skinparam UsecaseBorderColor #426A83
+
 actor Visitor
-actor User
-actor Owner
-actor Seeker
-actor Administrator
-User <|-- Owner
-User <|-- Seeker
-User <|-- Administrator
 rectangle "PG Accommodation System" {
-  usecase "Register / log in / log out" as UC1
-  usecase "Search and view listings" as UC2
-  usecase "Manage profile and password" as UC3
-  usecase "Create / edit / delete listing" as UC4
-  usecase "Set listing status" as UC5
-  usecase "Upload listing photos" as UC6
-  usecase "Express interest" as UC7
-  usecase "View owner contact" as UC8
-  usecase "Review listing interests" as UC9
-  usecase "Moderate users and listings" as UC10
-  usecase "View system counts" as UC11
-  usecase "View listing and owner ratings" as UC12
-  usecase "Submit or update ratings" as UC13
-  usecase "Manage settings and saved searches" as UC14
-  usecase "Change the interface language" as UC15
+  usecase "Register, log in,\nand log out" as UC1
+  usecase "Search and view\naccommodation" as UC2
+  usecase "View listing\nand owner ratings" as UC3
+  usecase "Choose interface\nlanguage" as UC4
 }
-Visitor --> UC1
-Visitor --> UC2
-Visitor --> UC15
-User --> UC3
-Owner --> UC4
-Owner --> UC5
-Owner --> UC6
-Seeker --> UC7
-Seeker --> UC8
-Owner --> UC9
-Administrator --> UC10
-Administrator --> UC11
-Visitor --> UC12
-User --> UC12
-Seeker --> UC13
-User --> UC14
-User --> UC15
-UC4 ..> UC6 : <<include>>\n[on save with photos]
-UC4 ..> UC5 : <<include>>\n[from My listings]
-UC1 ..> UC3 : <<include>>\n[profile setup after login]
-UC7 ..> UC8 : <<extend>>\n[only once an interest row exists]
-UC13 ..> UC2 : <<extend>>\n[reached from a listing card]
-UC14 ..> UC2 : <<extend>>\n[saved from the results page while signed in]
-UC10 ..> UC11 : <<extend>>\n[dashboard opened first]
-legend bottom
-  A --> (UC)      association: actor participates
-  User <|-- Owner generalization: role/specialisation
-                     (also Seeker, Administrator)
-  UC4 ..> UC6 <<include>>  mandatory behaviour, always run
-  UC7 ..> UC8 <<extend>>   conditional behaviour, own guard
-endlegend
+Visitor -- UC1
+Visitor -- UC2
+Visitor -- UC3
+Visitor -- UC4
 @enduml
 ```
+
+### 1.2 Registered user use cases
+
+```plantuml
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam ActorBorderColor #284B63
+skinparam UsecaseBackgroundColor #F1F6FA
+skinparam UsecaseBorderColor #426A83
+
+actor "Registered user" as User
+rectangle "PG Accommodation System" {
+  usecase "Manage profile\nand password" as UC1
+  usecase "Manage settings\nand saved searches" as UC2
+  usecase "Choose interface\nlanguage" as UC3
+}
+User -- UC1
+User -- UC2
+User -- UC3
+@enduml
+```
+
+### 1.3 Seeker use cases
+
+```plantuml
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam ActorBorderColor #284B63
+skinparam UsecaseBackgroundColor #F1F6FA
+skinparam UsecaseBorderColor #426A83
+
+actor Seeker
+rectangle "PG Accommodation System" {
+  usecase "Search and view\naccommodation" as UC1
+  usecase "Express interest\nand view owner contact" as UC2
+  usecase "View and submit\nlisting ratings" as UC3
+}
+Seeker -- UC1
+Seeker -- UC2
+Seeker -- UC3
+@enduml
+```
+
+### 1.4 Owner use cases
+
+```plantuml
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam ActorBorderColor #284B63
+skinparam UsecaseBackgroundColor #F1F6FA
+skinparam UsecaseBorderColor #426A83
+
+actor Owner
+rectangle "PG Accommodation System" {
+  usecase "Create, edit or delete\na listing" as UC1
+  usecase "Upload photos and\nset listing status" as UC2
+  usecase "Review interested\nseekers" as UC3
+}
+Owner -- UC1
+Owner -- UC2
+Owner -- UC3
+@enduml
+```
+
+### 1.5 Administrator use cases
+
+```plantuml
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam ActorBorderColor #284B63
+skinparam UsecaseBackgroundColor #F1F6FA
+skinparam UsecaseBorderColor #426A83
+
+actor Administrator
+rectangle "PG Accommodation System" {
+  usecase "Block, unblock or\ndelete users" as UC1
+  usecase "Review and remove\nlistings" as UC2
+  usecase "View system counts" as UC3
+}
+Administrator -- UC1
+Administrator -- UC2
+Administrator -- UC3
+@enduml
+```
+
+Owner and seeker are roles a registered user may both perform; the diagrams separate those flows
+for readability rather than implying separate account types.
 
 ## 2. Activity diagrams
 
@@ -700,7 +755,15 @@ Every persisted relationship in the schema, with the notation a reviewer expects
 @startuml
 title Logical model — cardinality (crow's foot) with participation annotated
 hide circle
+top to bottom direction
 skinparam linetype ortho
+skinparam nodesep 65
+skinparam ranksep 75
+skinparam entity {
+  BackgroundColor #F7FAFC
+  BorderColor #486581
+  FontColor #243B53
+}
 entity users {
   * id : BIGINT <<PK>>
 }
@@ -734,22 +797,28 @@ entity saved_searches {
   ..
   o user_id : BIGINT <<FK, NOT NULL>>
 }
-users ||--o{ listings : "R-1 owns\nowner total / user partial\n{non-identifying, cascade}"
-listings ||--o{ listing_photos : "R-2 has (0..5)\nphoto total / listing partial\n{non-identifying, cascade}"
-users ||--o{ interests : "R-3 expresses\n{non-identifying, cascade}"
-listings ||--o{ interests : "R-3 receives\n{unique pair -> 1:1 per pair}"
-listings ||--o{ listing_ratings : "R-4 receives\n{CHECK 1..5, cascade}"
-users |o--o{ listing_ratings : "R-5 submits\n{user side optional: demo rows}"
-users ||--o| user_preferences : "R-6 chooses\nuser partial / row total\n{identifying: PK is the FK}"
-users ||--o{ saved_searches : "R-7 saves\n{unique label per user, cascade}"
-note bottom of listing_ratings
-  `||` total participation on the required end,
-  `|o` optional participation where the FK is nullable,
-  `o|` the zero-or-one end that makes R-6 a 1:0..1 link.
-  Six of the seven relationships are non-identifying:
-  no FK enters their primary keys. R-6 is the exception —
-  `user_preferences.user_id` is both.
-end note
+
+users -[hidden]right- listings
+user_preferences -[hidden]right- saved_searches
+users -[hidden]down- user_preferences
+saved_searches -[hidden]right- listing_photos
+listing_photos -[hidden]down- interests
+interests -[hidden]right- listing_ratings
+
+users ||--o{ listings : R-1
+listings ||--o{ listing_photos : R-2
+users ||--o{ interests : R-3a
+listings ||--o{ interests : R-3b
+listings ||--o{ listing_ratings : R-4
+users |o--o{ listing_ratings : R-5
+users ||--o| user_preferences : R-6
+users ||--o{ saved_searches : R-7
+
+legend bottom
+  || = exactly one,  o{ = zero or many,  o| = zero or one
+  |o marks optional participation; relationship details are in the table above.
+  R-6 is identifying because user_preferences.user_id is its primary key and foreign key.
+endlegend
 @enduml
 ```
 
@@ -1497,7 +1566,7 @@ fatal without are `PHPIniDir` (without it mod_php loads no extensions and every 
 | Domain entity objects + Repository (the classes drawn in §6) | PHP arrays from the DAO are enough for 7 tables; entity hydration would add indirection without behavior today | Ratings/interest rules grow beyond a guard clause, or unit tests must run without a database |
 | **Observer** | Owners read the interest list on demand; there is no push channel. The Settings switches record intent only — nothing observes an event and sends it (§10.8 D-8) | Email/in-app notification when interest or a rating arrives, now that the preference flags exist to gate it |
 | **Strategy / Specification** for search filters | `Listing::search()` builds one WHERE clause with four conditions; a filter-object hierarchy is more code for the same result | Two more filter dimensions plus sorting and paging options |
-| **Dependency Injection container** | Static `Database::connection()` is adequate at four controllers; a container is framework-scale machinery | Multiple environments/databases or test doubles |
+| **Dependency Injection container** | Static `Database::connection()` is adequate at five controllers; a container is framework-scale machinery | Multiple environments/databases or test doubles |
 | **Unit of Work / DB transaction** | Photo storage is the filesystem, so a transaction alone cannot make the flow atomic | Move uploads to object storage, or require all-or-nothing multi-row writes |
 | **Controller middleware pipeline** | Route table is explicit and short; guards are visible at the top of each action | Route count grows enough that a missed guard becomes a realistic risk |
 
@@ -1648,15 +1717,14 @@ S-01 Find a room                                  S-02 Listing details
 
 ### 12.2 Team roles
 
-Project instructions require each member's role to be stated in every report. Replace the placeholders with the registered names before submission.
+The four editable member slots below should be replaced with registered names and roll numbers before submission. The role split is identical to SRS §11 and appears in both generated reports.
 
-| Member | Phase 1 responsibilities | Phase 2 responsibilities |
-|---|---|---|
-| Student A — requirements lead | SRS introduction, FR/NFR tables, traceability | Re-verify SRS against the implemented screens; own §11 front-end design |
-| Student B — analysis lead | Use-case and activity diagrams, UC descriptions | §2, §3 diagrams, §8 object diagram, §9 communication diagram |
-| Student C — design lead | ER diagram, database specification, class diagrams | §10 architecture and pattern analysis, §12.1 module inventory |
-| Student D — implementation lead | Prototype scaffolding, MVC skeleton | Modules M1, M2, M7; deviations register D-1…D-3 |
-| Student E — test lead | Draft test-case table | §13/§14 execution, manual test video, regression of the guard cases in `TR-09` |
+| Member (name and roll number) | Role | Phase 1 responsibilities | Phase 2 responsibilities |
+|---|---|---|---|
+| Member 1 — Full name: __________; Roll no.: __________ | Requirements and documentation lead | Scope, glossary, functional/non-functional requirements, traceability | Reconcile requirements with delivered features; maintain the SRS and front-end design |
+| Member 2 — Full name: __________; Roll no.: __________ | Analysis and diagrams lead | Use cases, activity diagrams, and use-case descriptions | Data-flow, sequence, object, communication, and state diagrams |
+| Member 3 — Full name: __________; Roll no.: __________ | Data and design lead | ER model, relational specification, and domain class model | Architecture, design patterns, database specification, and module inventory |
+| Member 4 — Full name: __________; Roll no.: __________ | Implementation and verification lead | MVC prototype and test-case planning | Application modules, test execution, regression evidence, and demo recording |
 
 ## 13. Test cases
 
@@ -1844,7 +1912,7 @@ Every relationship kind a reviewer expects in this diagram set, with where it ap
 | Composition (filled diamond) | yes | §6, §7 | `Listing *--> ListingPhoto`; `FrontController *--> ListingController` |
 | Aggregation (open diamond) | **no** | stated in §6 and §7 notes | No part survives its whole: every parent link is `ON DELETE CASCADE`, so the weaker bond would misstate behaviour |
 | Generalization | yes | §1, §6 | `Administrator --\|> User` role subclass |
-| Realization (interface) | **no** | §10.8 D-6 | No `interface`/`abstract` class exists in the code; all four controllers and all four models are `final` with no parent. Adding `DataAccess` is the one change that would make this row truthful |
+| Realization (interface) | **no** | §10.8 D-6 | No `interface`/`abstract` class exists in the code; all five controllers and all four models are `final` with no parent. Adding `DataAccess` is the one change that would make this row truthful |
 | Dependency `<<use>>` | yes | §6, §7 | `AuthController ..> User` |
 | Dependency `<<create>>` | yes | §6, §7 | `Listing ..> PDOStatement` |
 | Association class | yes | §6 | `Interest`, `ListingRating` resolving the two M:N associations |
@@ -1891,3 +1959,75 @@ Every relationship kind a reviewer expects in this diagram set, with where it ap
 | Component provided/required interface | annotated | §10.1 | dependency arrows; formal ball-and-socket notation is omitted because the interfaces are functions, not contracts |
 | Deployment communication path | yes | §10.2 | browser → document root → PHP runtime → MySQL → files |
 | Traceability link (diagram ↔ code) | yes | §10.3–§10.8, §16 | every pattern row cites file and line |
+
+## 17. Data-flow diagrams
+
+These diagrams show the system boundary and the principal data paths. The Level 0 view treats the application as one process; the Level 1 view decomposes it into account, listing/search, interest/rating, and moderation/settings processes and the data stores they access. They complement the UML interaction diagrams and do not claim to model execution timing.
+
+### 17.1 Context diagram (Level 0)
+
+```plantuml
+@startuml
+title DFD Level 0 — Online Paying Guest Accommodation
+left to right direction
+actor "Visitor / seeker" as Seeker
+actor "Accommodation owner" as Owner
+actor Administrator
+usecase "0. Online Paying Guest\nAccommodation System" as System
+Seeker --> System : search criteria, registration,\ninterest and rating input
+System --> Seeker : search results, listing details,\ncontact after interest
+Owner --> System : account, listing, photo,\nand profile data
+System --> Owner : saved listings, interest records,\nand listing status
+Administrator --> System : moderation commands
+System --> Administrator : account/listing records\nand system counts
+@enduml
+```
+
+### 17.2 Decomposed data-flow diagram (Level 1)
+
+```plantuml
+@startuml
+title DFD Level 1 — Principal application processes and stores
+left to right direction
+actor "Visitor / user" as User
+actor Owner
+actor Administrator
+usecase "1.0 Account\nand session" as Account
+usecase "2.0 Listing\nand search" as Listings
+usecase "3.0 Interest\nand ratings" as Interactions
+usecase "4.0 Moderation,\nsettings and language" as AdminSettings
+database "D1 Users" as D1
+database "D2 Listings\nand photos" as D2
+database "D3 Interests\nand ratings" as D3
+database "D4 Preferences\nand saved searches" as D4
+User --> Account : registration and\nlogin credentials
+Account --> User : session result and\nprofile response
+Account --> D1 : account and profile changes
+D1 --> Account : account and role data
+User --> Listings : filters and listing request
+Owner --> Listings : listing details and photos
+Listings --> User : search results and listing details
+Listings --> Owner : listing status and save result
+Listings --> D2 : listing, photo, and status changes
+D2 --> Listings : available listings and photos
+User --> Interactions : interest and rating
+Interactions --> User : rating result and eligible contact
+Interactions --> Owner : interest list and rating summary
+Interactions --> D1 : account identity lookup
+D1 --> Interactions : seeker and owner records
+Interactions --> D2 : listing availability lookup
+D2 --> Interactions : listing and owner reference
+Interactions --> D3 : interest and rating changes
+D3 --> Interactions : interest and rating records
+User --> AdminSettings : preferences, language,\nand saved-search actions
+Administrator --> AdminSettings : moderation commands
+AdminSettings --> User : saved preferences and\nmoderation response
+AdminSettings --> Administrator : system counts and results
+AdminSettings --> D1 : user moderation and preferences
+AdminSettings --> D2 : listing moderation
+AdminSettings --> D4 : preferences and saved searches
+D1 --> AdminSettings : account and role records
+D2 --> AdminSettings : listing counts and records
+D4 --> AdminSettings : stored preferences and searches
+@enduml
+```

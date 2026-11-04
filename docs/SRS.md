@@ -30,12 +30,38 @@ The system does not process rent payments, verify property ownership, guarantee 
 | Seeker | User who searches for accommodation and may express interest |
 | Listing | A room/accommodation record and its photos |
 | Interest | A recorded expression of interest linking a user and a listing |
+| CRUD | Create, read, update, and delete operations |
+| CSRF | Cross-site request forgery; a request made without the user's intended action |
+| Data flow diagram (DFD) | A model of processes, external entities, data stores, and data flows |
+| Foreign key | A relational constraint linking a row to a row in another table |
+| Functional requirement (FR) | A testable statement of a system capability |
+| HTTPS | HTTP protected by transport-layer encryption |
+| MVC | Model-View-Controller separation of data access, request handling, and presentation |
+| NFR | Non-functional requirement describing a quality or constraint |
+| PDO | PHP Data Objects, the database access interface used by the application |
+| Personally identifiable information (PII) | Data that can identify or contact a person, such as an email address |
 | Preference | One account's stored appearance and notification-switch values |
 | Saved search | A named copy of the five search controls, reopenable or removable from the Settings screen |
+| Responsive design | A layout that adapts to different screen sizes |
+| Session | Server-side state associated with a browser after authentication |
+| SQL | Structured Query Language used to query and modify relational data |
+| SRS | Software Requirements Specification |
+| XSS | Cross-site scripting; execution of untrusted content as browser code |
 | Administrator | Authorized account that moderates users and listings |
 
 ### 1.4 References and related services
 The project brief identifies SpareRoom, Airbnb, and OLX / Property Finder (Egypt) as comparable services. The system’s intended positioning is local paying-guest rooms, longer-term stays, and a simple core experience. These are broad-purpose comparisons, not technical benchmark claims.
+
+### 1.5 Business need and objectives
+Students and workers moving to an unfamiliar area need a focused way to discover longer-term rooms, while owners need a simple way to publish availability and review interest. General property and travel services do not specifically target the local paying-guest use case. This student prototype addresses that need by:
+
+1. bringing room discovery, listing publication, and interest in one browser-based system;
+2. helping seekers narrow results by area, room type, currency, and price without comparing unlike currencies;
+3. letting owners manage their own listings and review interested seekers;
+4. protecting account and contact data with authentication, ownership checks, and controlled contact disclosure; and
+5. providing a maintainable, testable baseline that can be extended after evaluation.
+
+These are project objectives, not measured commercial outcomes. The prototype does not guarantee listing accuracy, tenant placement, or revenue.
 
 ## 2. Overall description
 
@@ -55,6 +81,9 @@ The product is a web application implemented with PHP 8, object-oriented PHP, MV
 - Server-rendered MVC application; public web root is `public/`.
 - Database credentials are configured outside source control.
 - The project is intended to run locally under XAMPP; deployment requires HTTPS and production-grade configuration.
+- **Local hardware, minimum:** a dual-core 2 GHz processor, 4 GB RAM, and 2 GB free disk space for the application, PHP, database, and a small set of test uploads.
+- **Local hardware, recommended:** a quad-core 2 GHz or faster processor, 8 GB RAM, and 10 GB free disk space to allow the database, browser, editor, and test evidence to run together. These are planning estimates, not benchmark results; upload storage grows with user content.
+- A public deployment additionally needs a persistent database, persistent upload storage, and a TLS-enabled endpoint; a local workstation configuration is not a production capacity claim.
 
 ### 2.4 Assumptions and dependencies
 - Users provide valid contact details and are responsible for confirming listing information.
@@ -70,6 +99,9 @@ The product is a web application implemented with PHP 8, object-oriented PHP, MV
 ### 2.5 Declared deviations carried into this revision
 The Settings feature ships three partial implementations. They are recorded in `design.md` §10.8 as **D-8** (notification switches persist, nothing is delivered because no mail server is configured), **D-10** (the Plan card is static and there is no billing), and **D-11** (the Inbox counts `interests` rows because there is no private-message store). FR-13…FR-17 are written so that they promise only what the code does; each deviation above bounds what those requirements mean in operation.
 **D-9, the Language select, is closed.** The selector is active, persists the choice for the account and the browser, and all six translation catalogues ship complete — 215 strings each, verified by `php tools/check-languages.php`, which fails when a string is missing, stale, or loses a placeholder. Arabic additionally flips the layout to right-to-left. Recorded as TC-34…TC-36 and TR-11 in `design.md`.
+
+### 2.6 Reused software components
+The system reuses PHP's PDO MySQL driver for database connectivity, MySQL or compatible MariaDB for relational storage, Bootstrap 5.3 for responsive components and theming, and the browser's HTML, CSS, JavaScript, and form controls. XAMPP packages the local PHP/Apache/MySQL development stack. These components are configured or used by the project; the application does not claim to implement or redistribute them. No payment, mapping SDK, identity-provider, messaging, or notification-delivery component is integrated.
 
 ## 3. External interface requirements
 
@@ -397,10 +429,10 @@ The implementation uses a lightweight MVC architecture behind a single front con
 
 - **Model:** `app/Models/User.php`, `app/Models/Listing.php`, `app/Models/Preference.php` and `app/Models/SavedSearch.php` own all SQL and the data-integrity guards (availability, ownership, one-rating-per-pair, one-settings-row-per-account, one saved search per user/label) as DAO/Record-Gateway classes returning row arrays.
 - **View:** thirteen page templates plus the layout and three partials under `app/Views`, composed through a shared layout with a reusable error partial and a shared map-link partial, and one partial that deliberately stands outside the layout — `partials/setup-error.php` renders on its own so a page explaining a broken database cannot itself need one; HTML5, Bootstrap 5.3.3, the project stylesheet with its `[data-bs-theme="dark"]` block, and a short progressive-enhancement script.
-- **Controller:** `AuthController`, `ListingController`, `AdminController`, `SettingsController` (Page Controllers) handle guards, CSRF verification, validation, workflow, and response selection.
+- **Controller:** `AuthController`, `ListingController`, `AdminController`, `SettingsController` and `LanguageController` (Page Controllers) handle guards, CSRF verification, validation, workflow, and response selection.
 - **Core:** `app/Core/Database.php` exposes one request-scoped PDO connection (lazy static Singleton); `app/Core/helpers.php` provides escaping, URL, map-link URL, redirect, flash, CSRF, render, appearance and access-guard helpers.
 
-The front controller at `public/index.php` maps the 24 `action` values to controller methods and holds the session policy, the blocked-account re-check, and the global error handler. The four newest routes are `settings`, `settings-update`, `save-search` and `remove-saved-search` (`design.md` §10.3). The web server document root must be `public/`, keeping application source and configuration outside the directly served directory.
+The front controller at `public/index.php` maps the 25 `action` values to controller methods and holds the session policy, the blocked-account re-check, and the global error handler. The five newest routes are `settings`, `settings-update`, `save-search`, `remove-saved-search` and `language` (`design.md` §10.3). The web server document root must be `public/`, keeping application source and configuration outside the directly served directory.
 
 **Architectural patterns:** Model-View-Controller, Front Controller, Page Controller, Template View with a Two-Step View layout, partial view components, and a separated web root.
 **Design patterns:** Singleton (PDO connection), DAO/Record Gateway, guard clauses for role and ownership authorization, Post/Redirect/Get with a flash session, a compensating action for partially failed photo uploads, and static factory methods that embed domain rules in SQL.
@@ -475,12 +507,63 @@ The implementation is organized into the following modules; `design.md` §12.1 l
 
 ## 11. Team roles
 
-Project instructions require every member's role to be stated in each report. Replace the placeholders with registered names before submission; the same table appears in `design.md` §12.2.
+The brief specifies a team of three to five. The four rows below are editable slots for the registered names and roll numbers; replace each slot with the actual team member before submission. The same role assignment is included in both IEEE reports and the project overview.
 
-| Member | Role | Phase 1 | Phase 2 |
+| Member (name and roll number) | Role | Phase 1 responsibilities | Phase 2 responsibilities |
 |---|---|---|---|
-| Student A | Requirements lead | FR/NFR tables, scope, traceability draft | Re-verified SRS against the delivered screens |
-| Student B | Analysis lead | Use-case and activity diagrams | Extra activity diagrams, SSDs, object and communication diagrams |
-| Student C | Design lead | ER diagram, class diagrams | Architecture and pattern analysis (§10 of `design.md`) |
-| Student D | Implementation lead | Prototype skeleton | Modules M1, M2, M7; deviation register |
-| Student E | Test lead | Test-case table draft | Test execution, results, manual test video |
+| Member 1 — Full name: __________; Roll no.: __________ | Requirements and documentation lead | Scope, glossary, functional/non-functional requirements, traceability | Reconcile requirements with delivered features; maintain the SRS and front-end design |
+| Member 2 — Full name: __________; Roll no.: __________ | Analysis and diagrams lead | Use cases, activity diagrams, and use-case descriptions | Data-flow, sequence, object, communication, and state diagrams |
+| Member 3 — Full name: __________; Roll no.: __________ | Data and design lead | ER model, relational specification, and domain class model | Architecture, design patterns, database specification, and module inventory |
+| Member 4 — Full name: __________; Roll no.: __________ | Implementation and verification lead | MVC prototype and test-case planning | Application modules, test execution, regression evidence, and demo recording |
+
+## 12. User requirements
+
+The following user goals describe outcomes in the users' language; the detailed system obligations remain the testable FR and NFR statements in §§4–5.
+
+| ID | User requirement | User class | Related requirements |
+|---|---|---|---|
+| UR-01 | I need to browse available rooms and narrow results using area, room type, currency, and price. | Visitor / seeker | FR-05 |
+| UR-02 | I need to register, sign in, and keep my profile and password under my control. | Registered user | FR-01, FR-02 |
+| UR-03 | I need to publish and maintain a room listing, photos, and its availability status. | Owner | FR-03, FR-04 |
+| UR-04 | I need to express interest and see an owner's contact details only after I do so. | Seeker | FR-06 |
+| UR-05 | I need to review interest in my own listings without exposing it to other users. | Owner | FR-07 |
+| UR-06 | I need to moderate accounts and remove inappropriate listings. | Administrator | FR-08, FR-09, FR-10 |
+| UR-07 | I need community and sample ratings to be clearly distinguished. | Visitor / registered user | FR-11, FR-12 |
+| UR-08 | I need to manage appearance, preferences, saved searches, and interface language. | Registered user / visitor | FR-13…FR-18 |
+
+## 13. System evolution
+
+The current release is a local-development prototype. A future release should be prioritized with the project owner and evaluated against privacy, legal, and operational requirements before implementation:
+
+1. connect the notification preferences to a verified email or push transport, with consent and delivery controls;
+2. add private messaging only after defining retention, abuse reporting, and access rules;
+3. add property or user verification and a moderation workflow before treating listings as trusted;
+4. consider reservation, payment, and subscription features only with a payment provider, financial controls, and a revised scope; and
+5. measure performance on a documented hosted environment before setting capacity targets.
+
+These are future options, not delivered functions or commitments.
+
+## 14. Alphabetical index
+
+Entries point to sections in this Markdown specification. The generated Word reports include the same index entries; page numbers should be refreshed in Word after opening the document.
+
+| Entry | Section |
+|---|---|
+| Administrator | 1.3, 2.2, 12 |
+| Bootstrap | 2.1, 2.6, 3.1 |
+| Contact disclosure | 1.2, 4, 12 |
+| CSRF | 1.3, 5 |
+| Data flow diagram | 1.3, `design.md` §17 |
+| Database | 2.3, 6 |
+| Foreign key | 1.3, 6 |
+| Functional requirement | 1.3, 4, 9 |
+| Hardware | 2.3 |
+| HTTPS | 1.3, 2.3 |
+| MVC | 1.3, 2.1, 7 |
+| NFR | 1.3, 5, 9 |
+| PDO | 1.3, 2.6, 7 |
+| Saved search | 1.3, 2.2, 4 |
+| Session | 1.3, 2.2, 5 |
+| System evolution | 13 |
+| User requirement | 12 |
+| XSS | 1.3, 5 |

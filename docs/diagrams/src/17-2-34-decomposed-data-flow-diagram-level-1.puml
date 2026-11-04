@@ -1,0 +1,44 @@
+@startuml
+title DFD Level 1 — Principal application processes and stores
+left to right direction
+actor "Visitor / user" as User
+actor Owner
+actor Administrator
+usecase "1.0 Account\nand session" as Account
+usecase "2.0 Listing\nand search" as Listings
+usecase "3.0 Interest\nand ratings" as Interactions
+usecase "4.0 Moderation,\nsettings and language" as AdminSettings
+database "D1 Users" as D1
+database "D2 Listings\nand photos" as D2
+database "D3 Interests\nand ratings" as D3
+database "D4 Preferences\nand saved searches" as D4
+User --> Account : registration and\nlogin credentials
+Account --> User : session result and\nprofile response
+Account --> D1 : account and profile changes
+D1 --> Account : account and role data
+User --> Listings : filters and listing request
+Owner --> Listings : listing details and photos
+Listings --> User : search results and listing details
+Listings --> Owner : listing status and save result
+Listings --> D2 : listing, photo, and status changes
+D2 --> Listings : available listings and photos
+User --> Interactions : interest and rating
+Interactions --> User : rating result and eligible contact
+Interactions --> Owner : interest list and rating summary
+Interactions --> D1 : account identity lookup
+D1 --> Interactions : seeker and owner records
+Interactions --> D2 : listing availability lookup
+D2 --> Interactions : listing and owner reference
+Interactions --> D3 : interest and rating changes
+D3 --> Interactions : interest and rating records
+User --> AdminSettings : preferences, language,\nand saved-search actions
+Administrator --> AdminSettings : moderation commands
+AdminSettings --> User : saved preferences and\nmoderation response
+AdminSettings --> Administrator : system counts and results
+AdminSettings --> D1 : user moderation and preferences
+AdminSettings --> D2 : listing moderation
+AdminSettings --> D4 : preferences and saved searches
+D1 --> AdminSettings : account and role records
+D2 --> AdminSettings : listing counts and records
+D4 --> AdminSettings : stored preferences and searches
+@enduml

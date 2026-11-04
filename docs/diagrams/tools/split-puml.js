@@ -61,6 +61,13 @@ for (const raw of lines) {
 fs.copyFileSync(path.join(ROOT, 'docs', 'use-case-diagram.puml'), path.join(OUT, '01-0-full-use-case-diagram.puml'));
 manifest.push({ file: '01-0-full-use-case-diagram.puml', section: '1 use-case diagram (full-size source)' });
 
+const currentSources = new Set(manifest.map(entry => entry.file));
+for (const file of fs.readdirSync(OUT)) {
+  if (file.endsWith('.puml') && !currentSources.has(file)) {
+    fs.unlinkSync(path.join(OUT, file));
+  }
+}
+
 fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(manifest, null, 2) + '\n');
 console.log(manifest.map(m => m.file + '  <-  ' + m.section).join('\n'));
 console.log('\ntotal: ' + manifest.length + ' sources');

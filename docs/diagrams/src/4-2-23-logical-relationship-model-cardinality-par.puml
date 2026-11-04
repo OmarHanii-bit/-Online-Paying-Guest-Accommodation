@@ -1,0 +1,68 @@
+@startuml
+title Logical model — cardinality (crow's foot) with participation annotated
+hide circle
+top to bottom direction
+skinparam linetype ortho
+skinparam nodesep 65
+skinparam ranksep 75
+skinparam entity {
+  BackgroundColor #F7FAFC
+  BorderColor #486581
+  FontColor #243B53
+}
+entity users {
+  * id : BIGINT <<PK>>
+}
+entity listings {
+  * id : BIGINT <<PK>>
+  ..
+  o owner_id : BIGINT <<FK, NOT NULL>>
+}
+entity listing_photos {
+  * id : BIGINT <<PK>>
+  ..
+  o listing_id : BIGINT <<FK, NOT NULL>>
+}
+entity interests {
+  * id : BIGINT <<PK>>
+  ..
+  o listing_id : BIGINT <<FK, NOT NULL>>
+  o user_id : BIGINT <<FK, NOT NULL>>
+}
+entity listing_ratings {
+  * id : BIGINT <<PK>>
+  ..
+  o listing_id : BIGINT <<FK, NOT NULL>>
+  o user_id : BIGINT <<FK, nullable>>
+}
+entity user_preferences {
+  * user_id : BIGINT <<PK, FK>>
+}
+entity saved_searches {
+  * id : BIGINT <<PK>>
+  ..
+  o user_id : BIGINT <<FK, NOT NULL>>
+}
+
+users -[hidden]right- listings
+user_preferences -[hidden]right- saved_searches
+users -[hidden]down- user_preferences
+saved_searches -[hidden]right- listing_photos
+listing_photos -[hidden]down- interests
+interests -[hidden]right- listing_ratings
+
+users ||--o{ listings : R-1
+listings ||--o{ listing_photos : R-2
+users ||--o{ interests : R-3a
+listings ||--o{ interests : R-3b
+listings ||--o{ listing_ratings : R-4
+users |o--o{ listing_ratings : R-5
+users ||--o| user_preferences : R-6
+users ||--o{ saved_searches : R-7
+
+legend bottom
+  || = exactly one,  o{ = zero or many,  o| = zero or one
+  |o marks optional participation; relationship details are in the table above.
+  R-6 is identifying because user_preferences.user_id is its primary key and foreign key.
+endlegend
+@enduml

@@ -24,7 +24,6 @@ package "Data access (Model)" {
 }
 package "Infrastructure (Core)" {
   [Database — request-scoped PDO singleton] as DB
-  [Diagnostics — names a setup failure] as DIAG
 }
 database "MySQL: pg_accommodation" as SQL
 artifact "public/uploads/ image files" as UPLOADS
@@ -55,10 +54,6 @@ PREFDAO --> DB
 SAVEDDAO --> DB
 HELPERS ..> DB : user_is_active()
 HELPERS ..> PREFDAO : current_theme()
-FC ..> DIAG : catch Throwable
-DIAG --> DB : settings()
-DIAG ..> SQL : server-level probe
-DIAG ..> LAYOUT : partials/setup-error.php\nrequired without the layout
 DB --> SQL
 LISTING ..> UPLOADS : move_uploaded_file
 LISTINGDAO ..> UPLOADS : unlink on delete

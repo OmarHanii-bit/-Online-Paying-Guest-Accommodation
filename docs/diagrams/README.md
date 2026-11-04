@@ -18,7 +18,7 @@ reconciled automatically (see [Validation](#validation)).
 
 | Family | Draw.io file | Pages | Diagrams | Phase requirement |
 | --- | --- | --- | --- | --- |
-| Use case | `01-use-case.drawio` | 2 | §1 overview, full-size diagram | Use-case diagram, actors, include/extend, generalisation |
+| Use case | `01-use-case.drawio` | 6 | §1.1–§1.5 actor-focused views, full-size diagram | Use-case coverage grouped by actor; full-size source includes actor generalisation and include/extend |
 | Activity | `02-activity.drawio` | 6 | §2.1–§2.6 | Activity/flow diagrams incl. branch, loop and swimlanes |
 | Sequence + SSD | `03-sequence-ssd.drawio` | 10 | §3.1–§3.10 | SSDs, detailed sequences, combined fragments (`alt`/`opt`/`loop`/`par`/`break`/`critical`/`group`/`ref`) |
 | ER | `04-er.drawio` | 2 | §4.1–§4.2 | Physical crow's-foot ER and the logical relationship model |
@@ -26,8 +26,9 @@ reconciled automatically (see [Validation](#validation)).
 | Architecture | `06-architecture.drawio` | 2 | §10.1–§10.2 | Structural (layer) view and deployment view |
 | Bonus | `07-bonus-object-communication.drawio` | 2 | §8, §9 | Object diagram and communication diagram |
 | State machines | `08-state-machines.drawio` | 3 | §15.1–§15.3 | Listing, account and rating lifecycles |
+| Data flow | `09-data-flow.drawio` | 2 | §17.1–§17.2 | Context (Level 0) and decomposed (Level 1) data-flow diagrams |
 
-**29 diagrams / 29 pages, 430 vertices and 526 connectors.** Per-diagram numbers are in
+**35 diagrams / 35 pages.** Vertex and connector counts are generated in
 [`drawio/counts.json`](drawio/counts.json).
 
 Relationship-type coverage (association, bidirectional and unidirectional navigation,
@@ -61,7 +62,7 @@ fetches it, or point `PLANTUML_JAR` at a local copy.
 
 ## Validation
 
-`check-drawio.js` exits non-zero unless, for all 29 pages:
+`check-drawio.js` exits non-zero unless, for all 35 pages:
 
 1. cell ids are unique inside a page;
 2. every connector's `source`/`target` resolves — no dangling arrows;

@@ -1,0 +1,17 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam ActorBorderColor #284B63
+skinparam UsecaseBackgroundColor #F1F6FA
+skinparam UsecaseBorderColor #426A83
+
+actor "Registered user" as User
+rectangle "PG Accommodation System" {
+  usecase "Manage profile\nand password" as UC1
+  usecase "Manage settings\nand saved searches" as UC2
+  usecase "Choose interface\nlanguage" as UC3
+}
+User -- UC1
+User -- UC2
+User -- UC3
+@enduml

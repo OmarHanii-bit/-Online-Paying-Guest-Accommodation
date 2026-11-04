@@ -1,15 +1,13 @@
 # Submission checklist — Project 15, Online Paying Guest Accommodation
 
 Checked against the Phase 1 sheet, the Phase 2 sheet and the *Instructions to Students*, as of
-2026-10-31 (re-checked for the Settings feature, the six-language UI and the setup diagnostics).
+2026-11-04 (including the SRS supplements, four-member role template, and data-flow diagrams).
 Status is based on what is actually in this repository, not on intention.
 
 Legend — ✅ complete · 🟡 exists but needs finishing or re-placing · ❌ missing · 🔵 oral, not a file
 
-**Score at risk right now:** the two Discussion lines are worth 3 + 3, and every written line is
-already covered except the ones in [Blockers](#blockers-in-priority-order). The single largest
-structural gap is that the sheets ask for the SRS in an **IEEE template** and this repo holds
-Markdown only.
+**Items still requiring team action:** the real member names and roll numbers, a provisioned public
+demo URL, and submission of the untracked artefacts to GitHub. See [Blockers](#blockers-in-priority-order).
 
 ---
 
@@ -17,29 +15,29 @@ Markdown only.
 
 | # | Sheet item | Pts | Status | Where the content is | Gap / action |
 | --- | --- | ---: | --- | --- | --- |
-| 1 | SRS (IEEE template) — Functional Requirements | 1 | 🟡 | [SRS.md §4](SRS.md) — FR-01…FR-17 | Content is complete and FR-01…FR-10 match the brief's IDs one-for-one; FR-11/12 are labelled extensions (ratings); FR-13…FR-17 cover the Settings feature (appearance, notification switches, saved searches, map links, inbox count). **Must be re-emitted in the IEEE template.** |
-| 2 | Non-Functional Requirements | 1 | 🟡 | [SRS.md §5](SRS.md) — NFR-01…NFR-12 | Covers all six quality areas named in the brief, split into 12 testable statements. Same template gap. |
-| 3 | Use-case diagrams + detailed descriptions | 1 | ✅ | [design.md §1](design.md) + `docs/use-case-diagram.puml`; UC-01…UC-12 fully-dressed in [SRS.md §4](SRS.md) | Rendered `png`/`svg` + editable `drawio` in [diagrams/](diagrams/README.md). |
-| 4 | Activity diagrams | 1 | ✅ | [design.md §2.1–§2.6](design.md) | 6 diagrams, incl. branch, loop and a swimlane view. |
-| 5 | Database specification (ERD, tables) | 1 | ✅ | [design.md §4.1–§4.2](design.md), [§5](design.md); `database/schema.sql` | Crow's-foot ER + logical relationship model R-1…R-7 + column-by-column spec; 7 tables incl. `user_preferences` and `saved_searches`. |
-| 6 | Sequence diagrams incl. SSDs | 1 | ✅ | [design.md §3.1–§3.9](design.md) | 4 SSDs, 2 detailed sequences, 1 combined-fragment coverage page (`alt`/`opt`/`loop`/`par`/`break`/`critical`/`group`/`ref`). |
-| 7 | Class diagram | 1 | ✅ | [design.md §6](design.md) | Domain/conceptual view with the notation legend. |
+| 1 | SRS (IEEE template) — Functional Requirements | 1 | 🟡 | [SRS.md §4](SRS.md) — FR-01…FR-18, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §4 | Content is mapped to the project IDs. Both IEEE reports include the four-member role template, user requirements, hardware figures, glossary, system evolution, data-flow diagrams, and index; replace the member names/roll numbers and organization field before final submission. |
+| 2 | Non-Functional Requirements | 1 | 🟡 | [SRS.md §5](SRS.md) — NFR-01…NFR-13, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §5 | Covers the named quality areas in 13 testable statements; update registered team and institution details before submission. |
+| 3 | Use-case diagrams + detailed descriptions | 1 | ✅ | [design.md §1](design.md) + `docs/use-case-diagram.puml`; UC-01…UC-12 fully-dressed in [SRS.md §4](SRS.md) | Rendered `png`/`svg` + editable `drawio` in [diagrams/](diagrams/README.md). The full diagram and the five actor views are embedded in §2.3 of both `.docx`. |
+| 4 | Activity diagrams | 1 | ✅ | [design.md §2.1–§2.6](design.md) | 6 diagrams, incl. branch, loop and a swimlane view — all six embedded in Appendix B of both `.docx`. |
+| 5 | Database specification (ERD, tables) | 1 | ✅ | [design.md §4.1–§4.2](design.md), [§5](design.md); `database/schema.sql` | Crow's-foot ER + logical relationship model R-1…R-7 + column-by-column spec; 7 tables incl. `user_preferences` and `saved_searches`. Both reports carry the ER figures plus a table spec read from `database/schema.sql` itself (Phase 1 §6.1–§6.2, Phase 2 §6.3), so the report cannot drift from the shipped schema. |
+| 6 | Sequence diagrams incl. SSDs | 1 | ✅ | [design.md §3.1–§3.10](design.md) | 7 SSDs, 2 detailed sequences, 1 combined-fragment coverage page (`alt`/`opt`/`loop`/`par`/`break`/`critical`/`group`/`ref`); §3.10 covers the language change. All ten embedded in Appendix B of both `.docx`. |
+| 7 | Class diagram | 1 | ✅ | [design.md §6](design.md) | Domain/conceptual view with the notation legend — embedded in Appendix B of both `.docx`, next to the section that explains it. |
 | 8 | Discussion | 3 | 🔵 | — | See [Discussion prep](#discussion-prep-both-phases). |
 
 ## Phase 2 sheet
 
 | # | Sheet item | Pts | Status | Where the content is | Gap / action |
 | --- | --- | ---: | --- | --- | --- |
-| 1 | SRS re-graded (FR, NFR, use cases, activity, updated ERD, architecture + patterns, updated SSDs, updated class diagram) | re-grade | 🟡 | as Phase 1, plus [design.md §10](design.md) | Each item was re-checked against the delivered code; the deviation register D-1…D-11 in §10.8 is the honest "what differs from the design" answer. |
-| 2 | System architecture incl. applied architectural patterns | — | ✅ | [design.md §10](design.md) | Front Controller, MVC, Page Controller, Two-Step View/partials, Singleton, DAO/Record Gateway, PRG + flash, and the fail-visible error handler (Diagnostics + setup page + doctor) — each cited to the file that implements it, plus the patterns deliberately *not* used and why. |
-| 3 | Implementation class diagram with MVC pattern | 2 | ✅ | [design.md §7](design.md) | Real classes/namespaces, the 25-value route table, associations, composition, dependency `<<use>>`/`<<create>>`. |
-| 4 | Front End Design for all functions (HTML, Bootstrap) | 0 (−1 if absent) | 🟡 | [design.md §11](design.md) | Written for every function, all 14 screens S-01…S-14; S-14 Settings is documented card by card (settings form, Saved searches, Inbox, Language, Plan), incl. the saved-search form and the Google/Apple map links on S-01 and the map links under the address on S-02, and the navbar language picker in the shared chrome row; **must appear inside the submitted report**, not only in the repo, or it reads as unsubmitted. |
+| 1 | SRS re-graded (FR, NFR, use cases, activity, updated ERD, architecture + patterns, updated SSDs, updated class diagram) | re-grade | 🟡 | as Phase 1, plus [design.md §10](design.md); in IEEE form as [IEEE-SRS-Phase2.docx](IEEE-SRS-Phase2.docx) | Each item was re-checked against the delivered code; the deviation register D-1…D-11 in §10.8 is the honest "what differs from the design" answer. Phase 2 rewrites every §4 feature as verification and carries the test tables in Appendix B.1–B.3 and the activity, sequence, class, object, communication and state models in Appendix B.4–B.8. |
+| 2 | System architecture incl. applied architectural patterns | — | ✅ | [design.md §10](design.md) | Front Controller, MVC, Page Controller, Two-Step View/partials, Singleton, DAO/Record Gateway, PRG + flash, and the fail-visible error handler (Diagnostics + setup page + doctor) — each cited to the file that implements it, plus the patterns deliberately *not* used and why. In IEEE form as [IEEE-SRS-Phase2.docx](IEEE-SRS-Phase2.docx) §2.1 (structural view, request lifecycle, implementation class diagram) and §2.5 (both pattern inventories). |
+| 3 | Implementation class diagram with MVC pattern | 2 | ✅ | [design.md §7](design.md) | Real classes/namespaces, the 25-value route table, associations, composition, dependency `<<use>>`/`<<create>>`. Embedded in §2.1 of both `.docx`, beside the architecture text. |
+| 4 | Front End Design for all functions (HTML, Bootstrap) | 0 (−1 if absent) | ✅ | [design.md §11](design.md) | Written for every function, all 14 screens S-01…S-14; S-14 Settings is documented card by card (settings form, Saved searches, Inbox, Language, Plan), incl. the saved-search form and the Google/Apple map links on S-01 and the map links under the address on S-02, and the navbar language picker in the shared chrome row; it now also appears inside the submitted report — §3.1 of both [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) and [IEEE-SRS-Phase2.docx](IEEE-SRS-Phase2.docx). |
 | 5 | Implementation based on submitted requirements & design — module names | 3 (1/module) | ✅ | code + [design.md §12.1](design.md) | M1…M9 named in [README.md](../README.md); each traced FR → UC → module → code → TC. Delivered capabilities: search with currency/price/room-type filters, listing CRUD with photos and status, interest + contact disclosure, community/demo ratings, administration, and the Settings feature (per-account dark appearance on every page, notification switches, save/re-open/remove searches, inbox interest count, map links). |
 | 6 | Test cases table with template | 2 | ✅ | [design.md §13](design.md) — 40 rows (TC-01…TC-38, with TC-05A/TC-06A split) | All 40 executed and recorded; TC-28…TC-33 (Settings, theming, saved searches) are in `TR-10`, TC-34…TC-36 (language) in `TR-11`, TC-37/TC-38 (named-cause setup page, doctor exit codes) in `TR-12`. Still confirm the column set matches the course template. |
 | 7 | Video of executing the test cases manually | 1 | ✅ | [demo/](demo/README.md) | Two WebM recordings of the real browser run (`01-guard-tests-desktop.webm` now runs the guard cases then the Settings cases, 73 s), 21 full-page stills, machine-readable verdicts and the script that produced them. |
 | 8 | Discussion | 3 | 🔵 | — | See [Discussion prep](#discussion-prep-both-phases). |
-| 9 | Bonus — extra object & communication diagrams | 1 | ✅ | [design.md §8](design.md), [§9](design.md) | Both rendered in all three formats. |
-| 10 | Bonus — design patterns | 1 | ✅ | [design.md §10.7](design.md) | Applied *and* rejected patterns with reasons. |
+| 9 | Bonus — extra object & communication diagrams | 1 | ✅ | [design.md §8](design.md), [§9](design.md) | Both rendered in all three formats and embedded in Appendix B of each `.docx`. |
+| 10 | Bonus — design patterns | 1 | ✅ | [design.md §10.7](design.md) | Applied *and* rejected patterns with reasons; §10.4–§10.7 (architectural patterns, design patterns, cross-cutting decisions, patterns not applied) are carried in §2.5 of each `.docx`. |
 | 11 | Bonus — all modules implementation | 2 | ✅ | `app/`, `public/index.php` | 9 modules, 25 routed actions, 5 controllers, 4 models, 14 screens. |
 | 12 | Bonus — all modules testing | 2 | ✅ | [design.md §14](design.md) TR-01…TR-12 | Every module has an executed row; `TR-09` covers the six guard cases, `TR-10` the six Settings/saved-search cases (both on video), `TR-11` the language switch end to end and `TR-12` the setup-diagnostics page and CLI. |
 
@@ -48,33 +46,30 @@ Markdown only.
 | Requirement | Status | Note |
 | --- | --- | --- |
 | Group of 3–5, members approved by the TA | ❓ | Only you can confirm registration was completed. |
-| **Role of each member stated in each report** | 🟡 | Tables exist in [SRS.md §11](SRS.md) and [design.md §12.2](design.md) but still say *Student A…E*. Replace with registered names + roll numbers. |
-| Week 5 report, 200–500 words: idea, functionalities, similar applications, development platform | ✅ | [project-overview.md](project-overview.md) is **378 words** under the four required sub-headings. |
+| **Role of each member stated in each report** | 🟡 | [SRS.md §11](SRS.md), [design.md §12.2](design.md), [project-overview.md §5](project-overview.md), and both IEEE reports contain the same four responsibilities; the actual names and roll numbers remain editable fields. |
+| Week 5 report, 200–500 words: idea, functionalities, similar applications, development platform | 🟡 | [project-overview.md](project-overview.md) includes the four required subjects and a team-role table; confirm the final word count and fill the names before submission. |
 | Object-oriented PHP 8 | ✅ | `declare(strict_types=1)`, `final` classes, namespaces, typed properties. |
-| Applying design/architectural patterns | ✅ | §10.7. |
+| Applying design/architectural patterns | ✅ | §10.4–§10.7, restated in §2.5 of both generated reports. |
 | Testing | ✅ | 40 of 40 case rows executed and recorded; the browser-run subset is captured on video in [demo/](demo/README.md). |
 | UML diagrams (draw.io / StarUML) | ✅ | `.drawio` editable pages **and** PlantUML sources + SVG/PNG. |
-| Git / GitHub version control | ✅ | The project history is pushed to [the GitHub repository](https://github.com/OmarHanii-bit/-Online-Paying-Guest-Accommodation); local `main` tracks `origin/main`. Each member should make their own commits for individual contribution evidence. |
+| Git / GitHub version control | 🟡 | The repository is pushed, but submission artefacts remain untracked locally and the six recorded commits are only under the project owner's identities. Track and push the artefacts; each teammate must make their own genuine contribution commit. |
 | Own work only (plagiarism fails the course) | ✅ | Diagrams generated from this project's own `design.md`; code written against the audited implementation. Keep third-party code out. |
 
 ---
 
 ## Blockers, in priority order
 
-1. **IEEE-template export.** The sheets name the template twice; Markdown satisfies the content
-   but not the format. Either download the official Word/LaTeX template from
-   [template-selector.ieee.org](https://template-selector.ieee.org/) and fill it, or generate an
-   editable draft from these files. Nothing else in the checklist moves until the report format is
-   decided, because items 4 and 6 have to land *inside* that document.
-2. **Member names and roles** in both tables (5 minutes, unblocks the "role of each member" rule).
-3. **A URL the teammates and supervisor can open** (asked for; not a sheet item). You chose a hosted
-   URL over "install XAMPP yourself", and that is the only route here that needs no PHP or MySQL on
-   their machine — but it needs a host account, which only you can create. The repo already documents
-   the no-install alternatives (`php -S 0.0.0.0:8000` on one Wi-Fi, a `cloudflared` tunnel for the
-   demo recording, Apache under XAMPP at `/pg`) in
-   [../README.md](../README.md#share-the-project-with-your-team). Whichever host you pick, publish
-   `pg_accommodation_demo` — never `pg_accommodation`, which holds your real account and contact
-   details.
+1. **Registered member names and roll numbers.** The four slots and role descriptions are ready in
+   [SRS.md §11](SRS.md), [design.md §12.2](design.md), [project-overview.md §5](project-overview.md),
+   and the generated reports. Replace each placeholder with the actual team details and rebuild both
+   IEEE reports.
+2. **A live demo URL.** Railway is the selected permanent-host target, and a Docker deployment path
+   is documented in [../README.md](../README.md#share-the-project-with-your-team). A Railway account,
+   MySQL service, demo schema, persistent upload volume, and generated domain are still needed; none
+   can be provisioned from this workspace. Use only a separate demo database, never personal data.
+3. **GitHub artefacts and teammate commits.** Submission documents, rendered diagrams, and evidence
+   must be added to the repository and pushed. Teammates must create their own truthful commits; no
+   one can manufacture those contributions on their behalf.
 
 Done since this checklist was first written: the four Week-5 sub-headings in
 `project-overview.md`; the missing `## 4. Entity-relationship diagram` heading in `design.md`; the
@@ -93,7 +88,16 @@ checked by `tools/check-languages.php`), and a page that cannot start now says w
 (`app/Core/Diagnostics.php` + `partials/setup-error.php` + `tools/doctor.php`, cases TC-34…TC-38,
 reports `TR-11`/`TR-12`). [../README.md](../README.md) gained "When a page does not load", the XAMPP
 Apache config under `/pg`, and the share-the-project section (git, same-Wi-Fi, public tunnel, real
-host) so a teammate or the supervisor can be given instructions without a live call.
+host) so a teammate or the supervisor can be given instructions without a live call. The format gap
+is closed too: [`tools/make-ieee-docx.py`](../tools/make-ieee-docx.py) reads the Markdown above and
+writes [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) (requirements, with all 35 diagrams embedded —
+each in the section that describes it, the rest in Appendix B, plus a figure index) and
+[IEEE-SRS-Phase2.docx](IEEE-SRS-Phase2.docx) (each feature rewritten as verification, the same 35
+diagrams, plus the 40-row
+test-case table, the 12 test reports and the evidence inventory) into the IEEE template kept at
+[`SRS_template-ieee.docx`](SRS_template-ieee.docx) — rebuild them with the
+*docs: rebuild the IEEE Word reports* task instead of typing into the `.docx`, or the next run
+overwrites it.
 
 ## Discussion prep (both phases)
 

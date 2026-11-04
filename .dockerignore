@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+node_modules
+vendor
+docs
+.vscode
+*.log
+public/uploads/*
+!public/uploads/.htaccess

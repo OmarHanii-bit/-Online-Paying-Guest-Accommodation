@@ -289,7 +289,8 @@ const GROUPS = [
   { file: '05-class.drawio', match: f => /^(6-|7-)/.test(f), kind: 'generic', cols: 4, note: 'Phase 1 + Phase 2 — domain class diagram and MVC implementation class diagram' },
   { file: '06-architecture.drawio', match: f => /^10-/.test(f), kind: 'generic', cols: 4, note: 'Phase 2 — layered structural view and deployment view' },
   { file: '07-bonus-object-communication.drawio', match: f => /^(8-|9-)/.test(f), kind: 'generic', cols: 4, note: 'Bonus — object diagram and communication diagram' },
-  { file: '08-state-machines.drawio', match: f => /^15-/.test(f), kind: 'state', cols: 3, note: 'Extra — listing, account and rating lifecycles' }
+  { file: '08-state-machines.drawio', match: f => /^15-/.test(f), kind: 'state', cols: 3, note: 'Extra — listing, account and rating lifecycles' },
+  { file: '09-data-flow.drawio', match: f => /^17-/.test(f), kind: 'generic', cols: 4, note: 'SRS — Level 0 and Level 1 data-flow diagrams' }
 ];
 
 const counts = [];

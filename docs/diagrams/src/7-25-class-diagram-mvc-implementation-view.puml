@@ -103,23 +103,11 @@ class SavedSearch <<model>> {
 
 class Database <<core>> {
   {static} - connection: ?PDO
-  {static} + settings(): array
   {static} + connection(): PDO
-}
-
-class Diagnostics <<core>> {
-  {static} + forError(error): ?array
-  {static} + environment(): array
-  {static} - schemaCheck(connection, setup): array
-  {static} - photosCheck(root): array
-  {static} - missingColumn(message, database): array
-  {static} - missingTable(message, database): array
-  {static} - unreachable(message, setup): array
 }
 
 package "Server-rendered PHP templates" {
   artifact "layout.php + partials" as LAYOUT
-  artifact "partials/setup-error.php" as SetupView
   artifact "Auth templates" as AuthViews
   artifact "Listing templates" as ListingViews
   artifact "Admin templates" as AdminViews
@@ -161,10 +149,6 @@ FrontController "1" *--> "1" LanguageController : <<instantiate>>
 FrontController ..> Helpers : <<use>>
 Database "1" *--> "0..1" PDO : caches one\nrequest-scoped instance
 Database ..> PDO : <<create>>
-FrontController ..> Diagnostics : <<use>> forError()\nenvironment()
-FrontController ..> SetupView : <<render>> require\nfrom the catch block
-Diagnostics ..> Database : <<use>> settings()
-Diagnostics ..> PDO : <<create>> server-level\nprobe
 User ..> Database : <<use>> connection()
 Listing ..> Database : <<use>> connection()
 Preference ..> Database : <<use>> connection()
