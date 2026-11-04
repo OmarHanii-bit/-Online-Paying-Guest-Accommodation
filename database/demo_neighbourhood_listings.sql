@@ -1,8 +1,8 @@
--- Optional demonstration fixture: ten fictional rooms in districts a Cairo PG search would
+-- Optional demonstration fixture: twelve fictional rooms in districts a Cairo PG search would
 -- actually be run for — Mokattam, Uptown Cairo, Maadi, Mivida, Mountain View, Zamalek twice,
--- Nasr City, Sheikh Zayed and 6th of October. Loaded after schema.sql (or after all seven
--- migrations) and after demo_listing.sql, which creates the host account these rows are
--- attached to.
+-- Nasr City, Sheikh Zayed, 6th of October, Sheraton Heliopolis and Heliopolis. Loaded after
+-- schema.sql (or after all seven migrations) and after demo_listing.sql, which creates the host
+-- account these rows are attached to.
 -- None of these is a property anybody can rent: the descriptions say so, and the title tail
 -- "(Demo Data)" is the label the rest of the fixtures and the report match on.
 -- Re-running is safe: the LEFT JOIN drops any title that is already in the table.
@@ -48,6 +48,12 @@ FROM (
     UNION ALL SELECT 'Studio in 6th of October, near Ibn Battal (Demo Data)',
            'Fictional prototype listing. This accommodation is not real or available for rent. The contact details are demonstration placeholders. Furnished studio block a few minutes from the Ibn Battal axis, with a small kitchenette and on-site parking.',
            9500.00, 'EGP', '6th of October, Giza', 'Ibn Battal Axis, 6th of October City, Giza', 'studio'
+    UNION ALL SELECT 'Private room in Sheraton Heliopolis, near the Ring Road (Demo Data)',
+           'Fictional prototype listing. This accommodation is not real or available for rent. The contact details are demonstration placeholders. Furnished private room in a Sheraton Heliopolis apartment block off the Ring Road, ten minutes from Al-Matar and the airport, with a shared bathroom, elevator and Wi-Fi included.',
+           10500.00, 'EGP', 'Sheraton, Heliopolis', 'El-Galaama Road, Sheraton Heliopolis, Cairo', 'private'
+    UNION ALL SELECT 'Studio in Heliopolis, near Korba (Demo Data)',
+           'Fictional prototype listing. This accommodation is not real or available for rent. The contact details are demonstration placeholders. Self-contained studio a short walk from Korba and El-Araby Street, close to the tram line and the Shubra-Badr axis, with a kitchenette and a small balcony.',
+           15000.00, 'EGP', 'Heliopolis', 'Ismail El-Araby Street, Korba, Heliopolis, Cairo', 'studio'
 ) AS n
 -- A title already present joins to its own row, so the WHERE clause discards the insert.
 LEFT JOIN listings l ON l.title = n.title

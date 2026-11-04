@@ -40,5 +40,6 @@
   // Rendering through the public server avoids needing a local Java install; switch
   // "plantuml.render" to "Local" if you have the jar from docs/diagrams/tools/render.sh.
   "plantuml.server": "https://www.plantuml.com/plantuml",
-  "plantuml.render": "PlantUMLServer"
+  "plantuml.render": "PlantUMLServer",
+  "python-envs.defaultEnvManager": "ms-python.python:system"
 }

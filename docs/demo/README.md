@@ -7,7 +7,7 @@ manually"* and for test report `TR-09` in [../design.md](../design.md).
 |---|---|
 | `01-guard-tests-desktop.webm` | 73 s, 1280 × 800 recording of TC-02, TC-05, TC-06, TC-11, TC-26a/b and the Settings cases TC-28 to TC-33. |
 | `02-responsive-mobile.webm` | 16.5 s, 390 × 844 recording of TC-19, showing the measured horizontal overflow on three pages. |
-| `screenshots/01…20-*.png` | Full-page stills of every assertion point, named after the case they prove. |
+| `screenshots/01…21-*.png` | Full-page stills of every assertion point, named after the case they prove. |
 | `test-run-results.json` | The machine-readable verdicts: per case, the expected result, each check, and the raw numbers behind it. |
 | `run-test-cases.js` | The script that produced all of the above. |
 

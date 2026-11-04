@@ -134,6 +134,14 @@
       },
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
+    },
+    {
+      "label": "docs: rebuild the IEEE Word reports",
+      "detail": "Builds docs/IEEE-SRS-Phase1.docx and docs/IEEE-SRS-Phase2.docx from docs/SRS.md, docs/design.md and the rendered diagram PNGs, using the IEEE template kept at docs/SRS_template-ieee.docx. Needs Python 3 on PATH. Open the result in Word and press Ctrl+A then F9 to refresh the contents page.",
+      "type": "shell",
+      "command": "python tools/make-ieee-docx.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
     }
   ]
 }
