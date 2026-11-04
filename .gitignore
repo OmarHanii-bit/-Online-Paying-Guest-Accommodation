@@ -25,3 +25,15 @@ Desktop.ini
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+
+# Root copies of the report set. The files that count are the committed ones under docs/;
+# tools/make-ieee-docx.py and tools/make-print-draft.php always write there, so anything
+# landing at the root is an export or a stale build.
+/IEEE-SRS-Phase1.docx
+/IEEE-SRS-Phase2.docx
+/SRS_template-ieee.docx
+/report-print.html
+/report-print.pdf
+
+# Bytecode written next to the Python doc generators
+__pycache__/
