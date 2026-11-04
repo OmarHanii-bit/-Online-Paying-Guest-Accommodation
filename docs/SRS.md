@@ -120,6 +120,8 @@ The application uses HTTP/HTTPS. Production deployments shall use HTTPS for cred
 
 ## 4. System features and functional requirements
 
+FR-01…FR-10 restate the ten functional requirements named in the project brief, tightened so that each one is testable. FR-11…FR-18 were derived during analysis as the design developed; §9 traces each of them to the use case, module, code and test case that deliver it, so none is claimed without an implemented feature behind it.
+
 | ID | Requirement |
 |---|---|
 | FR-01 | The system shall allow users to register, log in, and log out. |
@@ -402,6 +404,8 @@ Descriptions use the fully-dressed template: identifier, goal level, actors, pre
 - **Special requirements:** FR-18, NFR-13, NFR-04; screen S-14 and the navigation bar on every screen; test cases TC-34…TC-36 in `design.md`.
 
 ## 5. Non-functional requirements
+
+The brief names six quality areas, and this project covers each of them with a statement that can be tested on its own: security (NFR-01…NFR-05), usability (NFR-08), performance (NFR-09), reliability (NFR-10), maintainability (NFR-11) and data integrity (NFR-12). Three further rows cover areas the brief does not name but this product creates: privacy (NFR-06, because a seeker receives an owner's contact details), transparency (NFR-07, because demo ratings must not be read as community evidence) and accessibility (NFR-13, because the interface serves six languages including right-to-left Arabic).
 
 | ID | Quality area | Requirement |
 |---|---|---|

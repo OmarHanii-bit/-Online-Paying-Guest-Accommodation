@@ -871,7 +871,10 @@ def build_phase1(corpus, date_line):
         "listing publication and maintenance, search and discovery, interest and contact disclosure, "
         "ratings, moderation, and the per-account settings added after the Phase 2 baseline "
         "(appearance, notification switches, saved searches, map links, interest count, interface "
-        "language). §4 states each one under the feature it belongs to."
+        "language). §4 states each one under the feature it belongs to. FR-01…FR-10 restate the ten "
+        "requirements named in the project brief, tightened so that each is testable; FR-11…FR-18 "
+        "were derived during analysis and each is traced in Appendix B to the use case, module, code "
+        "and test case that deliver it."
     )
     doc.markdown_table(first_table(srs["4"].blocks))
     doc.h2("Data-flow Diagrams")
@@ -960,6 +963,16 @@ def build_phase1(corpus, date_line):
             doc.para("No requirement line in the traceability matrix names this use case.")
 
     doc.h1("Other Nonfunctional Requirements")
+    doc.para(
+        "The project brief names six quality areas, and this specification gives each one a statement "
+        "that can be tested on its own: security (NFR-01…NFR-05), usability (NFR-08), performance "
+        "(NFR-09), reliability (NFR-10), maintainability (NFR-11) and data integrity (NFR-12). Three "
+        "further statements cover areas the brief does not name but this product creates: privacy "
+        "(NFR-06, because a seeker receives an owner's contact details), transparency (NFR-07, because "
+        "demo ratings must not be read as community evidence) and accessibility (NFR-13, because the "
+        "interface serves six languages including right-to-left Arabic). §4 cites each statement under "
+        "the feature that exercises it; this section carries the ones with no single owning feature."
+    )
     doc.h2("Performance Requirements")
     doc.requirement("NFR-09:", nfrs["NFR-09"][1])
     doc.para(
@@ -1111,7 +1124,10 @@ def build_phase2(corpus, date_line):
     doc.h2("Product Functions")
     doc.para(
         "Twenty-five front-controller actions dispatch to five controllers over seven tables. The "
-        "feature groups verified in §4 are the same 12 use cases specified in the Phase 1 document."
+        "feature groups verified in §4 are the same 12 use cases specified in the Phase 1 document. "
+        "FR-01…FR-10 restate the ten requirements named in the project brief, tightened so that each "
+        "is testable; FR-11…FR-18 were derived during analysis as the design developed. All eighteen "
+        "are written below as verification statements against delivered code rather than intention."
     )
     doc.markdown_table(first_table(srs["4"].blocks))
     doc.h2("Data-flow Diagrams")
@@ -1208,6 +1224,16 @@ def build_phase2(corpus, date_line):
             doc.requirement("%s:" % tag, "%s — %s%s" % (nfrs[tag][0], nfrs[tag][1], tail))
 
     doc.h1("Other Nonfunctional Requirements")
+    doc.para(
+        "The project brief names six quality areas, and this specification gives each one a statement "
+        "that can be tested on its own: security (NFR-01…NFR-05), usability (NFR-08), performance "
+        "(NFR-09), reliability (NFR-10), maintainability (NFR-11) and data integrity (NFR-12). Three "
+        "further statements cover areas the brief does not name but this product creates: privacy "
+        "(NFR-06, because a seeker receives an owner's contact details), transparency (NFR-07, because "
+        "demo ratings must not be read as community evidence) and accessibility (NFR-13, because the "
+        "interface serves six languages including right-to-left Arabic). Each is reported below as "
+        "executed evidence or as a known gap, not as an intention."
+    )
     doc.h2("Performance Requirements")
     doc.requirement("NFR-09:", nfrs["NFR-09"][1])
     doc.para("Indexes exist and are named in design.md; the concurrency measurement was not taken. Carried in Appendix C.")
