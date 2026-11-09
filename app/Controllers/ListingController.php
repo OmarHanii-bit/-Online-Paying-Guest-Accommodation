@@ -255,7 +255,7 @@ final class ListingController
         $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
         // The type is read from the bytes, so a forged browser MIME header does not count.
         $finfo = new \finfo(FILEINFO_MIME_TYPE);
-        $directory = dirname(__DIR__, 2) . '/public/uploads';
+        $directory = APP_PUBLIC_DIR . '/uploads';
         // The trailing is_dir covers another request creating the folder in between.
         if (!is_dir($directory) && !mkdir($directory, 0750, true) && !is_dir($directory)) {
             throw new RuntimeException(t('Photo storage is unavailable.'));

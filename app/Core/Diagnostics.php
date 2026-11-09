@@ -94,7 +94,7 @@ final class Diagnostics
     public static function environment(): array
     {
         $setup = Database::settings();
-        $root = dirname(__DIR__, 2);
+        $root = defined('APP_ROOT') ? APP_ROOT : dirname(__DIR__, 2);
 
         $checks = [[
             'name' => 'PHP 8.2 or newer',
@@ -114,7 +114,7 @@ final class Diagnostics
             $connection = new PDO(
                 "mysql:host={$setup['host']};port={$setup['port']};charset=utf8mb4",
                 $setup['user'],
-                getenv('DB_PASS') ?: '',
+                Database::password(),
                 [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 3]
             );
         } catch (PDOException $error) {
@@ -130,7 +130,8 @@ final class Diagnostics
         ];
 
         $checks[] = self::schemaCheck($connection, $setup);
-        $checks[] = self::photosCheck($root);
+        $photoDirectory = defined('APP_PUBLIC_DIR') ? APP_PUBLIC_DIR : $root . '/public';
+        $checks[] = self::photosCheck($photoDirectory);
 
         return $checks;
     }

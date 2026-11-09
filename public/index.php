@@ -24,14 +24,18 @@ session_start();
 // Blocks a browser that would sniff an uploaded image and run it as HTML or script.
 header('X-Content-Type-Options: nosniff');
 
+// On shared hosting, htdocs is the public directory and app/ is its private sibling.
+defined('APP_PUBLIC_DIR') || define('APP_PUBLIC_DIR', __DIR__);
+defined('APP_ROOT') || define('APP_ROOT', dirname(__DIR__));
+
 // Minimal PSR-4 loader: App\Foo\Bar resolves to app/Foo/Bar.php, so Composer is not needed.
 spl_autoload_register(static function (string $class): void {
     $prefix = 'App\\';
     if (!str_starts_with($class, $prefix)) return;
-    $path = dirname(__DIR__) . '/app/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
+    $path = APP_ROOT . '/app/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
     if (is_file($path)) require $path;
 });
-require dirname(__DIR__) . '/app/Core/helpers.php';
+require APP_ROOT . '/app/Core/helpers.php';
 
 // Request data is used only as an array key below, never as a class, file or method name.
 $action = (string) ($_GET['action'] ?? 'home');
@@ -94,5 +98,5 @@ try {
     // be built without the database - which is what a setup failure usually means.
     $diagnosis = Diagnostics::forError($error);
     $checklist = $diagnosis === null ? [] : Diagnostics::environment();
-    require dirname(__DIR__) . '/app/Views/partials/setup-error.php';
+    require APP_ROOT . '/app/Views/partials/setup-error.php';
 }

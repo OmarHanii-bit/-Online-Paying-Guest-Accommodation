@@ -219,7 +219,7 @@ final class Listing
 
     private static function removePhotoFiles(array $fileNames): void
     {
-        $directory = dirname(__DIR__, 2) . '/public/uploads/';
+        $directory = APP_PUBLIC_DIR . '/uploads/';
         foreach ($fileNames as $fileName) {
             // basename() stops a stored name from escaping the upload folder.
             $path = $directory . basename((string) $fileName);
