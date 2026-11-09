@@ -1,7 +1,10 @@
 # Grading evidence captures
 
-Three PNG screenshots, one per Scrum concept the sheet asks for. Save them here with these exact
-names so [../README.md](../README.md) "Grading evidence" links resolve:
+Eight PNGs live here. Three carry the names below and answer one Scrum concept each; the other five
+(`04`–`08`) were captured from a real desktop window on 2026-11-10 and cover the board views the first
+three cannot — see [Captured from the desktop window](#captured-from-the-desktop-window-0408).
+Save the first three with these exact names so [../README.md](../README.md) "Grading evidence" links
+resolve:
 
 | file | view | what must be legible |
 |---|---|---|
@@ -91,3 +94,21 @@ all three are reachable.
 
 Deliberately **not** included: a Sprint 2 burndown chart. The sprint was never run, so its chart
 would be flat and would read as delivery evidence the team does not have.
+
+## Captured from the desktop window (04–08)
+
+Five files, each ~1535 × 735 CSS px — three times the width of the in-app panel, so the right-hand
+columns survive. They were copied out of the browser at 00:01 on 2026-11-10 and every one was
+checksum-verified against its source (`md5sum` matched on all five).
+
+| file | view | what it proves | what the caption has to say |
+|---|---|---|---|
+| `04-summary-key-metrics.png` | board → **Summary**, top | 147 completed / 169 updated / 169 created / 0 due soon, donut Done **147** · In Progress **16** · To Do **6**, recent activity "updated field *labels* on OPGA-1/4/6" | the only view that shows all 147 Done rows the backlog hides. "In the last 7 days" is the **import day**, not a weekly cadence — never quote it as velocity |
+| `05-summary-types-and-workload.png` | board → **Summary**, scrolled | Types of work Task 59 % / Sub-task 18 % / Epic 14 % / Story / **Bug empty**, Priority Highest 6 + High 16, Team workload ~59 % Unassigned / ~41 % Omar Hani, Epic progress bars | the empty Bug row **is** the known gap, say it as one. The workload split is the `assignee` field working correctly on a site where only one member has an account — see [../README.md](../README.md) "Every number, in one place" |
+| `06-board-active-sprint-1.png` | **Active sprints** | columns To Do **1** · In Progress **2** · Done **5** = Sprint 1's eight Phase 1 rows OPGA-42…49, each carrying `deliverable` / `owner-*` / `phase-1` / `sprint-1`, and the **Complete sprint** button | this is the picture that proves Sprint 1 is running. The 5 Done rows arrived Done from the import; nobody closed them inside the window |
+| `07-timeline-sprint-1.png` | **Timeline** | one sprint bar, `Sprint 1 - Requireme…`, in November; epics OPGA-1…8 with progress; "10 of 10" | Sprints 2 and 3 render **no bar at all**, because they have no dates — absence, not a rendering failure |
+| `08-calendar-sprint-1-dates.png` | **Calendar**, Nov 2026 | `Sprint 1 - Requirements and design` as a band across the 9 / 16 / 23 Nov weeks | the band is Jira's automatic two-week default from the accidental start, **not** weeks 1–5. The *Unscheduled work* panel (OPGA-142/144/146/147) is a **due-date** list and no issue carries a due date, so it is expected rather than a defect |
+
+What none of the eight shows, and no capture can: **a sprint goal.** All three `goal` fields are
+`null` and there is no way to write one without starting a sprint, which the team chose not to do.
+The goals live in [../README.md](../README.md) *Sprint goals and sizes* and in the discussion.
