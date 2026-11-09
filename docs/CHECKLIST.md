@@ -6,8 +6,9 @@ Status is based on what is actually in this repository, not on intention.
 
 Legend — ✅ complete · 🟡 exists but needs finishing or re-placing · ❌ missing · 🔵 oral, not a file
 
-**Items still requiring team action:** the real member names and roll numbers, a provisioned public
-demo URL, and submission of the untracked artefacts to GitHub. See [Blockers](#blockers-in-priority-order).
+**Items still requiring team action:** a provisioned public demo URL, each teammate's own
+contribution commits, the TA added as a repository collaborator, and both oral Discussions. See
+[Blockers](#blockers-in-priority-order).
 
 ---
 
@@ -15,8 +16,8 @@ demo URL, and submission of the untracked artefacts to GitHub. See [Blockers](#b
 
 | # | Sheet item | Pts | Status | Where the content is | Gap / action |
 | --- | --- | ---: | --- | --- | --- |
-| 1 | SRS (IEEE template) — Functional Requirements | 1 | 🟡 | [SRS.md §4](SRS.md) — FR-01…FR-18, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §4 | Content is mapped to the project IDs. Both IEEE reports include the four-member role template, user requirements, hardware figures, glossary, system evolution, data-flow diagrams, and index; the registered names, roll numbers and institution are already filled in from SRS.md. |
-| 2 | Non-Functional Requirements | 1 | 🟡 | [SRS.md §5](SRS.md) — NFR-01…NFR-13, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §5 | Covers the named quality areas in 13 testable statements; the team and institution lines are generated from SRS.md. |
+| 1 | SRS (IEEE template) — Functional Requirements | 1 | ✅ | [SRS.md §4](SRS.md) — FR-01…FR-18, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §4 | Content is mapped to the project IDs. Both IEEE reports include the four-member role template, user requirements, hardware figures, glossary, system evolution, data-flow diagrams, and index; the registered names, roll numbers and institution are already filled in from SRS.md. |
+| 2 | Non-Functional Requirements | 1 | ✅ | [SRS.md §5](SRS.md) — NFR-01…NFR-13, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §5 | Covers the named quality areas in 13 testable statements; the team and institution lines are generated from SRS.md. |
 | 3 | Use-case diagrams + detailed descriptions | 1 | ✅ | [design.md §1](design.md) + `docs/use-case-diagram.puml`; UC-01…UC-12 fully-dressed in [SRS.md §4](SRS.md) | Rendered `png`/`svg` + editable `drawio` in [diagrams/](diagrams/README.md). The full diagram and the five actor views are embedded in §2.3 of both `.docx`. |
 | 4 | Activity diagrams | 1 | ✅ | [design.md §2.1–§2.6](design.md) | 6 diagrams, incl. branch, loop and a swimlane view — all six embedded in Appendix B of both `.docx`. |
 | 5 | Database specification (ERD, tables) | 1 | ✅ | [design.md §4.1–§4.2](design.md), [§5](design.md); `database/schema.sql` | Crow's-foot ER + logical relationship model R-1…R-7 + column-by-column spec; 7 tables incl. `user_preferences` and `saved_searches`. Both reports carry the ER figures plus a table spec read from `database/schema.sql` itself (Phase 1 §6.1–§6.2, Phase 2 §6.3), so the report cannot drift from the shipped schema. |
@@ -46,8 +47,8 @@ demo URL, and submission of the untracked artefacts to GitHub. See [Blockers](#b
 | Requirement | Status | Note |
 | --- | --- | --- |
 | Group of 3–5, members approved by the TA | ❓ | Only you can confirm registration was completed. |
-| **Role of each member stated in each report** | 🟡 | [SRS.md §11](SRS.md), [design.md §12.2](design.md), [project-overview.md §5](project-overview.md), and both IEEE reports contain the same four responsibilities, with the registered names and roll numbers generated from [SRS.md](SRS.md) §11. |
-| Week 5 report, 200–500 words: idea, functionalities, similar applications, development platform | 🟡 | [project-overview.md](project-overview.md) includes the four required subjects and a team-role table; confirm the final word count and fill the names before submission. |
+| **Role of each member stated in each report** | ✅ | [SRS.md §11](SRS.md), [design.md §12.2](design.md), [project-overview.md §5](project-overview.md), and both IEEE reports contain the same four responsibilities, with the registered names and roll numbers generated from [SRS.md](SRS.md) §11. On 2026-11-10 `project-overview.md` §5 was found to have three of the four roles rotated relative to the other three sources, and was realigned to SRS §11 — the mapping its own line 21 already claimed to follow. |
+| Week 5 report, 200–500 words: idea, functionalities, similar applications, development platform | ✅ | [project-overview.md](project-overview.md) includes the four required subjects and a team-role table. Measured on 2026-11-10: **334 words**, inside the 200–500 window, with the names and roll numbers filled in. |
 | Object-oriented PHP 8 | ✅ | `declare(strict_types=1)`, `final` classes, namespaces, typed properties. |
 | Applying design/architectural patterns | ✅ | §10.4–§10.7, restated in §2.5 of both generated reports. |
 | Testing | ✅ | 40 of 40 case rows executed and recorded; the browser-run subset is captured on video in [demo/](demo/README.md). |
@@ -59,17 +60,23 @@ demo URL, and submission of the untracked artefacts to GitHub. See [Blockers](#b
 
 ## Blockers, in priority order
 
-1. **Registered member names and roll numbers.** The four slots and role descriptions are ready in
-   [SRS.md §11](SRS.md), [design.md §12.2](design.md), [project-overview.md §5](project-overview.md),
-   and the generated reports. Replace each placeholder with the actual team details and rebuild both
-   IEEE reports.
-2. **A live demo URL.** Railway is the selected permanent-host target, and a Docker deployment path
+1. **A live demo URL.** Railway is the selected permanent-host target, and a Docker deployment path
    is documented in [../README.md](../README.md#share-the-project-with-your-team). A Railway account,
    MySQL service, demo schema, persistent upload volume, and generated domain are still needed; none
    can be provisioned from this workspace. Use only a separate demo database, never personal data.
-3. **GitHub artefacts and teammate commits.** Submission documents, rendered diagrams, and evidence
-   must be added to the repository and pushed. Teammates must create their own truthful commits; no
-   one can manufacture those contributions on their behalf.
+2. **Teammate commits.** Teammates must create their own truthful commits under their own git
+   identities; no one can manufacture those contributions on their behalf, and they cannot be
+   back-filled later. This is the only blocker that gets worse with every day it waits.
+3. **The two oral Discussions** (3 points each phase) and the TA as a repository collaborator. The
+   Development tab of the board still reads *Source code management: Not set up* until the repo is
+   connected — see OPGA-69 and OPGA-73.
+
+Closed on 2026-11-10: **registered member names and roll numbers.** They were already real in
+[SRS.md §11](SRS.md), [design.md §12.2](design.md), [project-overview.md §5](project-overview.md)
+and the generated reports' cover and document-control blocks, so the blocker itself was stale; what
+it had been hiding is the role-mapping contradiction described in the compliance table above.
+**Submission artefacts are tracked and pushed** — the Jira evidence pack, its README and the
+diagnostics path fix are all in the repository.
 
 Done since this checklist was first written: the four Week-5 sub-headings in
 `project-overview.md`; the missing `## 4. Entity-relationship diagram` heading in `design.md`; the

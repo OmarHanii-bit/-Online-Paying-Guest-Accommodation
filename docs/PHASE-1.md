@@ -41,10 +41,13 @@ Appendix D Alphabetical Index.
 
 ## Before the file leaves your hands
 
-1. Replace the four `Member 1…4 — Full name / Roll no.` slots in §6.4 and the cover line
-   `Prepared by …` and `Institution / course: __________`. The instruction *"the role of each member
-   must be clearly stated in each report"* is only satisfied once the names are real. Edit
-   [`SRS.md §11`](SRS.md) / [`design.md §12.2`](design.md), then rebuild.
+1. The names and roll numbers are already real — in §6.4, the cover line, and `SRS.md` §11's
+   document-control block. What still needs a human check is that the four **roles** read the same
+   in all three places that carry them: [`SRS.md §11`](SRS.md), [`design.md §12.2`](design.md) and
+   [`project-overview.md §5`](project-overview.md). On 2026-11-10 the third of those had three of
+   the four roles rotated and was realigned to SRS §11. If a teammate's role ever changes, edit all
+   three together and rebuild — the instruction *"the role of each member must be clearly stated in
+   each report"* is only satisfied while they agree.
 2. Open the `.docx` in Word, press **Ctrl+A** then **F9**. The contents page is a field; the file sets
    `updateFields` so Word usually refreshes on open, but if it does not, the page numbers are stale.
 3. Each teammate makes their own contribution commit under their own git identity. Commits under one
@@ -54,7 +57,7 @@ Appendix D Alphabetical Index.
 
 ## How to rebuild, and how this page was checked
 
-Fill the names, then run the VS Code task **`docs: rebuild the IEEE Word reports`** (or
+Run the VS Code task **`docs: rebuild the IEEE Word reports`** (or
 `python tools/make-ieee-docx.py` from the repo root). The generator fails the build if any diagram is
 missing or duplicated, so a successful run means all 35 are embedded.
 

@@ -22,7 +22,7 @@ These are the registered team members. These four roles are the same in the SRS 
 
 | Member (name and roll number) | Role and responsibilities |
 |---|---|
-| Mohamed Ahmed Ali — 692400656 (H1) | Requirements and documentation: scope, requirements, traceability, and SRS updates |
-| Mohamed Yehya — 692501131 (F1) | Analysis and diagrams: use cases, data flow, sequences, and behavioral models |
-| Haneen Hany — 692400805 (H2) | Data and design: ER model, database specification, architecture, and module inventory |
+| Mohamed Ahmed Ali — 692400656 (H1) | Analysis and diagrams: use cases, activity diagrams, data flow, sequences, and behavioral models |
+| Mohamed Yehya — 692501131 (F1) | Data and design: ER model, relational specification, domain class model, architecture, and module inventory |
+| Haneen Hany — 692400805 (H2) | Requirements and documentation: scope, glossary, functional and non-functional requirements, traceability, and SRS updates |
 | Omar Hani Mohamed — 692400470 (F1) | Implementation and verification: MVC modules, testing, regression evidence, and demo |
