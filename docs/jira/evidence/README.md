@@ -5,7 +5,7 @@ names so [../README.md](../README.md) "Grading evidence" links resolve:
 
 | file | view | what must be legible |
 |---|---|---|
-| `01-backlog.png` | `https://pg-accommodation.atlassian.net/jira/software/c/projects/OPGA/boards/2/backlog` | all three sprint headers expanded, each with its `N work items / Estimate: P` footer. On screen this is Sprint 1 (3 rows), Sprint 2 (2), Sprint 3 (10) — see the note below, the other 48 top-level rows are Done and this view hides Done |
+| `01-backlog.png` | `https://pg-accommodation.atlassian.net/jira/software/c/projects/OPGA/boards/2/backlog` | all three sprint headers expanded, each with its `N work items / Estimate: P` footer. On screen this is Sprint 1 (**8 rows** — that section is active, and an active section stops hiding Done), Sprint 2 (2 of 24), Sprint 3 (10 of 31). See the note below for why 20 of 63 is what the board will ever show |
 | `02-fr01-hierarchy.png` | issue `OPGA-11` | the breadcrumb Epic `OPGA-1` Access -> Story `OPGA-11` FR-01, and its Implement / Specify / Verify sub-tasks |
 | `03-phase-1-version.png` | backlog → **Releases** panel → *Expand Phase 1 version summary* | Work items 8, Completed 5, Start/Release date None |
 
@@ -15,8 +15,13 @@ on the backlog is the version report, and it is reached by the two clicks above.
 
 Two things `01-backlog.png` cannot show on its own, so its caption has to:
 
-- **The board hides Done rows.** 15 top-level rows appear (3 / 2 / 10) while the sprints hold 63 —
-  the other 48 are in *Done*, and nothing in the section reveals them. Three routes were tried and
+- **Future sections hide Done rows.** 20 top-level rows appear (8 / 2 / 10) while the sprints hold 63
+  — the other 43 are in *Done*. Sprint 1 now shows all 8 of its rows because it is the active
+  section; Sprints 2 and 3 will show 2 and 10 until something changes that, and nothing in either
+  section reveals the rest. Under Sprint 1's name the header also renders `9 Nov – 23 Nov`, which is
+  Jira's own two-week default from the accidental start recorded in
+  [../README.md](../README.md) *Sprint goals and sizes* — it is **not** the weeks 1–5 the sprint
+  covers, so the caption has to say so; Sprints 2 and 3 correctly show `Add dates` and no range. Three routes were tried and
   do not work: `…/boards/2/settings` redirects to `/not-found`, `/issues/?jql=…` now opens the
   global search UI instead of the old issue table, and there is no Reports hub — `…/boards/2/reports`
   returns 404 (trace `f7fafd8225bf4fa095e96cb4fe009ae9`).

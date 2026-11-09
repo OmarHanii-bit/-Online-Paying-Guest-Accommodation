@@ -86,12 +86,20 @@ started, so none of them can be accused of being staged:
    What must be visible: the three sprint headers, their rows, and each section's `N work items /
    Estimate: P` footer. Read the numbers carefully, because the board and the API disagree and both
    are right:
-   - The headers say Sprint 1 = **3**, Sprint 2 = **2**, Sprint 3 = **10** work items. Cross-checked
-     against the issue statuses, those are exactly the **top-level issues not in *Done*** (Sprint 1:
-     2 In Progress + 1 To Do; Sprint 2: 2 In Progress; Sprint 3: 7 In Progress + 3 To Do). This
-     backlog view **hides Done rows**: the five Done Sprint 1 tasks (OPGA-44…48) are nowhere in the
-     page DOM and the section carries no "show done" control. The rows on screen are the live work,
-     not the inventory.
+   - The headers say Sprint 1 = **8**, Sprint 2 = **2**, Sprint 3 = **10** work items. The rule is
+     two-part, and cross-checking it against the statuses is what proves it: a *future* section
+     shows only the top-level rows **not in Done** (Sprint 2: 2 In Progress; Sprint 3: 7 In Progress
+     + 3 To Do), while the **active** section shows all of its rows whatever their status — Sprint 1
+     reads 8 because it is active, and 5 of those 8 (OPGA-44…48) are Done. The same sprint read 3 on
+     screen while it was still `future`; the Done rows were absent from the page DOM and the section
+     carried no "show done" control. So the rows on screen are live work plus, in the active
+     section only, the closed work — not the inventory.
+     **Read the Sprint 1 header before you screenshot it.** Under the section name it now renders
+     `9 Nov – 23 Nov (8 work items)`. That date range is
+     Jira's automatic two-week default from the accidental start described under *Sprint goals and
+     sizes*, not the weeks 1–5 the sprint actually covers, and it contradicts the 28 October Phase 1
+     baseline in [../SRS.md](../SRS.md) §Revision history. Sprints 2 and 3 show `Add dates` and no
+     range at all, which is the honest appearance for a sprint that has not run.
    - The inventory is **8 / 84 / 67** issues per sprint (`GET /rest/agile/1.0/board/2/sprint`, then
      `/sprint/{id}/issue`): the 8 / 24 / 31 top-level CSV rows plus 0 / 60 / 36 sub-tasks. The
      Releases panel agrees from the other side — Phase 2 reports **55 work items**, which is
@@ -111,6 +119,15 @@ started, so none of them can be accused of being staged:
    Parent OPGA-1, and a description carrying TC-01…TC-04 each recorded PASS. Epic → story →
    sub-task → executed test case, which is the traceability in [../SRS.md](../SRS.md) §9 drawn as a
    hierarchy.
+   Worth knowing before anyone hunts for it: the epic → story relation **is** the `parent` field, not
+   an issue link. Verified on `GET /rest/api/3/issue/OPGA-11?fields=parent,issuelinks` —
+   `parent = OPGA-1 (Epic)` and `issuelinks = []` — and `jql=project=OPGA AND issuelinks is not
+   EMPTY` returns **0** rows across all 169 issues, along with 0 components, 0 attachments and 0
+   comments. Do not add `relates to` links between an epic and its own stories to make the panel
+   look populated; that gives a story two competing relationships to the same issue and reads as a
+   modelling error. The empty link column is the honest shape of this data: the hierarchy is real,
+   the cross-links were never needed, and traceability to test cases lives in the description text
+   and the `tc-*` labels.
 3. **The Phase 1 release, reported** — on the backlog, the **Releases** panel at the top left, then
    *Expand Phase 1 version summary*. It reads Work items **8**, Completed **5**, Estimate **0
    points**, **0 %** of estimated work complete, 0 issues unestimated, Start date None, Release date
@@ -121,9 +138,10 @@ started, so none of them can be accused of being staged:
    Releases panel is the version report here, and the caption has to explain the **0 %**: the panel
    counts completion in story points, and all eight Phase 1 rows are **Tasks** (OPGA-42…49, children
    of epic OPGA-10), which carry no points — the 59 estimated points are on the Stories in Sprints 2
-   and 3, not in Phase 1. So 5 of 8 *Done* still renders as 0 % estimated work complete, and Sprint
-   1's own footer says the same thing: *3 work items / Estimate: 0*. Quote the 8 and the 5, not the
-   percentage.
+   and 3, not in Phase 1. So 5 of 8 *Done* still renders as 0 % estimated work complete. The board
+   said the same thing while Sprint 1 was still a future section, when its footer read
+   *3 work items / Estimate: 0* — the zero comes from the same rule, not from the row count. Quote
+   the 8 and the 5, not the percentage.
 
 The three captures are in [evidence/](evidence/), named and specified in
 [evidence/README.md](evidence/README.md).
@@ -137,7 +155,7 @@ epics = 169.
 | where | what it shows | what it is actually counting |
 |---|---|---|
 | Summary → *Key metrics* → Work items | **147** "Completed this week" | issues in *Done* project-wide: **140** sprint rows (5 + 82 + 53) + **7** Done epics (OPGA-1…6, OPGA-8). It includes sub-tasks, so it is not a work-item count, and all 147 were resolved on the import day — inside the 7-day window, but not a weekly cadence. Never quote it as velocity. |
-| backlog section headers and footers | **3 / 2 / 10** work items, `Estimate: 0 / 0 / 3` | top-level rows **not in Done**, and the points on exactly those visible rows. Done rows are hidden with no on-page control to reveal them. |
+| backlog section headers | **8 / 2 / 10** work items | top-level rows, but the rule differs by section state: a **future** section shows only rows **not in Done** (Sprint 2 = 2 In Progress, Sprint 3 = 7 In Progress + 3 To Do), while the **active** section shows all of its rows (Sprint 1 = 8, of which 5 are Done). Sprint 1 also renders the auto range `9 Nov – 23 Nov` from the accidental start; Sprints 2 and 3 show `Add dates` and no range. Footers read `Estimate: 0` under Sprint 2 and `Estimate: 3` under Sprint 3 — points summed only over the visible rows. |
 | Releases → Phase 1 | **8** work items, Completed **5**, Estimate **0 points** | top-level rows carrying that fix version, sub-tasks excluded — the eight Tasks OPGA-42…49, all children of epic OPGA-10, which is why the estimate is 0. |
 | Releases → Phase 2 | **55** work items | 24 + 31 top-level rows, same counting rule. |
 | sprint totals — **API only** | **0 / 40 / 19**, 59 points | the estimate including the Done stories. Nothing on the board shows 40 or 19. |
@@ -264,13 +282,35 @@ that is how an impediment gets logged on the board instead of disappearing into 
 
 **Sprint goals and sizes**
 
-> **The Goal column above is documentation, not Jira state.** Measured on 9 November through
-> `GET /rest/agile/1.0/sprint/{3,4,6}`: every sprint returns only `id`, `self`, `state`, `name`,
-> `createdDate` and `originBoardId` — there is **no `goal`, no `startDate` and no `endDate`** on any
-> of the three. The CSV importer cannot create or fill sprints (see above), so the goals were never
-> written into the site. Either paste each goal into the sprint's **Goal** field before submitting,
-> or say out loud in the discussion that the goals live in this file. Do not let the table above
-> stand as proof that Jira holds them — one click on a sprint header disproves it.
+> **The Goal column is documentation, not Jira state — and Sprint 1 is active by accident.**
+> Re-measured through `GET /rest/agile/1.0/sprint/{3,4,6}` on 9 November:
+>
+> | Sprint | id | state | goal | start | end | issues |
+> |---|---|---|---|---|---|---|
+> | Sprint 1 - Requirements and design | 3 | **active** | none | 2026-11-09T21:38:11.316Z | 2026-11-23T21:36:07.000Z | 8 |
+> | Sprint 2 - Core modules | 4 | future | none | — | — | 84 |
+> | Sprint 3 - Settings, language, verification | 6 | future | none | — | — | 67 |
+>
+> Sprint 1 read `state:"future"` twice earlier that evening. It went active during three malformed
+> `PUT /rest/agile/1.0/sprint/3` attempts made while trying to write its goal: the endpoint rejects a
+> body without `name`, then one without `state`, and by the third call it was already reporting
+> `Transitioning from ACTIVE state to FUTURE state is not supported` — so the transition landed from
+> one of those two rejected calls. `goal` is still `null` on all three sprints, which is the proof
+> that the intended write did **not** apply while an unintended one did. Jira then stamped its own
+> default two-week window: the `endDate` (21:36:07) is actually *earlier* than the `startDate`
+> (21:38:11), so neither date was chosen by anyone.
+>
+> `active → future` is refused, and the team chose to leave Sprint 1 running rather than complete it.
+> Completing it is the worse option: its 8 rows are all already Done and carry 0 points, so the
+> sprint report would be a flat line — the same reason there is deliberately no Sprint 2 burndown
+> screenshot below.
+>
+> One useful side effect: the backlog now reveals **Sprint 1's 8 top-level rows** instead of 3,
+> because an active section stops hiding Done. Sprint 2 and Sprint 3 still show 2 of 24 and 10 of 31.
+>
+> Neither this endpoint nor the CSV importer can set a goal (`/rest/api/2` import cannot create or
+> fill sprints at all), so the goals below live in this file unless someone types them into the
+> board's *Start sprint* dialog. Say that in the discussion; do not present this table as Jira state.
 
 | Sprint | Goal | Stories | Points |
 |---|---|---|---|
