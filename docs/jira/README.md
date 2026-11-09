@@ -264,6 +264,14 @@ that is how an impediment gets logged on the board instead of disappearing into 
 
 **Sprint goals and sizes**
 
+> **The Goal column above is documentation, not Jira state.** Measured on 9 November through
+> `GET /rest/agile/1.0/sprint/{3,4,6}`: every sprint returns only `id`, `self`, `state`, `name`,
+> `createdDate` and `originBoardId` — there is **no `goal`, no `startDate` and no `endDate`** on any
+> of the three. The CSV importer cannot create or fill sprints (see above), so the goals were never
+> written into the site. Either paste each goal into the sprint's **Goal** field before submitting,
+> or say out loud in the discussion that the goals live in this file. Do not let the table above
+> stand as proof that Jira holds them — one click on a sprint header disproves it.
+
 | Sprint | Goal | Stories | Points |
 |---|---|---|---|
 | Sprint 1 - Requirements and design (weeks 1–5, Phase 1 gate) | a specification the team can be graded on: SRS, use cases, activity, sequence, class, ER and the Phase 1 sheet | none — the increment is documents, so no story points | 0 |

@@ -16,18 +16,21 @@ on the backlog is the version report, and it is reached by the two clicks above.
 Two things `01-backlog.png` cannot show on its own, so its caption has to:
 
 - **The board hides Done rows.** 15 top-level rows appear (3 / 2 / 10) while the sprints hold 63 —
-  the other 48 are in *Done*. Nothing in the section reveals them, and the four ways to force a
-  single-screen inventory were all tried and none of them works: `…/boards/2/settings` redirects to
-  `/not-found`, `/issues/?jql=…` now opens the global search UI instead of the old issue table, and
-  there is no Reports hub — `…/boards/2/reports` returns 404 (trace `f7fafd8225bf4fa095e96cb4fe009ae9`).
-  The **List** tab *is* addressable, at `/jira/software/c/projects/OPGA/list?jql=…` — the URL that
-  404s is the shorter `/jira/projects/OPGA/list`, which is missing the `/software/c/` segment. It
-  still does not give the inventory: `jql=project=OPGA AND sprint in ("Sprint 2 - …")` renders
-  **0** rows, because sprint names are not searchable here (the same JQL returns nothing from the
-  REST search endpoint), and the plain `project=OPGA` view loads only the 10 epics and reports
-  "10 of 10". The full inventory is therefore visible only in the API (`GET
-  /rest/agile/1.0/sprint/{id}/issue`) and in the Releases panel, which reports 8 and 55 work items
-  for the two phases; quote those with the screenshot, not instead of it. The Summary widget's
+  the other 48 are in *Done*, and nothing in the section reveals them. Three routes were tried and
+  do not work: `…/boards/2/settings` redirects to `/not-found`, `/issues/?jql=…` now opens the
+  global search UI instead of the old issue table, and there is no Reports hub — `…/boards/2/reports`
+  returns 404 (trace `f7fafd8225bf4fa095e96cb4fe009ae9`).
+  **The List tab does work**, and it is the route to use. It is addressable at
+  `/jira/software/c/projects/OPGA/list?jql=…` (the URL that 404s is the shorter
+  `/jira/projects/OPGA/list`, missing the `/software/c/` segment), and it shows Done rows:
+  `jql=project=OPGA AND sprint="Sprint 1 - Requirements and design"` renders **8 of 8** —
+  OPGA-42…49 — where the same sprint shows 3 rows on the board. Use the sprint's exact name; a
+  guessed name returns 0 rows, which is what an earlier version of this note mis-recorded as
+  "sprint names are not searchable". A plain `project=OPGA` List view is not the inventory either:
+  it loads only the 10 epics and reports "10 of 10", so query per sprint. The same counts are
+  available from the API (`GET /rest/agile/1.0/sprint/{id}/issue`) and from the Releases panel,
+  which reports 8 and 55 work items for the two phases; quote those with the screenshot, not
+  instead of it. The Summary widget's
   **147** "Completed this week" is a third counting rule again — every issue in *Done*, sub-tasks and
   7 Done epics included. [../README.md](../README.md) "Every number, in one place" reconciles all of
   them; keep it next to these files when submitting.
