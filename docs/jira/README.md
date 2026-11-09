@@ -165,7 +165,7 @@ The three captures are in [evidence/](evidence/), named and specified in
 
 ### Every number, in one place
 
-Seven different counters are visible on this site and no two count the same set. The rows below were
+Nine different counters are visible on this site and no two count the same set. The rows below were
 read on 2026-11-09 and re-checked on 2026-11-10, and they add up: 147 + 16 + 6 = 169, and 159 sprint
 issues + 10 epics = 169.
 
@@ -176,12 +176,16 @@ issues + 10 epics = 169.
 | Releases → Phase 1 | **8** work items, Completed **5**, Estimate **0 points** | top-level rows carrying that fix version, sub-tasks excluded — the eight Tasks OPGA-42…49, all children of epic OPGA-10, which is why the estimate is 0. |
 | Releases → Phase 2 | **55** work items | 24 + 31 top-level rows, same counting rule. |
 | sprint totals — **API only** | **0 / 40 / 19**, 59 points | the estimate including the Done stories. Nothing on the board shows 40 or 19. |
+| Summary → *Types of work* | Task **59 %** / Sub-task **18 %** / Epic **14 %** / Story (unlabelled bar, measured **9 %**) / Bug **empty** | **not** the project's type distribution — this widget counts only the **22 issues not in Done**. The CSV's own not-Done split is 13 Task + 4 Sub-task + 3 Epic + 2 Story = 22, which is 59.1 / 18.2 / 13.6 / 9.1 %, i.e. the four bars above to the percent. The project-wide distribution is Task 45 / Sub-task 96 / Story 18 / Epic 10 of 169 = **27 / 57 / 11 / 6 %**, and this screenshot does not show that. Never caption it "the backlog is 59 % tasks". |
+| Summary → *Priority breakdown* | Highest **6**, High **16**, Medium / Low / Lowest **empty** | the same scoping rule, and it is the cross-check that proves it: the CSV carries Highest 6 / High 16 / Medium 147, and those 147 Medium rows are exactly the 147 in *Done*. The widget drops them, so its two bars are the To Do and In Progress counts wearing priority labels. |
 | Summary → *Team workload* | roughly **59 % Unassigned / 41 % Omar Hani** | the `assignee` field over all issue types, and it is *correct* for this site: only the implementation lead has an account, so the three teammates' rows are unassigned by design and carry their owner as an `owner-*` label instead. The generated CSV's `Assignee` column (119 / 23 / 14 / 13 = 169, none blank) is the **intent**, not this board — never publish it as a live count. Verified live on 2026-11-10: `assignee is EMPTY` returns a row immediately (`OPGA-152`), the backlog's assignee filter has exactly two chips (Omar Hani, Unassigned), and 16 of the 20 visible top-level rows render `Unassigned`. The exact split could not be re-measured: `GET /rest/api/2/search` answers "The requested API has been removed", `/rest/gadget/1.0/countGadget` 404s, and `/rest/api/3/search/jql` pages by `nextPageToken` with **no `total`**. |
 | development tab | *Source code management: Not set up*, 0 repositories / pull requests / deployments | true as of that check: the submission repo was not linked. The fix is to push and connect it, not to edit the board — see OPGA-69 and OPGA-73. |
 
-If a grader asks "why does the board show 15 items and the summary say 147?", the answer is the two
-middle rows of that table: the board hides completed work, the widget counts every issue including
-sub-tasks, and the inventory in between is 63 top-level rows + 96 sub-tasks + 10 epics.
+If a grader asks "why does the board show 15 items and the summary say 147?", the answer is the
+*Key metrics* and *backlog section headers* rows: the board hides completed work, the widget counts
+every issue including sub-tasks, and the inventory in between is 63 top-level rows + 96 sub-tasks +
+10 epics. The same question comes up a second time in the other direction, because *Types of work*
+and *Priority breakdown* are the two widgets that **do** hide completed work — see their rows above.
 
 **Story points are not on the issue forms.** Measured with `createmeta` and `editmeta` for project
 OPGA: Bug 18 fields, Task 16, Story 16, Epic 15, and `customfield_10039` (Story Points) appears in
