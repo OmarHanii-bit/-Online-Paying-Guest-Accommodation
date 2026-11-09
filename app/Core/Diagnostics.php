@@ -239,9 +239,9 @@ final class Diagnostics
      * Can listings write their photos? A read-only folder fails only once somebody uploads,
      * so it is checked here instead of waiting for the request that cannot store its files.
      */
-    private static function photosCheck(string $root): array
+    private static function photosCheck(string $publicDirectory): array
     {
-        $directory = $root . '/public/uploads';
+        $directory = $publicDirectory . '/uploads';
         $probe = $directory . '/.write-test';
         // A file is really written and removed, because is_writable() answers false for this
         // folder on Windows even after it accepts the write - the probe is the only trustworthy
