@@ -13,6 +13,27 @@ There is no URL for the third view: this site has no Reports hub, so `.../projec
 `/jira/projects/OPGA/reports`, `.../boards/2/reports` and `/browse/OPGA` all 404. The Releases panel
 on the backlog is the version report, and it is reached by the two clicks above.
 
+**What the three files on disk actually hold**, read back one by one on 2026-11-10:
+
+- `03` is complete as specified — the expanded Phase 1 summary shows Work items **8**, Completed
+  **5**, Estimate **0 points**, "0% of estimated work complete", "0 issues unestimated". Nothing to
+  re-shoot.
+- `02` proves epic → story (`OPGA-1 / OPGA-11` in the breadcrumb) and the story's own text, but the
+  Implement / Specify / Verify sub-tasks are below the fold. It does not yet evidence the *subtask*
+  half of the sheet's wording.
+- `01` proves the least: the headers and Sprint 1's rows are in frame, but the
+  `N work items / Estimate: P` footer line is cut at the bottom edge and Sprints 2 and 3 are not
+  in frame at all.
+
+The footer is a **vertical** clip, so the fix is a full-page capture rather than a wider panel — an
+earlier note in this file blamed the panel width and told the team to widen it. That was wrong, and
+the correction matters: `take_screenshot` with `fullPage: true` reaches all three sections without
+any layout change. What it does need is the in-app Browser open and **visible**, because while the
+panel is hidden the tool refuses with `visibilityState=hidden` and no positive viewport. Reading the
+DOM needs no surface at all, and it already confirms the three sections are expanded and their
+footers read **8 / 2 / 10 work items** and **0 / 0 / 3 story points** — so those numbers are
+measured, not hoped for.
+
 Two things `01-backlog.png` cannot show on its own, so its caption has to:
 
 - **Future sections hide Done rows.** 20 top-level rows appear (8 / 2 / 10) while the sprints hold 63
@@ -43,8 +64,30 @@ Two things `01-backlog.png` cannot show on its own, so its caption has to:
   project: Phase 1's eight rows are all Tasks, Tasks carry no story points, and the panel computes
   its percentage from points. Say "5 of 8 work items Done", never "0 %".
 
-Known limitation of the current three files: the browser panel was only ~470 CSS px wide, so the
-right-hand columns are cropped. Widen the in-app browser panel and re-capture before submitting.
+Two separate crops, and they have different fixes. The `Estimate:` footer is lost **vertically**, at
+the bottom edge of a 466 × 570 CSS px viewport, so `fullPage: true` recovers it with no layout change.
+The right-hand columns are lost **horizontally**, and only a wider panel fixes that — so those columns
+stay cropped until whoever captures it drags the in-app Browser wider. Neither is a reason to skip the
+re-shoot: the three headers, their footers and the sub-task list are what the sheet asks to see, and
+all three are reachable.
+
+## What no capture can show
+
+- **Sprint goals.** All three `goal` fields are `null`, and no screenshot of a started sprint can
+  invent one. There is no API path to set a goal without also sending `name` and `state` — see
+  [../README.md](../README.md) *Sprint goals and sizes* for the three malformed `PUT` requests that
+  activated Sprint 1 while leaving its goal untouched. The goals live in the docs and in the
+  discussion; say so out loud rather than letting an empty header speak for itself.
+- **Who owns what.** Summary → *Team workload* reports roughly **59 % Unassigned / 41 % Omar Hani**,
+  and that is consistent with this site rather than a defect: only the implementation lead has an
+  account, so the other three owners ride as `owner-*` labels
+  ([../README.md](../README.md) *Assignees*). The `Assignee` column of the generated CSV is a **design
+  intent**, not a live measurement — quote it as intent, never as a count of the board. The exact
+  split could not be re-measured from here: `GET /rest/api/2/search` now answers "The requested API
+  has been removed", `/rest/gadget/1.0/countGadget` 404s, and `/rest/api/3/search/jql` pages with
+  `nextPageToken` but returns no `total`. What **is** verified live: `assignee is EMPTY` returns a row
+  immediately (`OPGA-152`), the backlog's assignee filter offers exactly two chips — Omar Hani and
+  Unassigned — and 16 of the 20 visible top-level rows render `Unassigned`.
 
 Deliberately **not** included: a Sprint 2 burndown chart. The sprint was never run, so its chart
 would be flat and would read as delivery evidence the team does not have.

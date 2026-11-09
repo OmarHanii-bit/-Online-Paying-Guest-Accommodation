@@ -66,10 +66,19 @@ Two things the board therefore cannot show yet, and why they were left alone rat
 - **Assignees.** Only [../SRS.md](../SRS.md) §11's implementation lead has an account on the site,
   so the other three owners ride as `owner-<name>` labels on every row. Invite the teammates,
   filter by `labels = "owner-haneen-hany"` (and the two Mohameds) and bulk-change the assignee.
-- **Sprint dates.** All three sprints are *future*. Starting Sprint 1 and 2 now would date them
-  today, and the burndown would show a cadence the course calendar never had. Start
-  **Sprint 3 - Settings, language, verification** from the backlog when the team is actually
-  working inside it — that is the one sprint whose dates would be true.
+  Measured live on 2026-11-10, and this is the shape the board is *supposed* to have until then:
+  `assignee is EMPTY` returns rows, the backlog's assignee filter offers only two chips (Omar Hani,
+  Unassigned), and 16 of the 20 visible top-level rows render `Unassigned`. Summary → *Team workload*
+  shows the same thing as a percentage — see "Every number, in one place" for why the CSV's
+  `Assignee` column must not be quoted as a live count.
+- **Sprint dates.** This sentence used to read "all three sprints are *future*", and it is no longer
+  true: Sprint 1 is **active** with Jira's own two-week default `9 Nov – 23 Nov`, stamped by the
+  accidental start recorded under *Sprint goals and sizes*. Sprints 2 and 3 remain *future* and render
+  `Add dates` with no range. The team's decision is to **start nothing further**, so the asymmetry
+  stands and every capture has to caption it: one dated sprint whose dates were not chosen, two
+  undated sprints whose dates would have been true. The reason not to start them is unchanged — a
+  sprint started today gets today's dates, and the burndown would then show a cadence the course
+  calendar never had.
 
 The site also contains the sample space the signup template created (project key `SCRUM`, two dummy
 issues, board 1). It is unrelated to this backlog and safe to delete; nothing here points at it.
@@ -78,8 +87,11 @@ issues, board 1). It is unrelated to this backlog and safe to delete; nothing he
 
 ## Grading evidence
 
-Three captures prove the board is a Scrum board and not a list. None of them needs a sprint to be
-started, so none of them can be accused of being staged:
+Three captures prove the board is a Scrum board and not a list. They were picked on the grounds that
+none of them needed a sprint to be started — and the accidental start recorded under *Sprint goals and
+sizes* has since broken that grounds, so the honest framing now is the opposite: one section really is
+active, the captures show the board as it currently stands including the mistake, and nothing was
+staged for the camera.
 
 1. **The backlog with all three sprints expanded** —
    [boards/2/backlog](https://pg-accommodation.atlassian.net/jira/software/c/projects/OPGA/boards/2/backlog).
@@ -119,6 +131,11 @@ started, so none of them can be accused of being staged:
    Parent OPGA-1, and a description carrying TC-01…TC-04 each recorded PASS. Epic → story →
    sub-task → executed test case, which is the traceability in [../SRS.md](../SRS.md) §9 drawn as a
    hierarchy.
+   **The file on disk only reaches the first two of those four levels.** Reading `02-fr01-hierarchy.png`
+   back on 2026-11-10: the `OPGA-1 / OPGA-11` breadcrumb and the story's own text are in frame, and the
+   `Implement` / `Specify` / `Verify` rows are below the fold. The sub-task half of the sheet's wording
+   ("add user stories, tasks, **and subtasks** to it") is therefore not yet evidenced by a picture, so
+   the re-shoot has to scroll the issue panel down before it fires.
    Worth knowing before anyone hunts for it: the epic → story relation **is** the `parent` field, not
    an issue link. Verified on `GET /rest/api/3/issue/OPGA-11?fields=parent,issuelinks` —
    `parent = OPGA-1 (Epic)` and `issuelinks = []` — and `jql=project=OPGA AND issuelinks is not
@@ -148,9 +165,9 @@ The three captures are in [evidence/](evidence/), named and specified in
 
 ### Every number, in one place
 
-Six different counters are visible on this site and no two count the same set. All of the rows
-below were read on 2026-11-09, and they add up: 147 + 16 + 6 = 169, and 159 sprint issues + 10
-epics = 169.
+Seven different counters are visible on this site and no two count the same set. The rows below were
+read on 2026-11-09 and re-checked on 2026-11-10, and they add up: 147 + 16 + 6 = 169, and 159 sprint
+issues + 10 epics = 169.
 
 | where | what it shows | what it is actually counting |
 |---|---|---|
@@ -159,6 +176,7 @@ epics = 169.
 | Releases → Phase 1 | **8** work items, Completed **5**, Estimate **0 points** | top-level rows carrying that fix version, sub-tasks excluded — the eight Tasks OPGA-42…49, all children of epic OPGA-10, which is why the estimate is 0. |
 | Releases → Phase 2 | **55** work items | 24 + 31 top-level rows, same counting rule. |
 | sprint totals — **API only** | **0 / 40 / 19**, 59 points | the estimate including the Done stories. Nothing on the board shows 40 or 19. |
+| Summary → *Team workload* | roughly **59 % Unassigned / 41 % Omar Hani** | the `assignee` field over all issue types, and it is *correct* for this site: only the implementation lead has an account, so the three teammates' rows are unassigned by design and carry their owner as an `owner-*` label instead. The generated CSV's `Assignee` column (119 / 23 / 14 / 13 = 169, none blank) is the **intent**, not this board — never publish it as a live count. Verified live on 2026-11-10: `assignee is EMPTY` returns a row immediately (`OPGA-152`), the backlog's assignee filter has exactly two chips (Omar Hani, Unassigned), and 16 of the 20 visible top-level rows render `Unassigned`. The exact split could not be re-measured: `GET /rest/api/2/search` answers "The requested API has been removed", `/rest/gadget/1.0/countGadget` 404s, and `/rest/api/3/search/jql` pages by `nextPageToken` with **no `total`**. |
 | development tab | *Source code management: Not set up*, 0 repositories / pull requests / deployments | true as of that check: the submission repo was not linked. The fix is to push and connect it, not to edit the board — see OPGA-69 and OPGA-73. |
 
 If a grader asks "why does the board show 15 items and the summary say 147?", the answer is the two
