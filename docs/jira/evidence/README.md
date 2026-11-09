@@ -37,6 +37,15 @@ DOM needs no surface at all, and it already confirms the three sections are expa
 footers read **8 / 2 / 10 work items** and **0 / 0 / 3 story points** — so those numbers are
 measured, not hoped for.
 
+Re-tested 2026-11-10 and three more routes are now closed, so do not spend time on them: the pane
+still refuses at `viewport=466x570, visible=false, attached=true, cdpAttached=true`;
+`select_page` with `bringToFront: true` succeeds without making the pane visible; and the separate
+Chrome that the devtools surface drives has **no Jira session**, so it renders the Atlassian
+`Log in to continue` wall instead of the board — and logging in as the account owner is not an option
+here. There is no local DevTools endpoint either (`9222/9223/9229/9333` all answer nothing), so the
+page cannot be captured around the refusal. The one route that works is the one used for 04–08:
+**capture it in a signed-in browser window and hand the file over.**
+
 Two things `01-backlog.png` cannot show on its own, so its caption has to:
 
 - **Future sections hide Done rows.** 20 top-level rows appear (8 / 2 / 10) while the sprints hold 63
