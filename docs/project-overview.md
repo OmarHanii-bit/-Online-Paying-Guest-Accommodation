@@ -18,11 +18,11 @@ The application uses object-oriented PHP 8 with MVC and MySQL. HTML5, CSS3, Boot
 
 ## 5. Team roles
 
-Replace each name and roll-number slot with the registered team member. These four roles are the same in the SRS and design report.
+These are the registered team members. These four roles are the same in the SRS and design report.
 
 | Member (name and roll number) | Role and responsibilities |
 |---|---|
-| Member 1 — Full name: __________; Roll no.: __________ | Requirements and documentation: scope, requirements, traceability, and SRS updates |
-| Member 2 — Full name: __________; Roll no.: __________ | Analysis and diagrams: use cases, data flow, sequences, and behavioral models |
-| Member 3 — Full name: __________; Roll no.: __________ | Data and design: ER model, database specification, architecture, and module inventory |
-| Member 4 — Full name: __________; Roll no.: __________ | Implementation and verification: MVC modules, testing, regression evidence, and demo |
+| Mohamed Ahmed Ali — 692400656 (H1) | Requirements and documentation: scope, requirements, traceability, and SRS updates |
+| Mohamed Yehya — 692501131 (F1) | Analysis and diagrams: use cases, data flow, sequences, and behavioral models |
+| Haneen Hany — 692400805 (H2) | Data and design: ER model, database specification, architecture, and module inventory |
+| Omar Hani Mohamed — 692400470 (F1) | Implementation and verification: MVC modules, testing, regression evidence, and demo |

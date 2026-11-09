@@ -11,6 +11,21 @@
 | System boundary | Browser-based application, PHP server, MySQL database |
 | Related documents | `design.md` (diagrams, architecture, front-end design, modules, test cases), `project-overview.md`, `use-case-diagram.puml` |
 | Team roles | §11 |
+| Prepared by | Omar Hani Mohamed (692400470, F1); Haneen Hany (692400805, H2); Mohamed Yehya (692501131, F1); Mohamed Ahmed Ali (692400656, H1) |
+| Institution / course | Software Engineering |
+| Course instructor | DR. Heba Hamdi; DR. Amira Mohey |
+
+### Revision history
+
+Edit this table, not the generated Word file: `python tools/make-ieee-docx.py` copies it into the
+front matter of both IEEE reports, so anything typed only into the `.docx` is lost at the next build.
+
+| Name | Date | Reason For Changes | Version |
+|---|---|---|---|
+| Mohamed Ahmed Ali (692400656, H1) | 28 October 2026 | Phase 1 baseline — the requirements specification submitted for Phase 1 approval. | 1.0 |
+| Mohamed Yehya (692501131, F1) | 29 October 2026 | Phase 2 baseline — the requirements the implemented system satisfies: currency-aware search, listing status control, community and demo ratings. | 1.1 |
+| Haneen Hany (692400805, H2) | 30 October 2026 | Settings, saved searches, map links and the interest count; interface language across six catalogues; the named-cause setup reporter. | 1.2 |
+| Omar Hani Mohamed (692400470, F1) | 6 November 2026 | Reformatted into the IEEE SRS template as the Phase 1 requirements and design report, and Phase 2 verification report. | 1.2 (IEEE) |
 
 ## 1. Introduction
 
@@ -511,14 +526,14 @@ The implementation is organized into the following modules; `design.md` §12.1 l
 
 ## 11. Team roles
 
-The brief specifies a team of three to five. The four rows below are editable slots for the registered names and roll numbers; replace each slot with the actual team member before submission. The same role assignment is included in both IEEE reports and the project overview.
+The brief specifies a team of three to five. These are the registered members and the responsibilities each owns in both phases; the same assignment appears in the design report, the project overview and both generated IEEE reports.
 
 | Member (name and roll number) | Role | Phase 1 responsibilities | Phase 2 responsibilities |
 |---|---|---|---|
-| Member 1 — Full name: __________; Roll no.: __________ | Requirements and documentation lead | Scope, glossary, functional/non-functional requirements, traceability | Reconcile requirements with delivered features; maintain the SRS and front-end design |
-| Member 2 — Full name: __________; Roll no.: __________ | Analysis and diagrams lead | Use cases, activity diagrams, and use-case descriptions | Data-flow, sequence, object, communication, and state diagrams |
-| Member 3 — Full name: __________; Roll no.: __________ | Data and design lead | ER model, relational specification, and domain class model | Architecture, design patterns, database specification, and module inventory |
-| Member 4 — Full name: __________; Roll no.: __________ | Implementation and verification lead | MVC prototype and test-case planning | Application modules, test execution, regression evidence, and demo recording |
+| Haneen Hany — 692400805 (H2) | Requirements and documentation lead | Scope, glossary, functional/non-functional requirements, traceability | Reconcile requirements with delivered features; maintain the SRS and front-end design |
+| Mohamed Ahmed Ali — 692400656 (H1) | Analysis and diagrams lead | Use cases, activity diagrams, and use-case descriptions | Data-flow, sequence, and state diagrams |
+| Mohamed Yehya — 692501131 (F1) | Data and design lead | ER model, relational specification, and domain class model | Architecture, design patterns, database specification, and module inventory |
+| Omar Hani Mohamed — 692400470 (F1) | Implementation and verification lead | MVC prototype and test-case planning | Application modules, test execution, regression evidence, and demo recording |
 
 ## 12. User requirements
 

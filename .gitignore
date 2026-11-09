@@ -8,6 +8,8 @@ public/uploads/*
 php.ini
 /vendor/
 node_modules/
+/build/
+/config/database.php
 
 # Third-party renderer fetched by docs/diagrams/tools/render.sh
 docs/diagrams/tools/plantuml.jar
@@ -37,3 +39,15 @@ Desktop.ini
 
 # Bytecode written next to the Python doc generators
 __pycache__/
+
+# Root copies the rule above missed, because each export invents its own suffix. Same reasoning:
+# the committed files under docs/ are the submission, anything at the root is a throwaway build.
+/IEEE-SRS-Phase1--Fixed.docx
+/IEEE-SRS-Phase1 (Online PG Accommodation).pdf
+/docs/report-print--Responsive.pdf
+
+# The Phase 1 hand-in bundle, assembled by hand: 31 diagrams, a second copy of the SRS and a
+# Recovered/ salvage file. The tracked deliverables are docs/IEEE-SRS-Phase1.docx and
+# docs/diagrams/; committing this folder would put four versions of the same report in the repo
+# and make a grader guess which one was submitted.
+/docs/Phase 1/

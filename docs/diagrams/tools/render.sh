@@ -21,5 +21,7 @@ SVG="$(pwd)/svg" PNG="$(pwd)/png"
 rm -rf "$SVG" "$PNG"
 mkdir -p "$SVG" "$PNG"
 java -jar "$JAR" -tsvg -o "$SVG" "src/*.puml"
-java -jar "$JAR" -tpng -Sdpi=150 -o "$PNG" "src/*.puml"
+# PlantUML clamps a PNG at 4096 px and squashes the drawing off aspect, so the PNG pass picks
+# a safe dpi per diagram and re-measures its own output — see render-png.py.
+python tools/render-png.py
 echo "svg=$(ls "$SVG" | wc -l) png=$(ls "$PNG" | wc -l)"

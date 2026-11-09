@@ -1428,7 +1428,7 @@ database "MySQL: pg_accommodation" as SQL
 artifact "public/uploads/ image files" as UPLOADS
 cloud "Browser: HTML5 + Bootstrap 5.3.3" as BROWSER
 
-BROWSER --> FC : HTTPS (HTTP locally)\nGET action | POST form
+BROWSER --> FC : HTTP (local development)\nGET action | POST form
 FC --> AUTH
 FC --> LISTING
 FC --> ADMIN
@@ -1486,7 +1486,7 @@ node "XAMPP host 127.0.0.1" as HOST {
 }
 artifact "Git / GitHub (source control)" as GIT
 
-BROWSER2 --> WEBROOT : HTTPS (HTTP locally)
+BROWSER2 --> WEBROOT : HTTP (local development)
 WEBROOT --> APPCODE : front controller include
 APPCODE --> SQL2 : PDO prepared statements
 APPCODE --> UPL : listing photo files
@@ -1717,14 +1717,14 @@ S-01 Find a room                                  S-02 Listing details
 
 ### 12.2 Team roles
 
-The four editable member slots below should be replaced with registered names and roll numbers before submission. The role split is identical to SRS §11 and appears in both generated reports.
+These are the registered members and the responsibilities each owns in both phases. The role split is identical to SRS §11 and appears in both generated reports.
 
 | Member (name and roll number) | Role | Phase 1 responsibilities | Phase 2 responsibilities |
 |---|---|---|---|
-| Member 1 — Full name: __________; Roll no.: __________ | Requirements and documentation lead | Scope, glossary, functional/non-functional requirements, traceability | Reconcile requirements with delivered features; maintain the SRS and front-end design |
-| Member 2 — Full name: __________; Roll no.: __________ | Analysis and diagrams lead | Use cases, activity diagrams, and use-case descriptions | Data-flow, sequence, object, communication, and state diagrams |
-| Member 3 — Full name: __________; Roll no.: __________ | Data and design lead | ER model, relational specification, and domain class model | Architecture, design patterns, database specification, and module inventory |
-| Member 4 — Full name: __________; Roll no.: __________ | Implementation and verification lead | MVC prototype and test-case planning | Application modules, test execution, regression evidence, and demo recording |
+| Haneen Hany — 692400805 (H2) | Requirements and documentation lead | Scope, glossary, functional/non-functional requirements, traceability | Reconcile requirements with delivered features; maintain the SRS and front-end design |
+| Mohamed Ahmed Ali — 692400656 (H1) | Analysis and diagrams lead | Use cases, activity diagrams, and use-case descriptions | Data-flow, sequence, and state diagrams |
+| Mohamed Yehya — 692501131 (F1) | Data and design lead | ER model, relational specification, and domain class model | Architecture, design patterns, database specification, and module inventory |
+| Omar Hani Mohamed — 692400470 (F1) | Implementation and verification lead | MVC prototype and test-case planning | Application modules, test execution, regression evidence, and demo recording |
 
 ## 13. Test cases
 

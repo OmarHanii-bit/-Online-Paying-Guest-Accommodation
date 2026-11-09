@@ -1,0 +1,840 @@
+Issue Type,Issue ID,Parent,Summary,Description,Status,Priority,Assignee,Labels,Story Points,Epic Name,Sprint,Fix Version
+Epic,1,,"Account, profile and access","Product backlog. Everything under this epic traces to docs/SRS.md and docs/design.md, so the board and the submitted report cannot disagree.
+
+Sprint goal, backlog refinement, Definition of Ready and Definition of Done for this team are recorded in docs/jira/README.md.",Done,Medium,Omar Hani Mohamed,epic access owner-omar-hani-mohamed,,Access,,
+Epic,2,,Publishing and maintaining listings,"Product backlog. Everything under this epic traces to docs/SRS.md and docs/design.md, so the board and the submitted report cannot disagree.
+
+Sprint goal, backlog refinement, Definition of Ready and Definition of Done for this team are recorded in docs/jira/README.md.",Done,Medium,Mohamed Yehya,epic listings owner-mohamed-yehya,,Listings,,
+Epic,3,,Search and discovery,"Product backlog. Everything under this epic traces to docs/SRS.md and docs/design.md, so the board and the submitted report cannot disagree.
+
+Sprint goal, backlog refinement, Definition of Ready and Definition of Done for this team are recorded in docs/jira/README.md.",Done,Medium,Mohamed Yehya,epic search owner-mohamed-yehya,,Search,,
+Epic,4,,Interest and contact disclosure,"Product backlog. Everything under this epic traces to docs/SRS.md and docs/design.md, so the board and the submitted report cannot disagree.
+
+Sprint goal, backlog refinement, Definition of Ready and Definition of Done for this team are recorded in docs/jira/README.md.",Done,Medium,Omar Hani Mohamed,epic interest owner-omar-hani-mohamed,,Interest,,
+Epic,5,,Ratings and transparency,"Product backlog. Everything under this epic traces to docs/SRS.md and docs/design.md, so the board and the submitted report cannot disagree.
+
+Sprint goal, backlog refinement, Definition of Ready and Definition of Done for this team are recorded in docs/jira/README.md.",Done,Medium,Mohamed Ahmed Ali,epic ratings owner-mohamed-ahmed-ali,,Ratings,,
+Epic,6,,Administration and moderation,"Product backlog. Everything under this epic traces to docs/SRS.md and docs/design.md, so the board and the submitted report cannot disagree.
+
+Sprint goal, backlog refinement, Definition of Ready and Definition of Done for this team are recorded in docs/jira/README.md.",Done,Medium,Omar Hani Mohamed,epic admin owner-omar-hani-mohamed,,Admin,,
+Epic,7,,"Personalisation, saved searches and maps","Product backlog. Everything under this epic traces to docs/SRS.md and docs/design.md, so the board and the submitted report cannot disagree.
+
+Sprint goal, backlog refinement, Definition of Ready and Definition of Done for this team are recorded in docs/jira/README.md.",In Progress,High,Omar Hani Mohamed,epic settings owner-omar-hani-mohamed,,Settings,,
+Epic,8,,"Six-language, right-to-left interface","Product backlog. Everything under this epic traces to docs/SRS.md and docs/design.md, so the board and the submitted report cannot disagree.
+
+Sprint goal, backlog refinement, Definition of Ready and Definition of Done for this team are recorded in docs/jira/README.md.",Done,Medium,Haneen Hany,epic language owner-haneen-hany,,Language,,
+Epic,9,,Quality attributes and technical debt,"Product backlog. Everything under this epic traces to docs/SRS.md and docs/design.md, so the board and the submitted report cannot disagree.
+
+Sprint goal, backlog refinement, Definition of Ready and Definition of Done for this team are recorded in docs/jira/README.md.",In Progress,High,Mohamed Yehya,epic quality owner-mohamed-yehya,,Quality,,
+Epic,10,,Course deliverables and submission,"Product backlog. Everything under this epic traces to docs/SRS.md and docs/design.md, so the board and the submitted report cannot disagree.
+
+Sprint goal, backlog refinement, Definition of Ready and Definition of Done for this team are recorded in docs/jira/README.md.",In Progress,High,Haneen Hany,epic deliverables owner-haneen-hany,,Deliverables,,
+Story,11,1,"As a visitor I want to create an account and then sign in and out so that my listings, interests and preferences live in one identity","The system shall allow users to register, log in, and log out.
+
+User requirement UR-02 (Registered user): I need to register, sign in, and keep my profile and password under my control.
+
+Use cases: UC-01, UC-02
+Modules: M1 - Authentication & account module
+Implementation: `AuthController::register/login/logout`, `User::create/byEmail`, auth views, `users`
+Screens: S-07, S-08, S-09, S-10
+
+Acceptance criteria:
+  - TC-01 (PASS): Register with valid unique name/email/phone/password Expected: Account is stored; password column contains a hash; success feedback shown
+  - TC-02 (PASS): Submit duplicate email Expected: Registration rejected; no duplicate account created
+  - TC-03 (PASS): Log in with valid active credentials, then log out Expected: Session is established then invalidated; protected pages require login
+  - TC-04 (PASS): Attempt login with invalid password or blocked account Expected: Access denied with safe message
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-01 access UC-01 UC-02 M1 owner-omar-hani-mohamed sprint-2,3,,Sprint 2 - Core modules,Phase 2
+Story,12,1,As a signed-in user I want to edit my profile and change my password after proving the current one so that my account stays accurate and stays mine,"The system shall allow authenticated users to view and edit their profile and change their password after verifying the current password.
+
+User requirement UR-02 (Registered user): I need to register, sign in, and keep my profile and password under my control.
+
+Use cases: UC-10
+Modules: M1 - Authentication & account module
+Implementation: `AuthController::profile/password`, `User::updateProfile/changePassword`
+Screens: S-07, S-08, S-09, S-10
+
+Acceptance criteria:
+  - TC-05 (PASS): Change profile to another account's email Expected: Save rejected; current profile remains intact
+  - TC-05A (PASS): Change profile name using a valid value Expected: Updated profile is saved and displayed
+  - TC-06 (PASS): Submit wrong current password Expected: Password remains unchanged
+  - TC-06A (PASS): Change password with the correct current password; log in with old and new passwords Expected: Change succeeds; old password fails and new password succeeds
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-02 access UC-10 M1 owner-omar-hani-mohamed sprint-2,5,,Sprint 2 - Core modules,Phase 2
+Story,13,2,"As a listing owner I want to create, edit, delete and set the status of my listings so that only rooms that are genuinely free appear in search","The system shall allow listing owners to create, edit, delete, and set their listings to available, reserved, or rented.
+
+User requirement UR-03 (Owner): I need to publish and maintain a room listing, photos, and its availability status.
+
+Use cases: UC-06
+Modules: M2 - Listing management module
+Implementation: `ListingController::create/edit/delete/updateStatus/myListings`, `Listing::updateStatus/delete`
+Screens: S-03, S-04, S-05
+
+Acceptance criteria:
+  - TC-07 (PASS): Create listing with valid required fields and a valid image Expected: Listing and photo reference are persisted; detail page displays listing
+  - TC-12 (PASS): User tries to edit another user's listing or view its interest list Expected: Request is denied; no unauthorized data is exposed
+  - TC-13 (PASS): Owner changes own listing status to rented Expected: Listing status becomes rented and it no longer appears in available search or accepts interests
+  - TC-21 (PASS): Owner changes listing status between available, reserved, and rented Expected: Selected status is saved; reserved and rented listings do not appear in available search or accept new interests; an owner can set them back to available
+  - TC-23 (PASS): Delete an owned listing Expected: Listing and dependent photo/interest records are removed
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-03 listings UC-06 M2 owner-omar-hani-mohamed sprint-2,5,,Sprint 2 - Core modules,Phase 2
+Story,14,2,"As a listing owner I want to record a title, description, amount with currency, area, address, room type, status and up to five photos so that a seeker can judge a room without phoning me","Each listing shall include a title, description, positive price with a currency code (EGP, EUR, or USD), area, address, room type, an availability status, and up to five photos.
+
+User requirement UR-03 (Owner): I need to publish and maintain a room listing, photos, and its availability status.
+
+Use cases: UC-03, UC-04, UC-06
+Modules: M2 - Listing management module, M8 - Database & migration module
+Implementation: `ListingController::validatedData/savePhotos`, `listing_photos`, currency enum
+Screens: S-03, S-04, S-05
+
+Acceptance criteria:
+  - TC-07 (PASS): Create listing with valid required fields and a valid image Expected: Listing and photo reference are persisted; detail page displays listing
+  - TC-08 (PASS): Upload an oversized or non-image file Expected: Upload rejected; no file reference is stored
+  - TC-22 (PASS): Create listings in EGP, EUR, and USD; filter by a currency and price range Expected: Listing cards show the correct currency; range results include only the selected currency; entering a price range without selecting currency prompts the user
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-04 listings UC-03 UC-04 UC-06 M2 M8 owner-omar-hani-mohamed sprint-2,5,,Sprint 2 - Core modules,Phase 2
+Story,15,3,"As a seeker I want to search available listings by area, price range and currency, and room type so that I see rooms I can actually afford","The system shall allow visitors and users to search available listings by area, price range and currency, and room type.
+
+User requirement UR-01 (Visitor / seeker): I need to browse available rooms and narrow results using area, room type, currency, and price.
+
+Use cases: UC-03
+Modules: M3 - Search & discovery module
+Implementation: `Listing::search`, `listings/index` view, `idx_listings_search`
+Screens: S-01
+
+Acceptance criteria:
+  - TC-09 (PASS): Search using area, price bounds, and room type Expected: Only available matching listings are shown
+  - TC-22 (PASS): Create listings in EGP, EUR, and USD; filter by a currency and price range Expected: Listing cards show the correct currency; range results include only the selected currency; entering a price range without selecting currency prompts the user
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-05 search UC-03 M3 owner-omar-hani-mohamed sprint-2,3,,Sprint 2 - Core modules,Phase 2
+Story,16,4,As a seeker I want to express interest in an available listing and then read the owner's contact details so that I can arrange a viewing,"The system shall allow an authenticated seeker to express interest in an available listing and then view its owner's contact details.
+
+User requirement UR-04 (Seeker): I need to express interest and see an owner's contact details only after I do so.
+
+Use cases: UC-04, UC-05
+Modules: M4 - Interest & contact-disclosure module
+Implementation: `ListingController::interest/show`, `Listing::addInterest`, `interests`
+Screens: S-02, S-06
+
+Acceptance criteria:
+  - TC-10 (PASS): Seeker expresses interest in available listing Expected: One interest is stored; owner contact is shown to that seeker
+  - TC-11 (PASS): Same seeker submits interest repeatedly Expected: Only one row exists for listing/seeker pair
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-06 interest UC-04 UC-05 M4 owner-omar-hani-mohamed sprint-2,3,,Sprint 2 - Core modules,Phase 2
+Story,17,4,As a listing owner I want to see the users interested in each of my listings so that I answer the right people and no one else sees their details,"The system shall allow listing owners to view the contact details of active users interested in each of their listings.
+
+User requirement UR-05 (Owner): I need to review interest in my own listings without exposing it to other users.
+
+Use cases: UC-08
+Modules: M4 - Interest & contact-disclosure module
+Implementation: `ListingController::interests`, `Listing::interestsForOwner`
+Screens: S-02, S-06
+
+Acceptance criteria:
+  - TC-10 (PASS): Seeker expresses interest in available listing Expected: One interest is stored; owner contact is shown to that seeker
+  - TC-12 (PASS): User tries to edit another user's listing or view its interest list Expected: Request is denied; no unauthorized data is exposed
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-07 interest UC-08 M4 owner-omar-hani-mohamed sprint-2,2,,Sprint 2 - Core modules,Phase 2
+Story,18,6,"As an administrator I want to view, block, unblock and delete user accounts so that an abusive user cannot keep posting rooms","The system shall allow administrators to view, block, unblock, and delete user accounts.
+
+User requirement UR-06 (Administrator): I need to moderate accounts and remove inappropriate listings.
+
+Use cases: UC-09
+Modules: M6 - Administration & moderation module
+Implementation: `AdminController::users/userAction`, `Listing::deleteUser`
+Screens: S-11, S-12, S-13
+
+Acceptance criteria:
+  - TC-14 (PASS): Non-admin opens an admin route or posts an admin action Expected: Request denied
+  - TC-15 (PASS): Admin blocks a user Expected: User status becomes blocked and the user cannot continue using an existing session
+  - TC-24 (PASS): Delete a non-admin test account Expected: Account is removed and dependent interests are removed
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-08 admin UC-09 M6 owner-omar-hani-mohamed sprint-2,3,,Sprint 2 - Core modules,Phase 2
+Story,19,6,As an administrator I want to review and remove listings so that a false or inappropriate room leaves the search results,"The system shall allow administrators to review and remove listings.
+
+User requirement UR-06 (Administrator): I need to moderate accounts and remove inappropriate listings.
+
+Use cases: UC-09
+Modules: M6 - Administration & moderation module
+Implementation: `AdminController::listings/removeListing`, `Listing::delete`
+Screens: S-11, S-12, S-13
+
+Acceptance criteria:
+  - TC-16 (PASS): Admin removes a listing Expected: Listing, photos, and interests are deleted according to FK cascade
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-09 admin UC-09 M6 owner-omar-hani-mohamed sprint-2,2,,Sprint 2 - Core modules,Phase 2
+Story,20,6,"As an administrator I want to see the user, listing and interest counts so that I can report the state of the platform at a glance","The system shall display user, listing, and interest counts to administrators.
+
+User requirement UR-06 (Administrator): I need to moderate accounts and remove inappropriate listings.
+
+Use cases: UC-09
+Modules: M6 - Administration & moderation module
+Implementation: `AdminController::dashboard`, `Listing::adminCounts`
+Screens: S-11, S-12, S-13
+
+Acceptance criteria:
+  - TC-17 (PASS): Admin opens dashboard Expected: Counts for users, non-removed listings, and interests are displayed
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-10 admin UC-09 M6 owner-omar-hani-mohamed sprint-2,1,,Sprint 2 - Core modules,Phase 2
+Story,21,5,"As a visitor I want to see community and demo average ratings for a listing and its owner, kept apart so that I know which numbers come from real users","The system shall display community and demo average ratings for each listing and its owner to all visitors, keeping the two sources separate.
+
+User requirement UR-07 (Visitor / registered user): I need community and sample ratings to be clearly distinguished.
+
+Use cases: UC-04
+Modules: M5 - Community & demo ratings module
+Implementation: `Listing::ratingSummary`, rating blocks in search and detail views
+Screens: S-01, S-02
+
+Acceptance criteria:
+  - TC-25 (PASS): Open a listing as a logged-out visitor, submit and update ratings as a logged-in non-owner, then revisit the listing Expected: Visitor sees public community/demo scores; authenticated user can submit/update both 1–5 scores; averages update and demo scores remain separate
+  - TC-27 (PASS): Open the home page and demo listing as a logged-out visitor Expected: A clearly labeled fictional listing appears in search; its demo rating is visible on the card and detail page; no rating form or owner contact is exposed
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-11 ratings UC-04 M5 owner-omar-hani-mohamed sprint-2,3,,Sprint 2 - Core modules,Phase 2
+Story,22,5,As a signed-in non-owner I want to submit or update a 1-5 star rating for a listing and its owner so that the next seeker reads honest feedback,"The system shall allow authenticated non-owners to submit or update a 1–5-star rating for a listing and its owner.
+
+User requirement UR-07 (Visitor / registered user): I need community and sample ratings to be clearly distinguished.
+
+Use cases: UC-07
+Modules: M5 - Community & demo ratings module
+Implementation: `ListingController::rate`, `Listing::saveRating`, `listing_ratings`
+Screens: S-01, S-02
+
+Acceptance criteria:
+  - TC-25 (PASS): Open a listing as a logged-out visitor, submit and update ratings as a logged-in non-owner, then revisit the listing Expected: Visitor sees public community/demo scores; authenticated user can submit/update both 1–5 scores; averages update and demo scores remain separate
+  - TC-26 (PASS): Attempt to rate one's own listing and submit out-of-range values Expected: Owner rating is denied; invalid scores are rejected without saving
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-12 ratings UC-07 M5 owner-omar-hani-mohamed sprint-2,5,,Sprint 2 - Core modules,Phase 2
+Story,23,7,As a signed-in user I want to have my light or dark appearance stored on my account and applied to every page so that the site looks the same wherever I open it,"The system shall allow an authenticated user to store a light or dark appearance for the account and shall apply the stored appearance to every page that account opens.
+
+User requirement UR-08 (Registered user / visitor): I need to manage appearance, preferences, saved searches, and interface language.
+
+Use cases: UC-11
+Modules: M9 - Settings, saved-search and language module
+Implementation: `SettingsController::update`, `Preference::save/forUser`, `current_theme()`, `data-bs-theme` in `layout.php:14`, `user_preferences.theme`
+Screens: S-01, S-02, S-14
+
+Acceptance criteria:
+  - TC-28 (PASS): Open Settings signed in, choose the dark appearance, save, then open the search page Expected: Appearance is stored per account and applies to every page
+  - TC-29 (PASS): Submit `action=settings-update` with `theme=neon`, a value the two radios cannot produce Expected: Request refused with a message; stored appearance unchanged
+  - TC-30 (PASS): Submit the settings form with a truncated CSRF token, as a cross-site form would Expected: Request rejected without applying the operation
+  - TC-31 (PASS): An anonymous visitor opens `index.php?action=settings` directly Expected: Login is required and no settings controls are exposed
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-13 settings UC-11 M9 owner-omar-hani-mohamed sprint-3,2,,"Sprint 3 - Settings, language, verification",Phase 2
+Story,24,7,"As a signed-in user I want to store the on/off state of the interest, rating and new-listing switches so that my notification intent is recorded with my account","The system shall allow an authenticated user to store the on/off state of the interest, rating, and new-listing notification switches; delivering a notification is out of scope (D-8).
+
+User requirement UR-08 (Registered user / visitor): I need to manage appearance, preferences, saved searches, and interface language.
+
+Use cases: UC-11
+Modules: M9 - Settings, saved-search and language module, M8 - Database & migration module
+Implementation: `SettingsController::update`, `Preference::FLAGS`, `user_preferences.notify_interest/notify_rating/notify_new_listings`; no transport (D-8)
+Screens: S-01, S-02, S-14
+
+Acceptance criteria:
+  - TC-28 (PASS): Open Settings signed in, choose the dark appearance, save, then open the search page Expected: Appearance is stored per account and applies to every page
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-14 settings UC-11 M9 M8 owner-omar-hani-mohamed sprint-3,1,,"Sprint 3 - Settings, language, verification",Phase 2
+Story,25,7,"As a seeker I want to save the filters I am using under a label, re-open them later and remove them so that I do not retype a search I run every week","The system shall allow an authenticated user to save the filters currently applied on the search page under a label of at most 80 characters, re-open a saved search from its label, and remove it; re-saving an existing label updates that row rather than adding a second one, and a row is readable and removable only by its own account.
+
+User requirement UR-08 (Registered user / visitor): I need to manage appearance, preferences, saved searches, and interface language.
+
+Use cases: UC-11, UC-03
+Modules: M9 - Settings, saved-search and language module, M3 - Search & discovery module
+Implementation: `ListingController::saveSearch/filtersFromRequest`, `SettingsController::removeSavedSearch`, `SavedSearch::save/find/forUser/delete`, `saved_searches`, `listings/index` save form, `settings/index` list
+Screens: S-01, S-02, S-14
+
+Acceptance criteria:
+  - TC-32 (PASS): Save a search with an 81-character label; then search area Maadi in EGP with max price 12,000 from the form and save it as ""Maadi under 12000""; then repeat that label with max price 9,000 Expected: Over-long label rejected; one row per label, so repeating it updates in place
+  - TC-33 (PASS): Signed in as account B, submit `action=remove-saved-search` carrying a row id that belongs to account A Expected: Nothing belonging to another account is deleted
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-15 settings UC-11 UC-03 M9 M3 owner-omar-hani-mohamed sprint-3,5,,"Sprint 3 - Settings, language, verification",Phase 2
+Story,26,7,As a seeker I want to open a listing's address in Google Maps or Apple Maps in a new tab so that I can check where the room really is before I contact anyone,"The system shall present each listing's stored address on the search card and the listing page as links that open it in Google Maps or Apple Maps in a new tab.
+
+User requirement UR-08 (Registered user / visitor): I need to manage appearance, preferences, saved searches, and interface language.
+
+Use cases: UC-03, UC-04
+Modules: M9 - Settings, saved-search and language module, M7 - Core infrastructure module
+Implementation: `maps_url()`, `app/Views/partials/map-links.php`, `.map-links` rules in `public/assets/style.css`
+Screens: S-01, S-02, S-14
+
+Acceptance criteria:
+  - behaviour is specified on the screens above, but docs/SRS.md §9 records no executed test case for it.
+
+Definition of Ready: not met - no executed test case traces to this requirement.
+Definition of Done: not met - see the open sub-task.",In Progress,High,Omar Hani Mohamed,fr-16 settings UC-03 UC-04 M9 M7 owner-omar-hani-mohamed sprint-3,2,,"Sprint 3 - Settings, language, verification",Phase 2
+Story,27,7,As a listing owner I want to see on the Settings screen how many interests my listings received so that I can notice activity without hunting for it,"The system shall show an authenticated user the number of interests recorded against their own listings on the Settings screen.
+
+User requirement UR-08 (Registered user / visitor): I need to manage appearance, preferences, saved searches, and interface language.
+
+Use cases: UC-11
+Modules: M9 - Settings, saved-search and language module, M4 - Interest & contact-disclosure module
+Implementation: `SettingsController::index` (sums `interest_count` from `Listing::ownerListings`), Inbox card in `settings/index.php`
+Screens: S-01, S-02, S-06, S-14
+
+Acceptance criteria:
+  - behaviour is specified on the screens above, but docs/SRS.md §9 records no executed test case for it.
+
+Definition of Ready: not met - no executed test case traces to this requirement.
+Definition of Done: not met - see the open sub-task.",In Progress,High,Omar Hani Mohamed,fr-17 settings UC-11 M9 M4 owner-omar-hani-mohamed sprint-3,1,,"Sprint 3 - Settings, language, verification",Phase 2
+Story,28,8,"As any reader I want to have every page render in English, Arabic, French, Italian, German or Spanish, right to left for Arabic so that I can read the whole site in my own language, with or without an account","The system shall render every page it serves — to a visitor without an account as well as to a signed-in one — in any of English, Arabic, French, Italian, German or Spanish chosen by the reader from the navigation bar or the Settings screen, shall hold that choice in a cookie on this browser and, for a signed-in reader, in their own account row, shall fall back to the browser's own language and then to English when no choice exists, and shall lay the page out right to left when Arabic is the chosen language.
+
+User requirement UR-08 (Registered user / visitor): I need to manage appearance, preferences, saved searches, and interface language.
+
+Use cases: UC-03, UC-11
+Modules: M9 - Settings, saved-search and language module, M7 - Core infrastructure module, M8 - Database & migration module
+Implementation: `t()`, `current_language()`, `available_languages()`, `language_is_rtl()`, `negotiate_language()` and `request_uri()` in `helpers.php`, `app/Lang/<code>.php`, `LanguageController::update`, the `language` route, `Preference::saveLanguage` and `user_preferences.language` (`migrations/006`), the navbar form and `lang`/`dir` in `layout.php`, `bootstrap.rtl` swap, the Language card in `settings/index.php`
+Screens: S-01, S-02, S-14
+
+Acceptance criteria:
+  - TC-34 (PASS): A guest picks Français from the navigation bar on the filtered search page, then reloads and opens a second page; then a signed-in account does the same Expected: The choice takes effect at once and survives navigation; the cookie carries it for a guest and the account row additionally stores it
+  - TC-35 (PASS): Switch to العربية and read the page source of `<html>` and the stylesheet link Expected: The page is marked `lang=""ar"" dir=""rtl""` and loads the mirrored Bootstrap stylesheet, so the layout flips rather than the text merely changing language
+  - TC-36 (PASS): Run `php tools/check-languages.php`; then look up a sentence no catalogue holds Expected: Every catalogue covers every `t()` key with the placeholders intact, and a string that is missing still renders as its English source instead of a blank or a marker
+
+Definition of Ready: met - a use case, a module and a test case are named.
+Definition of Done: met - the code is in app/ and every traced case is recorded PASS in docs/design.md §13.",Done,Medium,Omar Hani Mohamed,fr-18 language UC-03 UC-11 M9 M7 M8 owner-omar-hani-mohamed sprint-3,8,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,29,9,"NFR-01 Security - password hashing, never plaintext","Store passwords using a modern password-hashing function; never store plaintext passwords.
+
+Source: docs/SRS.md §5 (NFR-01).
+Verified by: TC-01, TC-08
+Modules: M1, M7",Done,Medium,Omar Hani Mohamed,nfr nfr-01 security TC-01 TC-08 owner-omar-hani-mohamed sprint-2,,,Sprint 2 - Core modules,Phase 2
+Task,30,9,NFR-02 Security - server-side validation and parameterized queries,"Validate user input on the server and use parameterized database queries.
+
+Source: docs/SRS.md §5 (NFR-02).
+Verified by: TC-01, TC-08
+Modules: M1, M7",Done,Medium,Omar Hani Mohamed,nfr nfr-02 security TC-01 TC-08 owner-omar-hani-mohamed sprint-2,,,Sprint 2 - Core modules,Phase 2
+Task,31,9,NFR-03 Security - authentication and ownership authorization,"Require authentication and role/ownership authorization for protected operations.
+
+Source: docs/SRS.md §5 (NFR-03).
+Verified by: TC-12, TC-14, TC-31, TC-33
+Modules: M1, M2, M3, M4, M5, M6, M7, M9",Done,Medium,Omar Hani Mohamed,nfr nfr-03 security TC-12 TC-14 TC-31 TC-33 owner-omar-hani-mohamed sprint-2,,,Sprint 2 - Core modules,Phase 2
+Task,32,9,NFR-04 Security - CSRF tokens and escaped output,"Protect state-changing forms with CSRF tokens; escape untrusted output in HTML.
+
+Source: docs/SRS.md §5 (NFR-04).
+Verified by: TC-08, TC-18, TC-30
+Modules: M7, M2, M9",Done,Medium,Omar Hani Mohamed,nfr nfr-04 security TC-08 TC-18 TC-30 owner-omar-hani-mohamed sprint-2,,,Sprint 2 - Core modules,Phase 2
+Task,33,9,NFR-05 Security - validated uploads with server-side file names,"Restrict uploads to validated image MIME types, enforce a per-file size limit, and generate server-side file names.
+
+Source: docs/SRS.md §5 (NFR-05).
+Verified by: TC-08, TC-18, TC-30
+Modules: M7, M2, M9",Done,Medium,Omar Hani Mohamed,nfr nfr-05 security TC-08 TC-18 TC-30 owner-omar-hani-mohamed sprint-2,,,Sprint 2 - Core modules,Phase 2
+Task,34,9,NFR-06 Privacy - contact details shown only to the right party,"Show owner contact details only to the owner, administrator, or seeker who expressed interest; limit interested-user contact data to the listing owner and administrator.
+
+Source: docs/SRS.md §5 (NFR-06).
+Verified by: TC-10, TC-12
+Modules: M4",Done,Medium,Omar Hani Mohamed,nfr nfr-06 privacy TC-10 TC-12 owner-omar-hani-mohamed sprint-2,,,Sprint 2 - Core modules,Phase 2
+Task,35,9,NFR-07 Transparency - demo scores labelled apart from community scores,"Label demo scores separately from community scores and disclose that community ratings do not verify a rental.
+
+Source: docs/SRS.md §5 (NFR-07).
+Verified by: TC-25, TC-27
+Modules: M5",Done,Medium,Haneen Hany,nfr nfr-07 transparency TC-25 TC-27 owner-haneen-hany sprint-2,,,Sprint 2 - Core modules,Phase 2
+Task,36,9,NFR-08 Usability - clear navigation and responsive layouts,"Provide clear navigation and responsive layouts for desktop and mobile screen sizes.
+
+Source: docs/SRS.md §5 (NFR-08).
+Verified by: TC-19
+Modules: M7, M1, M2, M3, M4, M5, M6, M9",Done,Medium,Omar Hani Mohamed,nfr nfr-08 usability TC-19 owner-omar-hani-mohamed sprint-2,,,Sprint 2 - Core modules,Phase 2
+Task,37,9,NFR-09 Performance - indexed searches within 2 s at 100 concurrent users,"Index common listing search and relationship fields; common searches should complete within 2 seconds at 100 concurrent users on the agreed test environment.
+
+Source: docs/SRS.md §5 (NFR-09).
+Verified by: not measured
+Modules: M3, M8",In Progress,High,Mohamed Yehya,nfr nfr-09 performance owner-mohamed-yehya sprint-2,,,Sprint 2 - Core modules,Phase 2
+Task,38,9,"NFR-10 Reliability - safe errors, logged details, named setup gaps","Show a safe user-facing error and log technical details server-side; do not disclose stack traces in production. When the failure is caused by the machine rather than the code, name the missing prerequisite and the command that fixes it, so a setup gap is never mistaken for a broken feature.
+
+Source: docs/SRS.md §5 (NFR-10).
+Verified by: TC-20, TC-37, TC-38
+Modules: M7",Done,Medium,Omar Hani Mohamed,nfr nfr-10 reliability TC-20 TC-37 TC-38 owner-omar-hani-mohamed sprint-2,,,Sprint 2 - Core modules,Phase 2
+Task,39,9,NFR-11 Maintainability - layered MVC and documented setup,"Separate routing/controllers, models/data access, and views; use consistent naming and documented setup steps.
+
+Source: docs/SRS.md §5 (NFR-11).
+Verified by: review
+Modules: M7",In Progress,High,Omar Hani Mohamed,nfr nfr-11 maintainability owner-omar-hani-mohamed sprint-2,,,Sprint 2 - Core modules,Phase 2
+Task,40,9,"NFR-12 Data integrity - field, uniqueness and foreign-key integrity","Enforce required fields, valid room types/statuses, positive prices and 1–5 ratings, unique email addresses, one rating per user/listing, and valid foreign-key relationships.
+
+Source: docs/SRS.md §5 (NFR-12).
+Verified by: TC-02, TC-11, TC-26, TC-32, TC-33
+Modules: M8, M9",Done,Medium,Mohamed Yehya,nfr nfr-12 data integrity TC-02 TC-11 TC-26 TC-32 TC-33 owner-mohamed-yehya sprint-2,,,Sprint 2 - Core modules,Phase 2
+Task,41,9,"NFR-13 Accessibility - lang and dir attributes, mirrored stylesheet, labelled language control","Mark every page with the `lang` attribute of the language it is actually serving and `dir=""rtl""` for Arabic, load the mirrored stylesheet for that direction, and name the language control with a label so a screen reader announces what the select changes.
+
+Source: docs/SRS.md §5 (NFR-13).
+Verified by: TC-35, TC-36
+Modules: M7, M9",Done,Medium,Haneen Hany,nfr nfr-13 accessibility TC-35 TC-36 owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,42,10,Phase 1.1 - SRS (IEEE template) — Functional Requirements,"Phase 1 submission sheet, row 1.
+Points: 1
+Where the content is: [SRS.md §4](SRS.md) — FR-01…FR-18, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §4
+Gap / action: Content is mapped to the project IDs. Both IEEE reports include the four-member role template, user requirements, hardware figures, glossary, system evolution, data-flow diagrams, and index; the registered names, roll numbers and institution are already filled in from SRS.md.
+
+The status comes from the checklist mark, not from intention.",In Progress,High,Haneen Hany,deliverable phase-1 owner-haneen-hany sprint-1,,,Sprint 1 - Requirements and design,Phase 1
+Task,43,10,Phase 1.2 - Non-Functional Requirements,"Phase 1 submission sheet, row 2.
+Points: 1
+Where the content is: [SRS.md §5](SRS.md) — NFR-01…NFR-13, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §5
+Gap / action: Covers the named quality areas in 13 testable statements; the team and institution lines are generated from SRS.md.
+
+The status comes from the checklist mark, not from intention.",In Progress,High,Haneen Hany,deliverable phase-1 owner-haneen-hany sprint-1,,,Sprint 1 - Requirements and design,Phase 1
+Task,44,10,Phase 1.3 - Use-case diagrams + detailed descriptions,"Phase 1 submission sheet, row 3.
+Points: 1
+Where the content is: [design.md §1](design.md) + `docs/use-case-diagram.puml`; UC-01…UC-12 fully-dressed in [SRS.md §4](SRS.md)
+Gap / action: Rendered `png`/`svg` + editable `drawio` in [diagrams/](diagrams/README.md). The full diagram and the five actor views are embedded in §2.3 of both `.docx`.
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Mohamed Ahmed Ali,deliverable phase-1 owner-mohamed-ahmed-ali sprint-1,,,Sprint 1 - Requirements and design,Phase 1
+Task,45,10,Phase 1.4 - Activity diagrams,"Phase 1 submission sheet, row 4.
+Points: 1
+Where the content is: [design.md §2.1–§2.6](design.md)
+Gap / action: 6 diagrams, incl. branch, loop and a swimlane view — all six embedded in Appendix B of both `.docx`.
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Mohamed Ahmed Ali,deliverable phase-1 owner-mohamed-ahmed-ali sprint-1,,,Sprint 1 - Requirements and design,Phase 1
+Task,46,10,"Phase 1.5 - Database specification (ERD, tables)","Phase 1 submission sheet, row 5.
+Points: 1
+Where the content is: [design.md §4.1–§4.2](design.md), [§5](design.md); `database/schema.sql`
+Gap / action: Crow's-foot ER + logical relationship model R-1…R-7 + column-by-column spec; 7 tables incl. `user_preferences` and `saved_searches`. Both reports carry the ER figures plus a table spec read from `database/schema.sql` itself (Phase 1 §6.1–§6.2, Phase 2 §6.3), so the report cannot drift from the shipped schema.
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Mohamed Yehya,deliverable phase-1 owner-mohamed-yehya sprint-1,,,Sprint 1 - Requirements and design,Phase 1
+Task,47,10,Phase 1.6 - Sequence diagrams incl. SSDs,"Phase 1 submission sheet, row 6.
+Points: 1
+Where the content is: [design.md §3.1–§3.10](design.md)
+Gap / action: 7 SSDs, 2 detailed sequences, 1 combined-fragment coverage page (`alt`/`opt`/`loop`/`par`/`break`/`critical`/`group`/`ref`); §3.10 covers the language change. All ten embedded in Appendix B of both `.docx`.
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Mohamed Ahmed Ali,deliverable phase-1 owner-mohamed-ahmed-ali sprint-1,,,Sprint 1 - Requirements and design,Phase 1
+Task,48,10,Phase 1.7 - Class diagram,"Phase 1 submission sheet, row 7.
+Points: 1
+Where the content is: [design.md §6](design.md)
+Gap / action: Domain/conceptual view with the notation legend — embedded in Appendix B of both `.docx`, next to the section that explains it.
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Mohamed Yehya,deliverable phase-1 owner-mohamed-yehya sprint-1,,,Sprint 1 - Requirements and design,Phase 1
+Task,49,10,Phase 1.8 - Discussion,"Phase 1 submission sheet, row 8.
+Points: 3
+Where the content is: —
+Gap / action: See [Discussion prep](#discussion-prep-both-phases).
+
+The status comes from the checklist mark, not from intention.",To Do,Highest,Haneen Hany,deliverable phase-1 owner-haneen-hany sprint-1,,,Sprint 1 - Requirements and design,Phase 1
+Task,50,10,"Phase 2.1 - SRS re-graded (FR, NFR, use cases, activity, updated ERD, architecture + patterns, updated SSDs, updated class diagram)","Phase 2 submission sheet, row 1.
+Points: re-grade
+Where the content is: as Phase 1, plus [design.md §10](design.md); in IEEE form as [IEEE-SRS-Phase2.docx](IEEE-SRS-Phase2.docx)
+Gap / action: Each item was re-checked against the delivered code; the deviation register D-1…D-11 in §10.8 is the honest ""what differs from the design"" answer. Phase 2 rewrites every §4 feature as verification and carries the test tables in Appendix B.1–B.3 and the activity, sequence, class, object, communication and state models in Appendix B.4–B.8.
+
+The status comes from the checklist mark, not from intention.",In Progress,High,Haneen Hany,deliverable phase-2 owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,51,10,Phase 2.2 - System architecture incl. applied architectural patterns,"Phase 2 submission sheet, row 2.
+Points: —
+Where the content is: [design.md §10](design.md)
+Gap / action: Front Controller, MVC, Page Controller, Two-Step View/partials, Singleton, DAO/Record Gateway, PRG + flash, and the fail-visible error handler (Diagnostics + setup page + doctor) — each cited to the file that implements it, plus the patterns deliberately *not* used and why. In IEEE form as [IEEE-SRS-Phase2.docx](IEEE-SRS-Phase2.docx) §2.1 (structural view, request lifecycle, implementation class diagram) and §2.5 (both pattern inventories).
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Mohamed Yehya,deliverable phase-2 owner-mohamed-yehya sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,52,10,Phase 2.3 - Implementation class diagram with MVC pattern,"Phase 2 submission sheet, row 3.
+Points: 2
+Where the content is: [design.md §7](design.md)
+Gap / action: Real classes/namespaces, the 25-value route table, associations, composition, dependency `<<use>>`/`<<create>>`. Embedded in §2.1 of both `.docx`, beside the architecture text.
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Mohamed Yehya,deliverable phase-2 owner-mohamed-yehya sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,53,10,"Phase 2.4 - Front End Design for all functions (HTML, Bootstrap)","Phase 2 submission sheet, row 4.
+Points: 0 (−1 if absent)
+Where the content is: [design.md §11](design.md)
+Gap / action: Written for every function, all 14 screens S-01…S-14; S-14 Settings is documented card by card (settings form, Saved searches, Inbox, Language, Plan), incl. the saved-search form and the Google/Apple map links on S-01 and the map links under the address on S-02, and the navbar language picker in the shared chrome row; it now also appears inside the submitted report — §3.1 of both [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) and [IEEE-SRS-Phase2.docx](IEEE-SRS-Phase2.docx).
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Haneen Hany,deliverable phase-2 owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,54,10,Phase 2.5 - Implementation based on submitted requirements & design — module names,"Phase 2 submission sheet, row 5.
+Points: 3 (1/module)
+Where the content is: code + [design.md §12.1](design.md)
+Gap / action: M1…M9 named in [README.md](../README.md); each traced FR → UC → module → code → TC. Delivered capabilities: search with currency/price/room-type filters, listing CRUD with photos and status, interest + contact disclosure, community/demo ratings, administration, and the Settings feature (per-account dark appearance on every page, notification switches, save/re-open/remove searches, inbox interest count, map links).
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Omar Hani Mohamed,deliverable phase-2 owner-omar-hani-mohamed sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,55,10,Phase 2.6 - Test cases table with template,"Phase 2 submission sheet, row 6.
+Points: 2
+Where the content is: [design.md §13](design.md) — 40 rows (TC-01…TC-38, with TC-05A/TC-06A split)
+Gap / action: All 40 executed and recorded; TC-28…TC-33 (Settings, theming, saved searches) are in `TR-10`, TC-34…TC-36 (language) in `TR-11`, TC-37/TC-38 (named-cause setup page, doctor exit codes) in `TR-12`. Still confirm the column set matches the course template.
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Omar Hani Mohamed,deliverable phase-2 owner-omar-hani-mohamed sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,56,10,Phase 2.7 - Video of executing the test cases manually,"Phase 2 submission sheet, row 7.
+Points: 1
+Where the content is: [demo/](demo/README.md)
+Gap / action: Two WebM recordings of the real browser run (`01-guard-tests-desktop.webm` now runs the guard cases then the Settings cases, 73 s), 21 full-page stills, machine-readable verdicts and the script that produced them.
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Omar Hani Mohamed,deliverable phase-2 owner-omar-hani-mohamed sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,57,10,Phase 2.8 - Discussion,"Phase 2 submission sheet, row 8.
+Points: 3
+Where the content is: —
+Gap / action: See [Discussion prep](#discussion-prep-both-phases).
+
+The status comes from the checklist mark, not from intention.",To Do,Highest,Haneen Hany,deliverable phase-2 owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,58,10,Phase 2.9 - Bonus — extra object & communication diagrams,"Phase 2 submission sheet, row 9.
+Points: 1
+Where the content is: [design.md §8](design.md), [§9](design.md)
+Gap / action: Both rendered in all three formats and embedded in Appendix B of each `.docx`.
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Mohamed Ahmed Ali,deliverable phase-2 owner-mohamed-ahmed-ali sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,59,10,Phase 2.10 - Bonus — design patterns,"Phase 2 submission sheet, row 10.
+Points: 1
+Where the content is: [design.md §10.7](design.md)
+Gap / action: Applied *and* rejected patterns with reasons; §10.4–§10.7 (architectural patterns, design patterns, cross-cutting decisions, patterns not applied) are carried in §2.5 of each `.docx`.
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Mohamed Yehya,deliverable phase-2 owner-mohamed-yehya sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,60,10,Phase 2.11 - Bonus — all modules implementation,"Phase 2 submission sheet, row 11.
+Points: 2
+Where the content is: `app/`, `public/index.php`
+Gap / action: 9 modules, 25 routed actions, 5 controllers, 4 models, 14 screens.
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Omar Hani Mohamed,deliverable phase-2 owner-omar-hani-mohamed sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,61,10,Phase 2.12 - Bonus — all modules testing,"Phase 2 submission sheet, row 12.
+Points: 2
+Where the content is: [design.md §14](design.md) TR-01…TR-12
+Gap / action: Every module has an executed row; `TR-09` covers the six guard cases, `TR-10` the six Settings/saved-search cases (both on video), `TR-11` the language switch end to end and `TR-12` the setup-diagnostics page and CLI.
+
+The status comes from the checklist mark, not from intention.",Done,Medium,Omar Hani Mohamed,deliverable phase-2 owner-omar-hani-mohamed sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,62,10,"Course rule - Group of 3–5, members approved by the TA","From CHECKLIST.md, Instructions to students.
+Note: Only you can confirm registration was completed.",To Do,Highest,Haneen Hany,course-rule owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,63,10,Course rule - Role of each member stated in each report,"From CHECKLIST.md, Instructions to students.
+Note: [SRS.md §11](SRS.md), [design.md §12.2](design.md), [project-overview.md §5](project-overview.md), and both IEEE reports contain the same four responsibilities, with the registered names and roll numbers generated from [SRS.md](SRS.md) §11.",In Progress,High,Haneen Hany,course-rule owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,64,10,"Course rule - Week 5 report, 200–500 words: idea, functionalities, similar applications, development platform","From CHECKLIST.md, Instructions to students.
+Note: [project-overview.md](project-overview.md) includes the four required subjects and a team-role table; confirm the final word count and fill the names before submission.",In Progress,High,Haneen Hany,course-rule owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,65,10,Course rule - Object-oriented PHP 8,"From CHECKLIST.md, Instructions to students.
+Note: `declare(strict_types=1)`, `final` classes, namespaces, typed properties.",Done,Medium,Omar Hani Mohamed,course-rule owner-omar-hani-mohamed sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,66,10,Course rule - Applying design/architectural patterns,"From CHECKLIST.md, Instructions to students.
+Note: §10.4–§10.7, restated in §2.5 of both generated reports.",Done,Medium,Mohamed Yehya,course-rule owner-mohamed-yehya sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,67,10,Course rule - Testing,"From CHECKLIST.md, Instructions to students.
+Note: 40 of 40 case rows executed and recorded; the browser-run subset is captured on video in [demo/](demo/README.md).",Done,Medium,Omar Hani Mohamed,course-rule owner-omar-hani-mohamed sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,68,10,Course rule - UML diagrams (draw.io / StarUML),"From CHECKLIST.md, Instructions to students.
+Note: `.drawio` editable pages and PlantUML sources + SVG/PNG.",Done,Medium,Mohamed Ahmed Ali,course-rule owner-mohamed-ahmed-ali sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,69,10,Course rule - Git / GitHub version control,"From CHECKLIST.md, Instructions to students.
+Note: The repository is pushed, but submission artefacts remain untracked locally and the six recorded commits are only under the project owner's identities. Track and push the artefacts; each teammate must make their own genuine contribution commit.",In Progress,High,Omar Hani Mohamed,course-rule owner-omar-hani-mohamed sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,70,10,Course rule - Own work only (plagiarism fails the course),"From CHECKLIST.md, Instructions to students.
+Note: Diagrams generated from this project's own `design.md`; code written against the audited implementation. Keep third-party code out.",Done,Medium,Haneen Hany,course-rule owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,71,10,Blocker - Registered member names and roll numbers,"Filled from the Document control table in docs/SRS.md §2. Both IEEE reports are generated from it, so the names, roll numbers and institution are updated once, in Markdown.",Done,Medium,Haneen Hany,blocker scrum-master owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,72,10,Blocker - A live demo URL on permanent hosting,"Railway is the selected target and a Docker path is documented in README.md. An account, a MySQL service, the demo schema, a persistent upload volume and a generated domain are still needed, and none of them can be provisioned from this workspace. Only pg_accommodation_demo may be exposed.",To Do,Highest,Omar Hani Mohamed,blocker scrum-master owner-omar-hani-mohamed sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Task,73,10,"Blocker - Submission artefacts pushed, and teammate contribution commits","The repository is pushed, but the submission artefacts are still untracked locally and the six recorded commits are under the project owner's identity. Each teammate must make their own genuine commit; no one can manufacture those contributions on their behalf.",In Progress,High,Omar Hani Mohamed,blocker scrum-master owner-omar-hani-mohamed sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Sub-task,74,11,Implement FR-01 (M1),"Files named in docs/SRS.md §9:
+`AuthController::register/login/logout`, `User::create/byEmail`, auth views, `users`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-01 owner-omar-hani-mohamed,,,,
+Sub-task,75,11,Verify TC-01 - Registration,"Steps: Register with valid unique name/email/phone/password
+Expected: Account is stored; password column contains a hash; success feedback shown
+Recorded result: **PASS** — two temporary test accounts registered and showed the success message.",Done,Medium,Omar Hani Mohamed,verify tc-01 fr-01 owner-omar-hani-mohamed,,,,
+Sub-task,76,11,Verify TC-02 - Registration,"Steps: Submit duplicate email
+Expected: Registration rejected; no duplicate account created
+Recorded result: **PASS** — the form answered ""An account with that email already exists."" and `SELECT COUNT(*) FROM users WHERE email = …` stayed at 1. See TR-09.",Done,Medium,Omar Hani Mohamed,verify tc-02 fr-01 owner-omar-hani-mohamed,,,,
+Sub-task,77,11,Verify TC-03 - Authentication,"Steps: Log in with valid active credentials, then log out
+Expected: Session is established then invalidated; protected pages require login
+Recorded result: **PASS** — both test accounts logged in; logout returned to the public page.",Done,Medium,Omar Hani Mohamed,verify tc-03 fr-01 owner-omar-hani-mohamed,,,,
+Sub-task,78,11,Verify TC-04 - Authentication,"Steps: Attempt login with invalid password or blocked account
+Expected: Access denied with safe message
+Recorded result: **PASS** — old password was rejected after password change; blocked account login was denied with the expected message.",Done,Medium,Omar Hani Mohamed,verify tc-04 fr-01 owner-omar-hani-mohamed,,,,
+Sub-task,79,11,"Specify FR-01: use case, activity and screen","Backlog refinement, owned by the requirements lead in docs/SRS.md §11.
+
+Use cases: UC-01, UC-02
+Screens: S-07, S-08, S-09, S-10
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Haneen Hany,refinement fr-01 owner-haneen-hany,,,,
+Sub-task,80,12,Implement FR-02 (M1),"Files named in docs/SRS.md §9:
+`AuthController::profile/password`, `User::updateProfile/changePassword`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-02 owner-omar-hani-mohamed,,,,
+Sub-task,81,12,Verify TC-05 - Profile,"Steps: Change profile to another account's email
+Expected: Save rejected; current profile remains intact
+Recorded result: **PASS** — save rejected with ""That email address is already in use.""; both rows were re-read from MySQL and neither email had moved. See TR-09.",Done,Medium,Omar Hani Mohamed,verify tc-05 fr-02 owner-omar-hani-mohamed,,,,
+Sub-task,82,12,Verify TC-05A - Profile,"Steps: Change profile name using a valid value
+Expected: Updated profile is saved and displayed
+Recorded result: **PASS** — test owner profile name update appeared on the listing.",Done,Medium,Omar Hani Mohamed,verify tc-05a fr-02 owner-omar-hani-mohamed,,,,
+Sub-task,83,12,Verify TC-06 - Password,"Steps: Submit wrong current password
+Expected: Password remains unchanged
+Recorded result: **PASS** — ""Current password is incorrect."" shown; the stored `password_hash` read before and after was byte-identical, and the original password still produced a logged-in session. See TR-09.",Done,Medium,Omar Hani Mohamed,verify tc-06 fr-02 owner-omar-hani-mohamed,,,,
+Sub-task,84,12,Verify TC-06A - Password,"Steps: Change password with the correct current password; log in with old and new passwords
+Expected: Change succeeds; old password fails and new password succeeds
+Recorded result: **PASS** — confirmation shown; old password rejected and new password accepted.",Done,Medium,Omar Hani Mohamed,verify tc-06a fr-02 owner-omar-hani-mohamed,,,,
+Sub-task,85,12,"Specify FR-02: use case, activity and screen","Backlog refinement, owned by the requirements lead in docs/SRS.md §11.
+
+Use cases: UC-10
+Screens: S-07, S-08, S-09, S-10
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Haneen Hany,refinement fr-02 owner-haneen-hany,,,,
+Sub-task,86,13,Implement FR-03 (M2),"Files named in docs/SRS.md §9:
+`ListingController::create/edit/delete/updateStatus/myListings`, `Listing::updateStatus/delete`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-03 owner-omar-hani-mohamed,,,,
+Sub-task,87,13,Verify TC-07 - Listing,"Steps: Create listing with valid required fields and a valid image
+Expected: Listing and photo reference are persisted; detail page displays listing
+Recorded result: **PASS** — temporary listing displayed its price and uploaded image.",Done,Medium,Omar Hani Mohamed,verify tc-07 fr-03 owner-omar-hani-mohamed,,,,
+Sub-task,88,13,Verify TC-12 - Authorization,"Steps: User tries to edit another user's listing or view its interest list
+Expected: Request is denied; no unauthorized data is exposed
+Recorded result: **PASS** — another user received 404 for edit and 403 for interests/status mutation; the owner's listing remained available and unchanged.",Done,Medium,Omar Hani Mohamed,verify tc-12 fr-03 owner-omar-hani-mohamed,,,,
+Sub-task,89,13,Verify TC-13 - Owner,"Steps: Owner changes own listing status to rented
+Expected: Listing status becomes rented and it no longer appears in available search or accepts interests
+Recorded result: **PASS** — rented status saved; listing was absent from available search; status was restored afterward.",Done,Medium,Omar Hani Mohamed,verify tc-13 fr-03 owner-omar-hani-mohamed,,,,
+Sub-task,90,13,Verify TC-21 - Owner,"Steps: Owner changes listing status between available, reserved, and rented
+Expected: Selected status is saved; reserved and rented listings do not appear in available search or accept new interests; an owner can set them back to available
+Recorded result: **PASS** — reserved and rented statuses were saved, hidden from available search, then restored to available.",Done,Medium,Omar Hani Mohamed,verify tc-21 fr-03 owner-omar-hani-mohamed,,,,
+Sub-task,91,13,Verify TC-23 - Owner,"Steps: Delete an owned listing
+Expected: Listing and dependent photo/interest records are removed
+Recorded result: **PASS** — owner deleted a separate temporary listing; it no longer appeared in My Listings.",Done,Medium,Omar Hani Mohamed,verify tc-23 fr-03 owner-omar-hani-mohamed,,,,
+Sub-task,92,13,"Specify FR-03: use case, activity and screen","Backlog refinement, owned by the data lead in docs/SRS.md §11.
+
+Use cases: UC-06
+Screens: S-03, S-04, S-05
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Mohamed Yehya,refinement fr-03 owner-mohamed-yehya,,,,
+Sub-task,93,14,"Implement FR-04 (M2, M8)","Files named in docs/SRS.md §9:
+`ListingController::validatedData/savePhotos`, `listing_photos`, currency enum
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-04 owner-omar-hani-mohamed,,,,
+Sub-task,94,14,Verify TC-07 - Listing,"Steps: Create listing with valid required fields and a valid image
+Expected: Listing and photo reference are persisted; detail page displays listing
+Recorded result: **PASS** — temporary listing displayed its price and uploaded image.",Done,Medium,Omar Hani Mohamed,verify tc-07 fr-04 owner-omar-hani-mohamed,,,,
+Sub-task,95,14,Verify TC-08 - Listing,"Steps: Upload an oversized or non-image file
+Expected: Upload rejected; no file reference is stored
+Recorded result: **PASS** — a non-image upload returned the expected validation error; the temporary listing and any photo references were removed.",Done,Medium,Omar Hani Mohamed,verify tc-08 fr-04 owner-omar-hani-mohamed,,,,
+Sub-task,96,14,Verify TC-22 - Currency,"Steps: Create listings in EGP, EUR, and USD; filter by a currency and price range
+Expected: Listing cards show the correct currency; range results include only the selected currency; entering a price range without selecting currency prompts the user
+Recorded result: **PASS** — USD result appeared for USD filter, not EGP filter; missing-currency warning appeared. EGP display was also verified on a test listing.",Done,Medium,Omar Hani Mohamed,verify tc-22 fr-04 owner-omar-hani-mohamed,,,,
+Sub-task,97,14,"Specify FR-04: use case, activity and screen","Backlog refinement, owned by the data lead in docs/SRS.md §11.
+
+Use cases: UC-03, UC-04, UC-06
+Screens: S-03, S-04, S-05
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Mohamed Yehya,refinement fr-04 owner-mohamed-yehya,,,,
+Sub-task,98,15,Implement FR-05 (M3),"Files named in docs/SRS.md §9:
+`Listing::search`, `listings/index` view, `idx_listings_search`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-05 owner-omar-hani-mohamed,,,,
+Sub-task,99,15,Verify TC-09 - Search,"Steps: Search using area, price bounds, and room type
+Expected: Only available matching listings are shown
+Recorded result: **PASS** — area and price search returned the matching available test listing.",Done,Medium,Omar Hani Mohamed,verify tc-09 fr-05 owner-omar-hani-mohamed,,,,
+Sub-task,100,15,Verify TC-22 - Currency,"Steps: Create listings in EGP, EUR, and USD; filter by a currency and price range
+Expected: Listing cards show the correct currency; range results include only the selected currency; entering a price range without selecting currency prompts the user
+Recorded result: **PASS** — USD result appeared for USD filter, not EGP filter; missing-currency warning appeared. EGP display was also verified on a test listing.",Done,Medium,Omar Hani Mohamed,verify tc-22 fr-05 owner-omar-hani-mohamed,,,,
+Sub-task,101,15,"Specify FR-05: use case, activity and screen","Backlog refinement, owned by the data lead in docs/SRS.md §11.
+
+Use cases: UC-03
+Screens: S-01
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Mohamed Yehya,refinement fr-05 owner-mohamed-yehya,,,,
+Sub-task,102,16,Implement FR-06 (M4),"Files named in docs/SRS.md §9:
+`ListingController::interest/show`, `Listing::addInterest`, `interests`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-06 owner-omar-hani-mohamed,,,,
+Sub-task,103,16,Verify TC-10 - Interest,"Steps: Seeker expresses interest in available listing
+Expected: One interest is stored; owner contact is shown to that seeker
+Recorded result: **PASS** — contact was hidden before interest and shown afterward.",Done,Medium,Omar Hani Mohamed,verify tc-10 fr-06 owner-omar-hani-mohamed,,,,
+Sub-task,104,16,Verify TC-11 - Interest,"Steps: Same seeker submits interest repeatedly
+Expected: Only one row exists for listing/seeker pair
+Recorded result: **PASS** — the first click stored 1 row and removed the button from the page; a hand-built second POST (the request a user could replay from the browser) left the count at 1, which is `INSERT IGNORE` plus `UNIQUE(listing_id, user_id)` holding. Owner contact panel: 0 before, 1 after. See TR-09.",Done,Medium,Omar Hani Mohamed,verify tc-11 fr-06 owner-omar-hani-mohamed,,,,
+Sub-task,105,16,"Specify FR-06: use case, activity and screen","Backlog refinement, owned by the analysis lead in docs/SRS.md §11.
+
+Use cases: UC-04, UC-05
+Screens: S-02, S-06
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Mohamed Ahmed Ali,refinement fr-06 owner-mohamed-ahmed-ali,,,,
+Sub-task,106,17,Implement FR-07 (M4),"Files named in docs/SRS.md §9:
+`ListingController::interests`, `Listing::interestsForOwner`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-07 owner-omar-hani-mohamed,,,,
+Sub-task,107,17,Verify TC-10 - Interest,"Steps: Seeker expresses interest in available listing
+Expected: One interest is stored; owner contact is shown to that seeker
+Recorded result: **PASS** — contact was hidden before interest and shown afterward.",Done,Medium,Omar Hani Mohamed,verify tc-10 fr-07 owner-omar-hani-mohamed,,,,
+Sub-task,108,17,Verify TC-12 - Authorization,"Steps: User tries to edit another user's listing or view its interest list
+Expected: Request is denied; no unauthorized data is exposed
+Recorded result: **PASS** — another user received 404 for edit and 403 for interests/status mutation; the owner's listing remained available and unchanged.",Done,Medium,Omar Hani Mohamed,verify tc-12 fr-07 owner-omar-hani-mohamed,,,,
+Sub-task,109,17,"Specify FR-07: use case, activity and screen","Backlog refinement, owned by the analysis lead in docs/SRS.md §11.
+
+Use cases: UC-08
+Screens: S-02, S-06
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Mohamed Ahmed Ali,refinement fr-07 owner-mohamed-ahmed-ali,,,,
+Sub-task,110,18,Implement FR-08 (M6),"Files named in docs/SRS.md §9:
+`AdminController::users/userAction`, `Listing::deleteUser`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-08 owner-omar-hani-mohamed,,,,
+Sub-task,111,18,Verify TC-14 - Administration,"Steps: Non-admin opens an admin route or posts an admin action
+Expected: Request denied
+Recorded result: **PASS** — authenticated non-admin request to the admin route returned 403.",Done,Medium,Omar Hani Mohamed,verify tc-14 fr-08 owner-omar-hani-mohamed,,,,
+Sub-task,112,18,Verify TC-15 - Administration,"Steps: Admin blocks a user
+Expected: User status becomes blocked and the user cannot continue using an existing session
+Recorded result: **PASS** — blocked status appeared and the blocked account could not log in; account was then unblocked.",Done,Medium,Omar Hani Mohamed,verify tc-15 fr-08 owner-omar-hani-mohamed,,,,
+Sub-task,113,18,Verify TC-24 - Administration,"Steps: Delete a non-admin test account
+Expected: Account is removed and dependent interests are removed
+Recorded result: **PASS** — temporary seeker was removed; its test interest was cascaded.",Done,Medium,Omar Hani Mohamed,verify tc-24 fr-08 owner-omar-hani-mohamed,,,,
+Sub-task,114,18,"Specify FR-08: use case, activity and screen","Backlog refinement, owned by the analysis lead in docs/SRS.md §11.
+
+Use cases: UC-09
+Screens: S-11, S-12, S-13
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Mohamed Ahmed Ali,refinement fr-08 owner-mohamed-ahmed-ali,,,,
+Sub-task,115,19,Implement FR-09 (M6),"Files named in docs/SRS.md §9:
+`AdminController::listings/removeListing`, `Listing::delete`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-09 owner-omar-hani-mohamed,,,,
+Sub-task,116,19,Verify TC-16 - Administration,"Steps: Admin removes a listing
+Expected: Listing, photos, and interests are deleted according to FK cascade
+Recorded result: **PASS** — admin removal confirmation was accepted and the test listing disappeared from review.",Done,Medium,Omar Hani Mohamed,verify tc-16 fr-09 owner-omar-hani-mohamed,,,,
+Sub-task,117,19,"Specify FR-09: use case, activity and screen","Backlog refinement, owned by the analysis lead in docs/SRS.md §11.
+
+Use cases: UC-09
+Screens: S-11, S-12, S-13
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Mohamed Ahmed Ali,refinement fr-09 owner-mohamed-ahmed-ali,,,,
+Sub-task,118,20,Implement FR-10 (M6),"Files named in docs/SRS.md §9:
+`AdminController::dashboard`, `Listing::adminCounts`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-10 owner-omar-hani-mohamed,,,,
+Sub-task,119,20,Verify TC-17 - Administration,"Steps: Admin opens dashboard
+Expected: Counts for users, non-removed listings, and interests are displayed
+Recorded result: **PASS** — all three dashboard counts were visible (2 users, 1 listing, 0 interests during the test).",Done,Medium,Omar Hani Mohamed,verify tc-17 fr-10 owner-omar-hani-mohamed,,,,
+Sub-task,120,20,"Specify FR-10: use case, activity and screen","Backlog refinement, owned by the analysis lead in docs/SRS.md §11.
+
+Use cases: UC-09
+Screens: S-11, S-12, S-13
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Mohamed Ahmed Ali,refinement fr-10 owner-mohamed-ahmed-ali,,,,
+Sub-task,121,21,Implement FR-11 (M5),"Files named in docs/SRS.md §9:
+`Listing::ratingSummary`, rating blocks in search and detail views
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-11 owner-omar-hani-mohamed,,,,
+Sub-task,122,21,Verify TC-25 - Ratings,"Steps: Open a listing as a logged-out visitor, submit and update ratings as a logged-in non-owner, then revisit the listing
+Expected: Visitor sees public community/demo scores; authenticated user can submit/update both 1–5 scores; averages update and demo scores remain separate
+Recorded result: **PASS** — anonymous detail and search card showed the 4.5/5 demo average; logged-in rating saved and updated once; community scores were shown separately from the four demo samples. Temporary account/rating removed afterward.",Done,Medium,Omar Hani Mohamed,verify tc-25 fr-11 owner-omar-hani-mohamed,,,,
+Sub-task,123,21,Verify TC-27 - Public demo data,"Steps: Open the home page and demo listing as a logged-out visitor
+Expected: A clearly labeled fictional listing appears in search; its demo rating is visible on the card and detail page; no rating form or owner contact is exposed
+Recorded result: **PASS** — seeded public demo card showed 4.5/5 sample averages; anonymous details showed the demo scores and login prompts only.",Done,Medium,Omar Hani Mohamed,verify tc-27 fr-11 owner-omar-hani-mohamed,,,,
+Sub-task,124,21,"Specify FR-11: use case, activity and screen","Backlog refinement, owned by the analysis lead in docs/SRS.md §11.
+
+Use cases: UC-04
+Screens: S-01, S-02
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Mohamed Ahmed Ali,refinement fr-11 owner-mohamed-ahmed-ali,,,,
+Sub-task,125,22,Implement FR-12 (M5),"Files named in docs/SRS.md §9:
+`ListingController::rate`, `Listing::saveRating`, `listing_ratings`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-12 owner-omar-hani-mohamed,,,,
+Sub-task,126,22,Verify TC-25 - Ratings,"Steps: Open a listing as a logged-out visitor, submit and update ratings as a logged-in non-owner, then revisit the listing
+Expected: Visitor sees public community/demo scores; authenticated user can submit/update both 1–5 scores; averages update and demo scores remain separate
+Recorded result: **PASS** — anonymous detail and search card showed the 4.5/5 demo average; logged-in rating saved and updated once; community scores were shown separately from the four demo samples. Temporary account/rating removed afterward.",Done,Medium,Omar Hani Mohamed,verify tc-25 fr-12 owner-omar-hani-mohamed,,,,
+Sub-task,127,22,Verify TC-26 - Ratings,"Steps: Attempt to rate one's own listing and submit out-of-range values
+Expected: Owner rating is denied; invalid scores are rejected without saving
+Recorded result: **PASS** — the owner's detail page rendered no rating form, and a crafted POST to `action=rate` from the owner's own session was answered HTTP 403 ""You cannot rate your own listing."" with 0 rows stored. A seeker's form was then edited in the DOM to offer a 7-star option: the submit was rejected with ""Choose a rating from 1 to 5 stars for both the listing and owner."" and 0 rows stored, while the same seeker's valid 4/5 submission immediately afterward stored 1 row and displayed the new average. See TR-09.",Done,Medium,Omar Hani Mohamed,verify tc-26 fr-12 owner-omar-hani-mohamed,,,,
+Sub-task,128,22,"Specify FR-12: use case, activity and screen","Backlog refinement, owned by the analysis lead in docs/SRS.md §11.
+
+Use cases: UC-07
+Screens: S-01, S-02
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Mohamed Ahmed Ali,refinement fr-12 owner-mohamed-ahmed-ali,,,,
+Sub-task,129,23,Implement FR-13 (M9),"Files named in docs/SRS.md §9:
+`SettingsController::update`, `Preference::save/forUser`, `current_theme()`, `data-bs-theme` in `layout.php:14`, `user_preferences.theme`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-13 owner-omar-hani-mohamed,,,,
+Sub-task,130,23,Verify TC-28 - Settings,"Steps: Open Settings signed in, choose the dark appearance, save, then open the search page
+Expected: Appearance is stored per account and applies to every page
+Recorded result: **PASS** — `data-bs-theme` read off `document.documentElement` was `dark` on the Settings page and on the search page, and `SELECT theme FROM user_preferences` for that account returned `dark`. See TR-10.",Done,Medium,Omar Hani Mohamed,verify tc-28 fr-13 owner-omar-hani-mohamed,,,,
+Sub-task,131,23,Verify TC-29 - Settings,"Steps: Submit `action=settings-update` with `theme=neon`, a value the two radios cannot produce
+Expected: Request refused with a message; stored appearance unchanged
+Recorded result: **PASS** — the crafted POST answered 303 with ""Choose either the light or the dark appearance."" while the stored theme stayed `dark` (and was never written as `neon`). See TR-10.",Done,Medium,Omar Hani Mohamed,verify tc-29 fr-13 owner-omar-hani-mohamed,,,,
+Sub-task,132,23,Verify TC-30 - Settings,"Steps: Submit the settings form with a truncated CSRF token, as a cross-site form would
+Expected: Request rejected without applying the operation
+Recorded result: **PASS** — HTTP 400 with the ""Invalid request token"" refusal and the stored theme unchanged; no row was written. See TR-10.",Done,Medium,Omar Hani Mohamed,verify tc-30 fr-13 owner-omar-hani-mohamed,,,,
+Sub-task,133,23,Verify TC-31 - Authorization,"Steps: An anonymous visitor opens `index.php?action=settings` directly
+Expected: Login is required and no settings controls are exposed
+Recorded result: **PASS** — the browser landed on `action=login` and the page rendered 0 `input[name=""theme""]` controls. See TR-10.",Done,Medium,Omar Hani Mohamed,verify tc-31 fr-13 owner-omar-hani-mohamed,,,,
+Sub-task,134,23,"Specify FR-13: use case, activity and screen","Backlog refinement, owned by the requirements lead in docs/SRS.md §11.
+
+Use cases: UC-11
+Screens: S-01, S-02, S-14
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Haneen Hany,refinement fr-13 owner-haneen-hany,,,,
+Sub-task,135,24,"Implement FR-14 (M9, M8)","Files named in docs/SRS.md §9:
+`SettingsController::update`, `Preference::FLAGS`, `user_preferences.notify_interest/notify_rating/notify_new_listings`; no transport (D-8)
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-14 owner-omar-hani-mohamed,,,,
+Sub-task,136,24,Verify TC-28 - Settings,"Steps: Open Settings signed in, choose the dark appearance, save, then open the search page
+Expected: Appearance is stored per account and applies to every page
+Recorded result: **PASS** — `data-bs-theme` read off `document.documentElement` was `dark` on the Settings page and on the search page, and `SELECT theme FROM user_preferences` for that account returned `dark`. See TR-10.",Done,Medium,Omar Hani Mohamed,verify tc-28 fr-14 owner-omar-hani-mohamed,,,,
+Sub-task,137,24,"Specify FR-14: use case, activity and screen","Backlog refinement, owned by the requirements lead in docs/SRS.md §11.
+
+Use cases: UC-11
+Screens: S-01, S-02, S-14
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Haneen Hany,refinement fr-14 owner-haneen-hany,,,,
+Sub-task,138,25,"Implement FR-15 (M9, M3)","Files named in docs/SRS.md §9:
+`ListingController::saveSearch/filtersFromRequest`, `SettingsController::removeSavedSearch`, `SavedSearch::save/find/forUser/delete`, `saved_searches`, `listings/index` save form, `settings/index` list
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-15 owner-omar-hani-mohamed,,,,
+Sub-task,139,25,Verify TC-32 - Saved searches,"Steps: Save a search with an 81-character label; then search area Maadi in EGP with max price 12,000 from the form and save it as ""Maadi under 12000""; then repeat that label with max price 9,000
+Expected: Over-long label rejected; one row per label, so repeating it updates in place
+Recorded result: **PASS** — the over-long label stored 0 rows; the first save stored `Maadi under 12000 / Maadi / 12000.00`; the repeat left exactly 1 row for that account, now `… / 9000.00`; the Settings list displayed the label. See TR-10.",Done,Medium,Omar Hani Mohamed,verify tc-32 fr-15 owner-omar-hani-mohamed,,,,
+Sub-task,140,25,Verify TC-33 - Saved searches,"Steps: Signed in as account B, submit `action=remove-saved-search` carrying a row id that belongs to account A
+Expected: Nothing belonging to another account is deleted
+Recorded result: **PASS** — the crafted POST answered 303 with no error page and the row was still present afterwards (1 row with that id). See TR-10.",Done,Medium,Omar Hani Mohamed,verify tc-33 fr-15 owner-omar-hani-mohamed,,,,
+Sub-task,141,25,"Specify FR-15: use case, activity and screen","Backlog refinement, owned by the requirements lead in docs/SRS.md §11.
+
+Use cases: UC-11, UC-03
+Screens: S-01, S-02, S-14
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Haneen Hany,refinement fr-15 owner-haneen-hany,,,,
+Sub-task,142,26,"Implement FR-16 (M9, M7)","Files named in docs/SRS.md §9:
+`maps_url()`, `app/Views/partials/map-links.php`, `.map-links` rules in `public/assets/style.css`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-16 owner-omar-hani-mohamed,,,,
+Sub-task,143,26,Design and run a test case for FR-16,"docs/SRS.md §9 records this requirement as specified but not yet covered by an executed case. Add the row to docs/design.md §13, run it against the app, and record it in a test report under §14.",To Do,Highest,Omar Hani Mohamed,gap fr-16 owner-omar-hani-mohamed,,,,
+Sub-task,144,26,"Specify FR-16: use case, activity and screen","Backlog refinement, owned by the requirements lead in docs/SRS.md §11.
+
+Use cases: UC-03, UC-04
+Screens: S-01, S-02, S-14
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",In Progress,High,Haneen Hany,refinement fr-16 owner-haneen-hany,,,,
+Sub-task,145,27,"Implement FR-17 (M9, M4)","Files named in docs/SRS.md §9:
+`SettingsController::index` (sums `interest_count` from `Listing::ownerListings`), Inbox card in `settings/index.php`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-17 owner-omar-hani-mohamed,,,,
+Sub-task,146,27,Design and run a test case for FR-17,"docs/SRS.md §9 records this requirement as specified but not yet covered by an executed case. Add the row to docs/design.md §13, run it against the app, and record it in a test report under §14.",To Do,Highest,Omar Hani Mohamed,gap fr-17 owner-omar-hani-mohamed,,,,
+Sub-task,147,27,"Specify FR-17: use case, activity and screen","Backlog refinement, owned by the requirements lead in docs/SRS.md §11.
+
+Use cases: UC-11
+Screens: S-01, S-02, S-06, S-14
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",In Progress,High,Haneen Hany,refinement fr-17 owner-haneen-hany,,,,
+Sub-task,148,28,"Implement FR-18 (M9, M7, M8)","Files named in docs/SRS.md §9:
+`t()`, `current_language()`, `available_languages()`, `language_is_rtl()`, `negotiate_language()` and `request_uri()` in `helpers.php`, `app/Lang/<code>.php`, `LanguageController::update`, the `language` route, `Preference::saveLanguage` and `user_preferences.language` (`migrations/006`), the navbar form and `lang`/`dir` in `layout.php`, `bootstrap.rtl` swap, the Language card in `settings/index.php`
+
+Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-18 owner-omar-hani-mohamed,,,,
+Sub-task,149,28,Verify TC-34 - Language,"Steps: A guest picks Français from the navigation bar on the filtered search page, then reloads and opens a second page; then a signed-in account does the same
+Expected: The choice takes effect at once and survives navigation; the cookie carries it for a guest and the account row additionally stores it
+Recorded result: **PASS** — the response set `pg_lang=fr`, the re-rendered page carried French strings and kept the filters it was submitted from, and `user_preferences.language` held `fr` for the account. See TR-11.",Done,Medium,Omar Hani Mohamed,verify tc-34 fr-18 owner-omar-hani-mohamed,,,,
+Sub-task,150,28,Verify TC-35 - Language,"Steps: Switch to العربية and read the page source of `<html>` and the stylesheet link
+Expected: The page is marked `lang=""ar"" dir=""rtl""` and loads the mirrored Bootstrap stylesheet, so the layout flips rather than the text merely changing language
+Recorded result: **PASS** — `<html lang=""ar"" dir=""rtl"">` and `bootstrap.rtl.min.css` were both present in the served Settings page. See TR-11.",Done,Medium,Omar Hani Mohamed,verify tc-35 fr-18 owner-omar-hani-mohamed,,,,
+Sub-task,151,28,Verify TC-36 - Language,"Steps: Run `php tools/check-languages.php`; then look up a sentence no catalogue holds
+Expected: Every catalogue covers every `t()` key with the placeholders intact, and a string that is missing still renders as its English source instead of a blank or a marker
+Recorded result: **PASS** — 215 of 215 strings for ar, fr, it, de and es, `ALL CATALOGUES COMPLETE`, exit 0; the fallback is the design of `t()`, whose key is the English sentence. See TR-11.",Done,Medium,Omar Hani Mohamed,verify tc-36 fr-18 owner-omar-hani-mohamed,,,,
+Sub-task,152,28,"Specify FR-18: use case, activity and screen","Backlog refinement, owned by the requirements lead in docs/SRS.md §11.
+
+Use cases: UC-03, UC-11
+Screens: S-01, S-02, S-14
+Confirm the wording of the requirement and the acceptance criteria with the team before the sprint review.",Done,Medium,Haneen Hany,refinement fr-18 owner-haneen-hany,,,,
+Sub-task,153,32,Verify TC-18 - Input safety,"Steps: Submit a missing or invalid CSRF token for a state-changing form
+Expected: Request rejected without applying the operation
+Recorded result: **PASS** — an authenticated status update without a CSRF token returned 400; the listing remained available.",Done,Medium,Omar Hani Mohamed,verify tc-18 nfr-04 owner-omar-hani-mohamed,,,,
+Sub-task,154,36,Verify TC-19 - Responsive UI,"Steps: Open search, detail, and form pages at mobile width
+Expected: Content and controls remain usable without horizontal page overflow
+Recorded result: **PASS** — at a 390 × 844 viewport, `documentElement.scrollWidth − window.innerWidth` measured 0 px on the search page, the listing detail page and the listing form. See TR-09.",Done,Medium,Omar Hani Mohamed,verify tc-19 nfr-08 owner-omar-hani-mohamed,,,,
+Sub-task,155,38,Verify TC-20 - Error handling,"Steps: Force a database connection failure in production mode
+Expected: Generic error is displayed; diagnostic details are logged server-side
+Recorded result: **PASS** — production-mode app returned HTTP 500 with a generic message; the PDO exception and stack trace appeared in the PHP server log, not the response.",Done,Medium,Omar Hani Mohamed,verify tc-20 nfr-10 owner-omar-hani-mohamed,,,,
+Sub-task,156,38,Verify TC-37 - Error handling,"Steps: Point the app at a database that is missing migration 006 and open a page as a signed-in user; repeat with `APP_ENV=development`; then with the server on a closed port
+Expected: The failure names its cause and the command that fixes it, never a blank page; the server's own words appear only under `APP_ENV=development`
+Recorded result: **PASS** — HTTP 500 with ""The database is missing the ""language"" column the app reads"" and `mysql … < database/migrations/006_add_user_language.sql`, plus the five-row checklist; the closed port answered ""The database server is not reachable at 127.0.0.1:3399""; production mode carried no SQL text and no path. See TR-12.",Done,Medium,Omar Hani Mohamed,verify tc-37 nfr-10 owner-omar-hani-mohamed,,,,
+Sub-task,157,38,Verify TC-38 - Error handling,"Steps: Run `php tools/doctor.php` on a working setup, then with `DB_PORT` at a closed port, then against a schema with `user_preferences.language` removed
+Expected: Exit 0 when every row passes and exit 1 otherwise, each failing row printed with its remedy
+Recorded result: **PASS** — 5/5 `OK` and exit 0 healthy; exit 1 with the unreachable row and the schema row for the closed port; exit 1 naming `database/migrations/006_add_user_language.sql` for the stripped schema. See TR-12.",Done,Medium,Omar Hani Mohamed,verify tc-38 nfr-10 owner-omar-hani-mohamed,,,,
+Sub-task,158,61,TR-01 - Database schema import,"Execution and evidence: Imported `database/schema.sql` in phpMyAdmin. Although its output displayed a `#1046 No database selected` message for `USE pg_accommodation`, a subsequent read-only MySQL CLI check confirmed that the `pg_accommodation` database exists and contains `users`, `listings`, `listing_photos`, and `interests`.
+Result: PASS — all four expected tables are present in the intended database.",Done,Medium,Omar Hani Mohamed,test-report tr-01 owner-omar-hani-mohamed,,,,
+Sub-task,159,61,TR-02 - PHP syntax,"Execution and evidence: Ran `php -l` on all 36 project PHP files under `app/` and `public/`, and on the four scripts under `tools/`.
+Result: PASS — no syntax errors reported.",Done,Medium,Omar Hani Mohamed,test-report tr-02 owner-omar-hani-mohamed,,,,
+Sub-task,160,61,TR-03 - Reserved-status database migration,"Execution and evidence: Applied the status-column migration to the local `pg_accommodation` database and checked the column definition with MySQL.
+Result: PASS — the enum now accepts `available`, `reserved`, `rented`, and `removed`.",Done,Medium,Omar Hani Mohamed,test-report tr-03 owner-omar-hani-mohamed,,,,
+Sub-task,161,61,TR-04 - Listing currency migration and query smoke test,"Execution and evidence: Applied migration 002, confirmed the `currency` enum and currency-aware search index in MySQL, and ran PHP smoke checks for EGP, EUR, and USD search queries and price formatting. Existing listings default to EGP.
+Result: PASS — all three currency queries execute and render currency codes with prices.",Done,Medium,Omar Hani Mohamed,test-report tr-04 owner-omar-hani-mohamed,,,,
+Sub-task,162,61,TR-05 - Core browser functional checks,"Execution and evidence: Ran the original 16 passing core cases in the local browser using temporary test accounts and clearly labeled listings. Removed the test accounts and listings afterward; confirmed the original account/listing and uploaded photo remained. Rating and public-demo checks are recorded separately in TR-06 and TR-07.
+Result: PASS — 16 core browser test cases passed; the six cases still open at that point were executed later and are recorded in TR-09.",Done,Medium,Omar Hani Mohamed,test-report tr-05 owner-omar-hani-mohamed,,,,
+Sub-task,163,61,TR-06 - Public/community/demo ratings,"Execution and evidence: Applied migration 003 and optional demo seed, opened a demo listing while logged out, and submitted then updated a temporary user's listing/owner ratings. Temporarily made the demo listing available to verify the public search card, then restored its original rented status. Removed the temporary account and confirmed only the four demo sample scores remained.
+Result: PASS — public display, community submission/update, separation, demo seed, and cleanup verified.",Done,Medium,Omar Hani Mohamed,test-report tr-06 owner-omar-hani-mohamed,,,,
+Sub-task,164,61,TR-07 - Public sample listing,"Execution and evidence: Imported the optional demo fixture and rating seed; opened home and listing details while logged out.
+Result: PASS — public demo listing and its clearly labeled sample ratings were visible without exposing real contact data.",Done,Medium,Omar Hani Mohamed,test-report tr-07 owner-omar-hani-mohamed,,,,
+Sub-task,165,61,"TR-08 - Authorization, uploads, CSRF, and production errors","Execution and evidence: Created a disposable test database from `database/schema.sql`, then exercised the application over HTTP with temporary accounts and a listing. Tested cross-owner edit/interests/status actions, a non-admin admin-route request, a status update without a CSRF token, and a non-image upload. Also ran production mode with the database port deliberately unavailable.
+Result: PASS — unauthorized actions returned 404/403, the admin route returned 403, the missing-token request returned 400 without changing listing status, and the non-image upload was rejected with no leftover listing/photo records. The simulated database failure returned a generic 500 while diagnostic details appeared in the PHP server log. (The browser-facing half of that verdict no longer holds: a setup failure now names its cause on the page, which is what TR-12 records.)",Done,Medium,Omar Hani Mohamed,test-report tr-08 owner-omar-hani-mohamed,,,,
+Sub-task,166,61,TR-09 - Guard cases with recorded video,"Execution and evidence: Ran TC-02, TC-05, TC-06, TC-11, TC-19 and TC-26 in a real browser (Microsoft Edge driven by the Playwright script kept at [`demo/run-test-cases.js`](demo/run-test-cases.js)) against `php -S 127.0.0.1:8000 -t public` with the project's own `pg_accommodation` database. Three temporary accounts and one temporary listing were created for the run and deleted afterwards; the pre-existing account and listing were left untouched (`users` and `listings` counts returned to 2 and 2). Each guard case was asserted twice — once from what the page showed and once from a direct MySQL read — and the two negative paths (replayed interest, out-of-range rating) were submitted as hand-built requests the interface does not offer. The run is recorded in [`demo/01-guard-tests-desktop.webm`](demo/01-guard-tests-desktop.webm) and [`demo/02-responsive-mobile.webm`](demo/02-responsive-mobile.webm), with 15 full-page screenshots in [demo/screenshots/](demo/screenshots/) — stills 01–15; the Settings run added 16–20, see TR-10 — and the machine-readable verdicts in [demo/test-run-results.json](demo/test-run-results.json), which now also carries the six TR-10 cases.
+Result: PASS — 7/7 recorded assertions passed (TC-26 counted as its two parts). No product defect was found; two harness selectors were corrected during the run, and one cosmetic issue was noted: the ratings panel in `listings/show.php` reuses the `.contact-card` class, so owner-contact assertions key on the ""Owner contact"" heading instead.",Done,Medium,Omar Hani Mohamed,test-report tr-09 owner-omar-hani-mohamed,,,,
+Sub-task,167,61,"TR-10 - Settings, theming and saved searches","Execution and evidence: Ran TC-28, TC-29, TC-30, TC-31, TC-32 and TC-33 in the same real-browser session (Microsoft Edge, launched by channel, through [`demo/run-test-cases.js`](demo/run-test-cases.js)) against `php -S 127.0.0.1:8000 -t public` and the project's own `pg_accommodation` database, after migrations 004 and 005 created the two new tables. Every case was asserted twice — once from the page (`data-bs-theme` read off `document.documentElement`, the alert text, the number of rendered `input[name=""theme""]` controls, the row the Settings list shows) and once from a direct MySQL read through the XAMPP `mysql` client (the stored `theme`, `saved_searches` rows counted and compared by `label`/`area`/`max_price`, and whether a given row `id` still exists). The four paths the interface never offers — a theme value the radios cannot produce, a truncated CSRF token, a guest opening the page directly, one account deleting another's row — were submitted as crafted requests, so the server-side guard is what is tested rather than the hidden control. Evidence: the six verdicts appended to [`demo/test-run-results.json`](demo/test-run-results.json), stills [`16-tc28-dark-appearance.png`](demo/screenshots/16-tc28-dark-appearance.png) through [`20-tc33-foreign-row-survives.png`](demo/screenshots/20-tc33-foreign-row-survives.png) in [demo/screenshots/](demo/screenshots/) (TC-30 has no still because its answer is a plain-text 400), and the same [`demo/01-guard-tests-desktop.webm`](demo/01-guard-tests-desktop.webm) clip, which now runs through these cases after the guard cases.
+Result: PASS — 6/6 cases, 18 named assertions, every one reported `yes`. The three temporary accounts and their `user_preferences` and `saved_searches` rows were deleted by the script's own cleanup, which removes those two tables by user id before deleting the accounts. Nothing in the product needed changing for these six cases.",Done,Medium,Omar Hani Mohamed,test-report tr-10 owner-omar-hani-mohamed,,,,
+Sub-task,168,61,TR-11 - Language switching over HTTP,"Execution and evidence: Ran TC-34, TC-35 and TC-36 against `php -S 127.0.0.1:8000 -t public` on the project's own `pg_accommodation` database, driving the app the way a browser does — `curl` with a cookie jar, reading the CSRF token out of the form and posting the register, log-in and `action=language` requests in order — so the session, the cookie and the stored preference are all exercised together rather than assumed. A temporary account was registered for the run, signed in, and asked for العربية and then Français from the navigation bar; each answer was checked in the served HTML (`lang`/`dir`, the stylesheet actually linked, the translated headings) and in MySQL (`user_preferences.language`). `php tools/check-languages.php` ran over the whole `app/` and `public/` tree with PHP's own tokenizer. The temporary account and its `user_preferences` row were deleted afterwards; `SELECT id, name, email FROM users` returned the two pre-existing rows it started with.
+Result: PASS — the served Settings page carried `<html lang=""ar"" dir=""rtl"">` with `bootstrap.rtl.min.css` and Arabic headings, the French choice replaced them, and the checker reported 215 of 215 strings for ar, fr, it, de and es with `ALL CATALOGUES COMPLETE` and exit 0. One defect was found and fixed by this run, and it is the reason TC-34 exists at all: `user_preferences.language` was missing from the live databases because migration 006 had never been applied, so every page that read the account's preferences threw `1054 Unknown column 'language'` — invisible to a guest, fatal to a signed-in reader, and silent because the error page itself translated through the same broken query. Applying 006 to both databases closed it.",Done,Medium,Omar Hani Mohamed,test-report tr-11 owner-omar-hani-mohamed,,,,
+Sub-task,169,61,TR-12 - Setup diagnostics,"Execution and evidence: Built a throwaway database `pg_diag_probe` from a structure-only dump of `pg_accommodation_demo` (`mysqldump --no-data`), then removed one column from it (`ALTER TABLE user_preferences DROP COLUMN language`) to reproduce the defect TR-11 found, without touching either working database. Served the app three times over that schema and over a closed port (`DB_PORT=3399`), signed a temporary account in, and requested a page that reads preferences; ran `php tools/doctor.php` in the same three states with the environment variables it reads (`DB_NAME`, `DB_PORT`, `DB_USER`); compared `APP_ENV=development` against production for what reaches the HTML. The page was then read as an image in a real browser, and the probe database was dropped and the temporary account deleted; `pg_accommodation` and `pg_accommodation_demo` were re-read afterwards and are unchanged.
+Result: PASS — the signed-in request returned HTTP 500 with ""The database is missing the ""language"" column the app reads"" and the exact remedy `mysql -u root --protocol=tcp … < database/migrations/006_add_user_language.sql`, alongside the five-row checklist with the failing row crossed; the closed port returned ""The database server is not reachable at 127.0.0.1:3399""; production HTML carried no SQL text, no path and no stack, and the same page under `APP_ENV=development` added `SQLSTATE[42S22]: Column not found: 1054 …`. The doctor exited 0 on the healthy setup and 1 in every broken state, naming `006_add_user_language.sql` for the stripped schema. Evidence: [`demo/screenshots/21-tc37-named-cause-setup-page.png`](demo/screenshots/21-tc37-named-cause-setup-page.png).",Done,Medium,Omar Hani Mohamed,test-report tr-12 owner-omar-hani-mohamed,,,,

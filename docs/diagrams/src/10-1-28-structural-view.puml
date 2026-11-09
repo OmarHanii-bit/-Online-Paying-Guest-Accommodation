@@ -29,7 +29,7 @@ database "MySQL: pg_accommodation" as SQL
 artifact "public/uploads/ image files" as UPLOADS
 cloud "Browser: HTML5 + Bootstrap 5.3.3" as BROWSER
 
-BROWSER --> FC : HTTPS (HTTP locally)\nGET action | POST form
+BROWSER --> FC : HTTP (local development)\nGET action | POST form
 FC --> AUTH
 FC --> LISTING
 FC --> ADMIN

@@ -50,6 +50,23 @@ function inlineMarkdown(string $text): string
     return $html;
 }
 
+function renderDiagramFigure(string $heading, array $figure): string
+{
+    $png = $figure['file'];
+    $sourceFile = basename($png, '.png') . '.puml';
+    $shape = $figure['ratio'] < 0.85
+        ? 'portrait'
+        : ($figure['ratio'] > 2.2 ? 'wide' : ($figure['ratio'] > 1.25 ? 'landscape' : 'square'));
+    $safeHeading = htmlspecialchars($heading, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $imageUrl = 'diagrams/png/' . rawurlencode($png);
+
+    return '<figure class="diagram diagram--' . $shape . '"><a class="diagram-image-link" href="' . $imageUrl
+        . '" aria-label="Open full-size diagram: ' . $safeHeading . '"><img src="' . $imageUrl . '" alt="'
+        . $safeHeading . '"></a><figcaption>' . inlineMarkdown($heading)
+        . '<span class="figure-source">Editable source: <code>diagrams/src/' . $sourceFile
+        . '</code> · <code>diagrams/drawio/</code></span></figcaption></figure>';
+}
+
 /**
  * A block parser for the subset of Markdown these three files actually use: headings, unordered
  * lists, pipe tables, fenced code, and paragraphs.
@@ -68,6 +85,12 @@ function renderMarkdown(string $markdown, array $figures): string
         if (preg_match('/^(#{1,4})\s+(.*)$/', $line, $m)) {
             $level = strlen($m[1]);
             $heading = trim($m[2]);
+            if ($heading === '1.1 Visitor use cases') {
+                $fullUseCase = $figures['1 use-case diagram (full-size source)'] ?? null;
+                if ($fullUseCase !== null) {
+                    $html[] = renderDiagramFigure('1. Use-case diagram (full-size source)', $fullUseCase);
+                }
+            }
             $html[] = "<h{$level}>" . inlineMarkdown($heading) . "</h{$level}>";
             $i++;
             continue;
@@ -87,15 +110,7 @@ function renderMarkdown(string $markdown, array $figures): string
                 $key = preg_replace('/^(\d+(?:\.\d+)?)\.?\s+/', '$1 ', $key);
                 $figure = $figures[$key] ?? null;
                 if ($figure !== null) {
-                    $png = $figure['file'];
-                    $sourceFile = basename($png, '.png') . '.puml';
-                    $shape = $figure['ratio'] < 0.85
-                        ? 'portrait'
-                        : ($figure['ratio'] > 2.2 ? 'wide' : ($figure['ratio'] > 1.25 ? 'landscape' : 'square'));
-                    $html[] = '<figure class="diagram diagram--' . $shape . '"><img src="diagrams/png/' . $png . '" alt="' . htmlspecialchars($heading, ENT_QUOTES) . '">'
-                        . '<figcaption>' . inlineMarkdown($heading)
-                        . '<span class="figure-source">Editable source: <code>diagrams/src/' . $sourceFile . '</code> · <code>diagrams/drawio/</code></span>'
-                        . '</figcaption></figure>';
+                    $html[] = renderDiagramFigure($heading, $figure);
                 } else {
                     $html[] = '<p class="warn">No rendered figure found for the heading <code>' . htmlspecialchars($heading, ENT_QUOTES) . '</code>; the source follows.</p><pre>' . htmlspecialchars($source, ENT_QUOTES) . '</pre>';
                 }
@@ -176,7 +191,8 @@ $html = <<<HTML
 @page diagram-landscape { size: A4 landscape; margin: 10mm; }
 @page diagram-portrait { size: A4 portrait; margin: 12mm; }
 @page table-landscape { size: A4 landscape; margin: 12mm; }
-body { font-family: "Times New Roman", Times, serif; font-size: 10.5pt; line-height: 1.42; color: #111; margin: 0 auto; max-width: 178mm; }
+* { box-sizing: border-box; }
+body { width: calc(100% - 2rem); font-family: "Times New Roman", Times, serif; font-size: 10.5pt; line-height: 1.42; color: #111; margin: 0 auto; max-width: 178mm; }
 h1 { font-size: 14pt; margin: 1.4em 0 .5em; }
 h2 { font-size: 12pt; margin: 1.3em 0 .4em; }
 h3 { font-size: 11pt; margin: 1.1em 0 .35em; }
@@ -197,25 +213,18 @@ table.table--wide th, table.table--wide td { padding: 4px 5px; }
 body { counter-reset: figure; }
 figure.diagram {
   page: diagram-portrait;
-  box-sizing: border-box;
   counter-increment: figure;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 9px;
+  min-width: 0;
   margin: 1.1em 0 1.4em;
-  padding: 12px 14px 10px;
+  padding: clamp(10px, 2.5vw, 14px);
   border: 1px solid #d6dde5;
   border-radius: 4px;
   background: #fff;
-  text-align: center;
   break-inside: avoid;
 }
-figure.diagram img { display: block; width: auto; max-width: 100%; object-fit: contain; }
-figure.diagram--portrait img { max-height: 175mm; }
-figure.diagram--square img { max-height: 155mm; }
-figure.diagram--landscape img { max-height: 125mm; }
-figure.diagram--wide img { max-height: 95mm; }
+figure.diagram a.diagram-image-link { display: block; width: fit-content; max-width: 100%; margin: 0 auto 9px; line-height: 0; }
+figure.diagram a:focus-visible { outline: 3px solid #315a7d; outline-offset: 3px; }
+figure.diagram img { display: block; width: auto; max-width: 100%; height: auto; object-fit: contain; }
 figcaption {
   box-sizing: border-box;
   width: 100%;
@@ -241,22 +250,21 @@ table.meta td { border-left: none; border-right: none; border-top: none; }
 .xref { font-style: italic; }
 .note { border: 1px solid #999; background: #f7f7f7; padding: 8px 10px; font-size: 9.4pt; }
 @media print {
-  body { max-width: none; }
+  body { width: auto; max-width: none; }
   table { width: 100%; }
   table.table--wide { break-inside: auto; }
   figure.diagram {
-    box-sizing: border-box;
     width: 100%;
-    height: auto;
-    justify-content: center;
     margin: 0;
     padding: 6mm;
     border: 0;
     border-radius: 0;
     break-before: page;
-    break-inside: avoid;
+    break-inside: avoid-page;
+    page-break-inside: avoid;
   }
-  figure.diagram img { max-width: 100%; }
+  figure.diagram a.diagram-image-link { width: auto; max-width: 100%; margin: 0 auto 6mm; }
+  figure.diagram img { width: auto; max-width: 100%; height: auto; }
   figure.diagram--portrait { page: diagram-portrait; }
   figure.diagram--portrait img { max-height: 220mm; }
   figure.diagram--square,
@@ -265,7 +273,7 @@ table.meta td { border-left: none; border-right: none; border-top: none; }
   figure.diagram--square img,
   figure.diagram--landscape img,
   figure.diagram--wide img { max-height: 145mm; }
-  figcaption { flex: 0 0 auto; }
+  figcaption { width: 100%; }
 }
 </style>
 </head>

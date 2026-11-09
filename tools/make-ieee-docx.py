@@ -22,12 +22,12 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 PNG_DIR = DOCS / "diagrams" / "png"
 
-# Page is 12240 twips wide with 1296 twip side margins.
-CONTENT_DXA = 9648
-EMU_PER_PX = 9525
-MAX_W_EMU = 6_100_000   # ~6.67 in
-MAX_H_EMU = 7_400_000   # ~8.1 in, leaves room for the caption
-MIN_W_EMU = 3_000_000   # a 400 px diagram would otherwise print postage-stamp sized
+EMU = 914_400            # English Metric Units per inch
+TWIP = 1440
+PNG_DEFAULT_DPI = 96     # what Word assumes for a PNG with no pHYs chunk
+MIN_DPI = 200            # the resolution floor for print and phone zoom
+MIN_W_EMU = 3_000_000    # a 400 px diagram would otherwise print postage-stamp sized
+CAPTION_RESERVE_IN = 0.6 # vertical room kept free for the caption under a figure
 
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
@@ -234,15 +234,24 @@ def merge(rpr, extra):
 
 
 class Ieee:
+    # Figures and tables are sized to the template's own text area; main() replaces this
+    # guess with the value read out of the template before any document is built.
+    page_box = (6.5, 9.0)
+
     def __init__(self):
         self.body = []
         self.toc = []
         self.images = []          # (package name, png filename)
         self.figure_index = []    # (figure number, caption, png) for the appendix index
         self.revision_rows = []
+        self.cover_fields = {}
         self._bm = 500
         self._n1 = 0
         self._n2 = 0
+
+    @property
+    def content_dxa(self):
+        return int(self.page_box[0] * TWIP)
 
     # -- primitives
 
@@ -336,8 +345,8 @@ class Ieee:
 
     def table(self, rows, widths, header=True, pt=9):
         total = sum(widths)
-        if total != CONTENT_DXA:
-            widths = [int(w * CONTENT_DXA / total) for w in widths]
+        if total != self.content_dxa:
+            widths = [int(w * self.content_dxa / total) for w in widths]
         sz = pt * 2
         border = (
             '<w:tblBorders>'
@@ -407,14 +416,14 @@ class Ieee:
 
     def figure(self, png, caption):
         path = PNG_DIR / png
-        width, height = png_size(path)
-        nat_w = width * EMU_PER_PX
-        nat_h = height * EMU_PER_PX
-        if nat_w < MIN_W_EMU:
-            scale = MIN_W_EMU / nat_w
-            nat_w, nat_h = nat_w * scale, nat_h * scale
-        scale = min(MAX_W_EMU / nat_w, MAX_H_EMU / nat_h, 1.0)
-        cx, cy = int(nat_w * scale), int(nat_h * scale)
+        px_w, px_h, dpi = png_info(path)
+        # Placed size is capped by the page and by the resolution floor: a soft PNG is
+        # shrunk until it stops blurring rather than stretched to fill the column.
+        box_w = self.page_box[0] * EMU
+        box_h = (self.page_box[1] - CAPTION_RESERVE_IN) * EMU
+        cx = int(min(max(px_w / dpi * EMU, MIN_W_EMU), box_w, px_w / MIN_DPI * EMU,
+                     box_h * px_w / px_h))
+        cy = int(cx * px_h / px_w)
         self._bm += 1
         rid = "rIdImg%d" % len(self.images)
         name = "image%d.png" % (len(self.images) + 1)
@@ -436,16 +445,16 @@ class Ieee:
             % (A_NS, PIC_NS, cx, cy, self._bm, len(self.images), A_NS, PIC_NS, self._bm,
                esc(png), rid, cx, cy)
         )
-        self.p(
-            "Normal",
-            "<w:r>%s</w:r>" % drawing,
-            ppr='<w:spacing w:before="120" w:after="0" /><w:jc w:val="center" />',
-        )
+        # The template's Normal style fixes line height with w:lineRule="exact"; without this
+        # override Word and PDF export crop every figure to a single text line.
+        auto = '<w:spacing w:before="120" w:after="0" w:line="240" w:lineRule="auto" />'
+        self.p("Normal", "<w:r>%s</w:r>" % drawing, ppr=auto + '<w:jc w:val="center" />')
         rpr = '<w:rPr><w:i /><w:sz w:val="18" /><w:szCs w:val="18" /></w:rPr>'
         self.p(
             "Normal",
             rpr_run("Figure %d — %s (source: docs/diagrams/png/%s)" % (len(self.images), caption, png), rpr),
-            ppr='<w:spacing w:before="40" w:after="160" /><w:jc w:val="center" />',
+            ppr='<w:spacing w:before="40" w:after="160" w:line="240" w:lineRule="auto" />'
+            '<w:jc w:val="center" />',
         )
         self.figure_index.append((len(self.images), caption, png))
 
@@ -491,7 +500,7 @@ class Ieee:
     # -- assembly
 
     def document(self, template, project, date_line):
-        cover = patch_cover("".join(template.parts["cover"]), project, date_line)
+        cover = patch_cover("".join(template.parts["cover"]), project, date_line, self.cover_fields)
         middle = "".join(template.parts["revision_heading"])
         spacer = "".join(template.parts["spacer"])
         return (
@@ -515,16 +524,19 @@ class Ieee:
         return markup
 
 
-def patch_cover(xml, project, date_line):
-    members = (
-        "Member 1 name / roll no.; Member 2 name / roll no.; "
-        "Member 3 name / roll no.; Member 4 name / roll no."
-    )
+def patch_cover(xml, project, date_line, fields):
+    """Fill the template's cover from docs/SRS.md, so no hand typing into Word is ever needed.
+    The template writes "Prepared by <author>" itself, so only the value goes in."""
+    organization = esc("Institution / course: " + fields["Institution / course"])
+    instructors = fields.get("Course instructor")
+    if instructors:
+        organization += "</w:t><w:br/><w:t>" + esc("Course Instructor: " + instructors)
     return (
         xml.replace("&lt;Project&gt;", esc(project))
+        .replace("Version 1.0 approved", esc("Version " + fields["Version"]))
         .replace("&lt;date created&gt;", esc(date_line))
-        .replace("&lt;author&gt;", esc(members))
-        .replace("&lt;organization&gt;", "Institution / course: __________")
+        .replace("&lt;author&gt;", esc(fields["Prepared by"]))
+        .replace("&lt;organization&gt;", organization)
     )
 
 
@@ -569,12 +581,43 @@ def toc_xml(entries):
     return "".join(xml)
 
 
-def png_size(path):
-    with open(path, "rb") as handle:
-        head = handle.read(24)
-    if head[:8] != b"\x89PNG\r\n\x1a\n":
+def png_info(path):
+    """(pixels wide, pixels high, native dpi) — the dpi Word would otherwise guess as 96."""
+    data = Path(path).read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
         raise SystemExit("not a PNG: %s" % path)
-    return struct.unpack(">II", head[16:24])
+    pos = 8
+    size_px = None
+    while pos + 8 <= len(data):
+        length = struct.unpack(">I", data[pos:pos + 4])[0]
+        kind = data[pos + 4:pos + 8]
+        body = data[pos + 8:pos + 8 + length]
+        if kind == b"IHDR":
+            size_px = struct.unpack(">II", body[:8])
+        elif kind == b"pHYs" and len(body) >= 9:
+            per_meter, _y, unit = struct.unpack(">IIB", body[:9])
+            if unit == 1:
+                return size_px[0], size_px[1], max(1, round(per_meter * 0.0254))
+        elif kind == b"IDAT":
+            break
+        pos += 12 + length
+    return size_px[0], size_px[1], PNG_DEFAULT_DPI
+
+
+def text_area_in(template):
+    """The narrowest live text area the template's sections declare, in inches."""
+    areas = []
+    for sect in re.findall(r"<w:sectPr\b[^>]*>.*?</w:sectPr>", template.raw, re.S):
+        size = re.search(r'<w:pgSz w:w="(\d+)" w:h="(\d+)"', sect)
+        margin = re.search(
+            r'<w:pgMar w:top="(\d+)" w:right="(\d+)" w:bottom="(\d+)" w:left="(\d+)"', sect)
+        if size and margin:
+            w, h = (int(v) for v in size.groups())
+            t, r, b, l = (int(v) for v in margin.groups())
+            areas.append(((w - r - l) / TWIP, (h - t - b) / TWIP))
+    if not areas:
+        raise SystemExit("the IEEE template declares no page size or margins")
+    return min(w for w, _ in areas), min(h for _, h in areas)
 
 
 # ----------------------------------------------------------------------------- template
@@ -805,18 +848,33 @@ def database_schema(doc, corpus):
             doc.bullet("`%s`" % line)
 
 
-def revision_rows(corpus, date_line, phase_label):
-    return [
-        ["Member 1–4 (see §6.4)", "—", "Phase 1 baseline — the requirements specification submitted for Phase 1 approval.", "1.0"],
-        ["Member 1–4 (see §6.4)", "—", "Phase 2 baseline — the requirements the implemented system satisfies: currency-aware search, listing status control, community and demo ratings.", "1.1"],
-        ["Member 1–4 (see §6.4)", "—", "Settings, saved searches, map links and the interest count; interface language across six catalogues; the named-cause setup reporter.", "1.2"],
-        ["Member 1–4 (see §6.4)", date_line, "Reformatted into the IEEE SRS template as the %s report." % phase_label, "IEEE 1.0"],
-    ]
+def revision_rows(corpus):
+    """The front-matter revision table, read from SRS.md so the names and dates live in one place."""
+    table = first_table(corpus.sec("srs", "revision history").blocks)
+    if [c.strip("*` ") for c in table[0][:4]] != ["Name", "Date", "Reason For Changes", "Version"]:
+        raise SystemExit(
+            "docs/SRS.md '### Revision history' must be a Name | Date | Reason For Changes | Version table"
+        )
+    if len(table) < 2:
+        raise SystemExit("docs/SRS.md '### Revision history' has no rows")
+    return table[1:]
+
+
+def document_fields(corpus):
+    """Cover-page facts the template asks for, taken from the SRS document-control table."""
+    fields = {r[0].strip("*` "): r[1].strip() for r in first_table(corpus.sec("srs", "document control").blocks)[1:]}
+    for needed in ("Prepared by", "Institution / course", "Version"):
+        if not fields.get(needed):
+            raise SystemExit(
+                "docs/SRS.md document control needs a '%s' row — the cover page has nowhere else to read it from" % needed
+            )
+    return fields
 
 
 def build_phase1(corpus, date_line):
     doc = Ieee()
-    doc.revision_rows = revision_rows(corpus, date_line, "Phase 1 requirements and design")
+    doc.revision_rows = revision_rows(corpus)
+    doc.cover_fields = document_fields(corpus)
     srs, design = corpus.srs, corpus.design
 
     doc.p("SuperTitle", runs("Phase 1 — requirements and design"))
@@ -937,8 +995,9 @@ def build_phase1(corpus, date_line):
     doc.para(
         "Each feature below is one use case from the requirements baseline. Description and Priority "
         "reproduces the use-case attribute table; Stimulus/Response Sequences gives the main success "
-        "scenario followed by its lettered extensions; Functional Requirements lists the FR and NFR "
-        "identifiers that the traceability matrix in Appendix B ties to that use case."
+        "scenario followed by its lettered extensions; Functional Requirements lists identifiers "
+        "and points to the single canonical statement in §2.2 or §5. Appendix B ties each identifier "
+        "to its use case, module, code and test case."
     )
     features = {sec.key: sec for sec in corpus.srs_order if sec.key and sec.key.startswith("UC-")}
     links = uc_feature_tables(corpus)
@@ -955,10 +1014,10 @@ def build_phase1(corpus, date_line):
         entry = links.get(key, {"frs": [], "nfrs": []})
         for tag in entry["frs"]:
             if tag in frs:
-                doc.requirement("%s:" % tag, frs[tag])
+                doc.requirement("%s:" % tag, "See §2.2 Product Functions for the requirement statement.")
         for tag in entry["nfrs"]:
             if tag in nfrs:
-                doc.requirement("%s:" % tag, "%s — %s" % (nfrs[tag][0], nfrs[tag][1]))
+                doc.requirement("%s:" % tag, "See §5 Other Nonfunctional Requirements for the requirement statement.")
         if not entry["frs"] and not entry["nfrs"]:
             doc.para("No requirement line in the traceability matrix names this use case.")
 
@@ -970,8 +1029,8 @@ def build_phase1(corpus, date_line):
         "further statements cover areas the brief does not name but this product creates: privacy "
         "(NFR-06, because a seeker receives an owner's contact details), transparency (NFR-07, because "
         "demo ratings must not be read as community evidence) and accessibility (NFR-13, because the "
-        "interface serves six languages including right-to-left Arabic). §4 cites each statement under "
-        "the feature that exercises it; this section carries the ones with no single owning feature."
+        "interface serves six languages including right-to-left Arabic). §4 cites the applicable "
+        "identifiers; each full statement appears only once in this section."
     )
     doc.h2("Performance Requirements")
     doc.requirement("NFR-09:", nfrs["NFR-09"][1])
@@ -1014,7 +1073,7 @@ def build_phase1(corpus, date_line):
     doc.level4("6.3", "Architecture and modules")
     doc.emit(srs["10"].blocks)
     doc.level4("6.4", "Team roles")
-    doc.para("The four editable member slots below state each role and responsibilities for both phases. Replace each name and roll-number slot with the registered member details before submission.")
+    doc.para("The four registered members and their agreed responsibilities for both phases are listed below.")
     doc.markdown_table(roles_table(corpus))
     doc.level4("6.5", "Known deviations")
     doc.emit(design["10.8"].blocks)
@@ -1053,12 +1112,8 @@ def build_phase1(corpus, date_line):
     doc.appendix("Appendix C: To Be Determined List")
     for number, item in enumerate(
         [
-            "The four name and roll-number fields in the role table (§6.4 here and §6.7 in the Phase 2 document) must be filled with the registered team details.",
-            "A public Railway URL a teammate or the teaching assistant can open; deployment still requires an authenticated Railway account and database configuration.",
-            "NFR-09 performance at 100 concurrent users was not measured on this prototype.",
-            "FR-16 (map links) and FR-17 (interest count on the Settings screen) are specified on the screen inventory but have no executed test case of their own.",
-            "Table-of-contents page numbers are field results. Word refreshes them on open because this file sets w:updateFields; if it does not, select the whole document and press F9.",
-            "The week-5 report (200–500 words, roles included) is a separate deliverable and is not part of either document.",
+            "The public demo is not yet verified: the current InfinityFree URL returns HTTP 500. Record a working public URL only after the application has been tested by an external visitor.",
+            "NFR-09 performance at 100 concurrent users has not been measured on this prototype.",
         ],
         1,
     ):
@@ -1070,7 +1125,8 @@ def build_phase1(corpus, date_line):
 
 def build_phase2(corpus, date_line):
     doc = Ieee()
-    doc.revision_rows = revision_rows(corpus, date_line, "Phase 2 implementation and test verification")
+    doc.revision_rows = revision_rows(corpus)
+    doc.cover_fields = document_fields(corpus)
     srs, design = corpus.srs, corpus.design
     frs = fr_rows(corpus)
     nfrs = nfr_rows(corpus)
@@ -1485,23 +1541,37 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--template", default=default_template())
     parser.add_argument("--outdir", default=str(DOCS))
+    parser.add_argument("--phase", choices=("1", "2", "both"), default="both",
+                        help="which report to rewrite (default: both)")
+    parser.add_argument("--date", help="cover date in 'D Month YYYY' form; defaults to today")
     args = parser.parse_args()
 
     template = Template(args.template)
     corpus = Corpus()
-    today = datetime.date.today()
-    date_line = today.strftime("%d %B %Y").lstrip("0")
+    if args.date:
+        try:
+            date_line = datetime.datetime.strptime(args.date, "%d %B %Y").strftime("%d %B %Y").lstrip("0")
+        except ValueError as exc:
+            parser.error("--date must use 'D Month YYYY', for example '6 November 2026'")
+    else:
+        today = datetime.date.today()
+        date_line = today.strftime("%d %B %Y").lstrip("0")
 
     project = "Online Paying Guest Accommodation (Project 15)"
     outdir = Path(args.outdir)
 
     built = []
+    Ieee.page_box = text_area_in(template)
+    wanted = {"1": {"IEEE-SRS-Phase1.docx"}, "2": {"IEEE-SRS-Phase2.docx"},
+              "both": {"IEEE-SRS-Phase1.docx", "IEEE-SRS-Phase2.docx"}}[args.phase]
     # Both documents carry every rendered diagram, so the figure gate is the size of the set itself.
     all_figures = sum(len(v) for v in corpus.figure_pool.values())
     for name, builder, figures, title in (
         ("IEEE-SRS-Phase1.docx", build_phase1, all_figures, "Software Requirements Specification — Phase 1: requirements and design"),
         ("IEEE-SRS-Phase2.docx", build_phase2, all_figures, "Software Requirements Specification — Phase 2: implementation and test verification"),
     ):
+        if name not in wanted:
+            continue
         doc = builder(corpus, date_line)
         if len(doc.figure_index) != all_figures or len({png for _n, _c, png in doc.figure_index}) != all_figures:
             raise SystemExit(

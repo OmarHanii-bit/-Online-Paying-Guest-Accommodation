@@ -15,8 +15,8 @@ demo URL, and submission of the untracked artefacts to GitHub. See [Blockers](#b
 
 | # | Sheet item | Pts | Status | Where the content is | Gap / action |
 | --- | --- | ---: | --- | --- | --- |
-| 1 | SRS (IEEE template) — Functional Requirements | 1 | 🟡 | [SRS.md §4](SRS.md) — FR-01…FR-18, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §4 | Content is mapped to the project IDs. Both IEEE reports include the four-member role template, user requirements, hardware figures, glossary, system evolution, data-flow diagrams, and index; replace the member names/roll numbers and organization field before final submission. |
-| 2 | Non-Functional Requirements | 1 | 🟡 | [SRS.md §5](SRS.md) — NFR-01…NFR-13, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §5 | Covers the named quality areas in 13 testable statements; update registered team and institution details before submission. |
+| 1 | SRS (IEEE template) — Functional Requirements | 1 | 🟡 | [SRS.md §4](SRS.md) — FR-01…FR-18, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §4 | Content is mapped to the project IDs. Both IEEE reports include the four-member role template, user requirements, hardware figures, glossary, system evolution, data-flow diagrams, and index; the registered names, roll numbers and institution are already filled in from SRS.md. |
+| 2 | Non-Functional Requirements | 1 | 🟡 | [SRS.md §5](SRS.md) — NFR-01…NFR-13, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §5 | Covers the named quality areas in 13 testable statements; the team and institution lines are generated from SRS.md. |
 | 3 | Use-case diagrams + detailed descriptions | 1 | ✅ | [design.md §1](design.md) + `docs/use-case-diagram.puml`; UC-01…UC-12 fully-dressed in [SRS.md §4](SRS.md) | Rendered `png`/`svg` + editable `drawio` in [diagrams/](diagrams/README.md). The full diagram and the five actor views are embedded in §2.3 of both `.docx`. |
 | 4 | Activity diagrams | 1 | ✅ | [design.md §2.1–§2.6](design.md) | 6 diagrams, incl. branch, loop and a swimlane view — all six embedded in Appendix B of both `.docx`. |
 | 5 | Database specification (ERD, tables) | 1 | ✅ | [design.md §4.1–§4.2](design.md), [§5](design.md); `database/schema.sql` | Crow's-foot ER + logical relationship model R-1…R-7 + column-by-column spec; 7 tables incl. `user_preferences` and `saved_searches`. Both reports carry the ER figures plus a table spec read from `database/schema.sql` itself (Phase 1 §6.1–§6.2, Phase 2 §6.3), so the report cannot drift from the shipped schema. |
@@ -46,7 +46,7 @@ demo URL, and submission of the untracked artefacts to GitHub. See [Blockers](#b
 | Requirement | Status | Note |
 | --- | --- | --- |
 | Group of 3–5, members approved by the TA | ❓ | Only you can confirm registration was completed. |
-| **Role of each member stated in each report** | 🟡 | [SRS.md §11](SRS.md), [design.md §12.2](design.md), [project-overview.md §5](project-overview.md), and both IEEE reports contain the same four responsibilities; the actual names and roll numbers remain editable fields. |
+| **Role of each member stated in each report** | 🟡 | [SRS.md §11](SRS.md), [design.md §12.2](design.md), [project-overview.md §5](project-overview.md), and both IEEE reports contain the same four responsibilities, with the registered names and roll numbers generated from [SRS.md](SRS.md) §11. |
 | Week 5 report, 200–500 words: idea, functionalities, similar applications, development platform | 🟡 | [project-overview.md](project-overview.md) includes the four required subjects and a team-role table; confirm the final word count and fill the names before submission. |
 | Object-oriented PHP 8 | ✅ | `declare(strict_types=1)`, `final` classes, namespaces, typed properties. |
 | Applying design/architectural patterns | ✅ | §10.4–§10.7, restated in §2.5 of both generated reports. |
@@ -97,7 +97,24 @@ diagrams, plus the 40-row
 test-case table, the 12 test reports and the evidence inventory) into the IEEE template kept at
 [`SRS_template-ieee.docx`](SRS_template-ieee.docx) — rebuild them with the
 *docs: rebuild the IEEE Word reports* task instead of typing into the `.docx`, or the next run
-overwrites it.
+overwrites it. The cover and revision history are no longer editable fields: they are read from the
+Document control table in [SRS.md](SRS.md), so the four registered names, roll numbers and the
+institution are updated once, in Markdown.
+
+That task ends with [`tools/check-docx-delivery.py`](../tools/check-docx-delivery.py), which fails
+the build on the three defects that made the last PDF unreadable: the IEEE template's `Normal` style
+fixes every line to 12 pt with `w:lineRule="exact"`, so figure paragraphs must override it or each
+diagram is cropped to one line; a figure wider than the template's own 6.50 × 9.00 in text area is
+cut at the margin; and PlantUML writes PNGs with no dpi metadata, so Word assumes 96 dpi and prints
+them soft. The diagrams are therefore rendered at the sharpest dpi that keeps each PNG under
+PlantUML's 4096 px clamp ([`docs/diagrams/tools/render-png.py`](../diagrams/tools/render-png.py)
+measures its own output and stops on a distorted file) and the dpi is stamped into the PNG by
+[`tools/set-png-dpi.py`](../tools/set-png-dpi.py).
+
+Export the submission PDF with the *docs: export the IEEE Phase 1 PDF* task — Word's print engine at
+print resolution, from a read-only copy, and it refuses to run while Word is open. Never use
+File → Save As → **Reduce File Size** on these reports: it discarded 11 of the 35 diagrams and left
+the surviving ones at thumbnail resolution.
 
 ## Discussion prep (both phases)
 

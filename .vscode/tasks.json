@@ -137,9 +137,25 @@
     },
     {
       "label": "docs: rebuild the IEEE Word reports",
-      "detail": "Builds docs/IEEE-SRS-Phase1.docx and docs/IEEE-SRS-Phase2.docx from docs/SRS.md, docs/design.md and the rendered diagram PNGs, using the IEEE template kept at docs/SRS_template-ieee.docx. Needs Python 3 on PATH. Open the result in Word and press Ctrl+A then F9 to refresh the contents page.",
+      "detail": "Builds docs/IEEE-SRS-Phase1.docx and docs/IEEE-SRS-Phase2.docx from docs/SRS.md, docs/design.md and the rendered diagram PNGs, using the IEEE template kept at docs/SRS_template-ieee.docx, then checks the result: every diagram embedded, none cropped by the template's exact line rule, none wider than the text area, all at print resolution, and no blank fields left. Needs Python 3 on PATH. Add --phase 1 to rebuild one report. Never edit the .docx by hand — the names, dates and roles come from docs/SRS.md.",
       "type": "shell",
-      "command": "python tools/make-ieee-docx.py",
+      "command": "python tools/make-ieee-docx.py && python tools/check-docx-delivery.py",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "docs: export the IEEE Phase 1 PDF",
+      "detail": "Uses Word's own print engine to write docs/IEEE-SRS-Phase1.pdf at full print resolution. It refuses to run while Word is open, so it can never disturb an unsaved window — close Word first, and do not use File > Save As > Reduce File Size, which is what dropped 11 diagrams last time.",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/export-ieee-pdf.ps1",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "docs: rebuild the Jira Scrum backlog CSV",
+      "detail": "Writes docs/jira/opga-scrum-backlog.csv from docs/SRS.md (UR/FR/NFR/traceability/roles), docs/design.md (modules, test cases, test reports) and docs/CHECKLIST.md (both submission sheets, the course rules, the blockers), then validates the hierarchy. Import it in Jira under Settings > System > External system import; see docs/jira/README.md for the field mapping.",
+      "type": "shell",
+      "command": "python tools/make-jira-backlog.py && python tools/make-jira-backlog.py --check",
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     }
