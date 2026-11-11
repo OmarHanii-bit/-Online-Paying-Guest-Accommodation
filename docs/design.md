@@ -1725,7 +1725,7 @@ These are the registered members and the responsibilities each owns in both phas
 | Mohamed Ahmed Ali — 692400656 (H1) | Analysis and diagrams lead | Use cases, activity diagrams, and use-case descriptions | Data-flow, sequence, and state diagrams |
 | Mohamed Yehya — 692501131 (F1) | Data and design lead | ER model, relational specification, and domain class model | Architecture, design patterns, database specification, and module inventory |
 | Omar Hani Mohamed — 692400470 (F1) | Implementation and verification lead | MVC prototype and test-case planning | Application modules, test execution, regression evidence, and demo recording |
-| Khaled Shreef — 692400266 (F4) | Test-execution support | None — joined after the Phase 1 submission | Design and run the two uncovered cases (FR-16 map links, FR-17 interest count), record them in `design.md` §13 and a §14 test report, and re-run the suite before hand-in |
+| Khaled Shreef — 692400266 (F4) | Test-execution support | Not applicable — joined 11 November 2026, after the Phase 1 baseline was submitted (SRS revision 1.0, 28 October). The Phase 1 requirements he now owns, FR-16 and FR-17, are the two cases in the next column. | Design and run the two uncovered cases (FR-16 map links, FR-17 interest count), record them in `design.md` §13 and a §14 test report, and re-run the suite before hand-in |
 
 ## 13. Test cases
 

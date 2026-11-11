@@ -5,7 +5,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.3 |
+| Version | 1.5 |
 | Status | Phase 2 baseline, revised for the Settings and saved-search feature and the five-member roster — aligned with the delivered system |
 | Intended audience | Student project team, teaching assistant, testers |
 | System boundary | Browser-based application, PHP server, MySQL database |
@@ -26,8 +26,9 @@ front matter of both IEEE reports, so anything typed only into the `.docx` is lo
 | Mohamed Yehya (692501131, F1) | 29 October 2026 | Phase 2 baseline — the requirements the implemented system satisfies: currency-aware search, listing status control, community and demo ratings. | 1.1 |
 | Haneen Hany (692400805, H2) | 30 October 2026 | Settings, saved searches, map links and the interest count; interface language across six catalogues; the named-cause setup reporter. | 1.2 |
 | Omar Hani Mohamed (692400470, F1) | 6 November 2026 | Reformatted into the IEEE SRS template as the Phase 1 requirements and design report, and Phase 2 verification report. | 1.2 (IEEE) |
-| Omar Hani Mohamed (692400470, F1) | 11 November 2026 | Roster widened to five members — Khaled Shreef (692400266, F4) joins as test-execution support and takes the two requirements that still lack an executed case (FR-16, FR-17). Recorded against §11, `design.md` §12.2 and `project-overview.md` §5; no already-submitted work is re-attributed. | 1.3 |
-| Omar Hani Mohamed (692400470, F1) | 11 November 2026 | Scrum-board attribution closed against real accounts rather than labels: all 169 rows now sit on an account created from each member's own address, `assignee is EMPTY` returns 0 and 0 rows contradict their own `owner-*` label, and the three roll-number invites carry 0 rows each. Khaled Shreef's two gap cases are recorded against him, `README.md` gains the teammate first-commit handout, and Appendix C now lists the outstanding contribution commits as a to-be-determined item. | 1.4 |
+| Khaled Shreef (692400266, F4) | 11 November 2026 | Joins the roster as test-execution support and takes the two requirements that still have no executed case — FR-16 (listing map links) and FR-17 (the interest count) — together with the full suite re-run before hand-in. The two cases are on the Scrum board as OPGA-143 and OPGA-146, both To Do, and no already-submitted work is re-attributed to him. | 1.3 |
+| Omar Hani Mohamed (692400470, F1) | 11 November 2026 | Carries the five-member roster into every graded source — §11 here, `design.md` §12.2, `project-overview.md` §5 and both generated IEEE reports — re-measures the week-5 report against the 200–500 word limit, and records Khaled Shreef's two cases as the only rows on the Scrum board assigned to him. | 1.4 |
+| Omar Hani Mohamed (692400470, F1) | 11 November 2026 | Scrum-board attribution closed against real accounts rather than labels: all 169 rows now sit on an account created from each member's own address, `assignee is EMPTY` returns 0 and 0 rows contradict their own `owner-*` label, and the three roll-number invites carry 0 rows each. Khaled Shreef's two gap cases are recorded against him, `README.md` gains the teammate first-commit handout, and Appendix C now lists the outstanding contribution commits as a to-be-determined item. | 1.5 |
 
 ## 1. Introduction
 
@@ -538,7 +539,7 @@ Khaled Shreef joined the roster on 11 November 2026, after both phase baselines 
 | Mohamed Ahmed Ali — 692400656 (H1) | Analysis and diagrams lead | Use cases, activity diagrams, and use-case descriptions | Data-flow, sequence, and state diagrams |
 | Mohamed Yehya — 692501131 (F1) | Data and design lead | ER model, relational specification, and domain class model | Architecture, design patterns, database specification, and module inventory |
 | Omar Hani Mohamed — 692400470 (F1) | Implementation and verification lead | MVC prototype and test-case planning | Application modules, test execution, regression evidence, and demo recording |
-| Khaled Shreef — 692400266 (F4) | Test-execution support | None — joined after the Phase 1 submission | Design and run the two uncovered cases (FR-16 map links, FR-17 interest count), record them in `design.md` §13 and a §14 test report, and re-run the suite before hand-in |
+| Khaled Shreef — 692400266 (F4) | Test-execution support | Not applicable — joined 11 November 2026, after the Phase 1 baseline was submitted (revision 1.0, 28 October). The Phase 1 requirements he now owns, FR-16 and FR-17, are the two cases in the next column. | Design and run the two uncovered cases (FR-16 map links, FR-17 interest count), record them in `design.md` §13 and a §14 test report, and re-run the suite before hand-in |
 
 ## 12. User requirements
 

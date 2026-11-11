@@ -1445,6 +1445,12 @@ def finalize(doc, template, out_path, title, project, date_line):
                         '<Default Extension="png" ContentType="image/png" /><Default Extension="rels"',
                     )
                 data = text.encode("utf-8")
+            elif re.match(r"word/(header|footer)\d*\.xml$", item.filename):
+                # The cover is not the only place the template names the product: every page's
+                # running header carries the same "&lt;Project&gt;", and an unfilled one there is
+                # visible on all 70 pages even when the cover itself reads correctly.
+                short = project.replace(" (Project 15)", "")
+                data = data.decode("utf-8").replace("&lt;Project&gt;", esc(short)).encode("utf-8")
             elif item.filename == "word/settings.xml":
                 text = data.decode("utf-8")
                 if "<w:updateFields" not in text:

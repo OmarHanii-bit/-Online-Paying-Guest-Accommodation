@@ -49,7 +49,7 @@ contribution commits, the TA added as a repository collaborator, and both oral D
 | Requirement | Status | Note |
 | --- | --- | --- |
 | Group of 3–5, members approved by the TA | ❓ | Only you can confirm registration was completed. |
-| **Role of each member stated in each report** | ✅ | [SRS.md §11](SRS.md), [design.md §12.2](design.md), [project-overview.md §5](project-overview.md), and both IEEE reports contain the same five responsibilities, with the registered names and roll numbers generated from [SRS.md](SRS.md) §11. The roster was four members until 2026-11-11, when Khaled Shreef (692400266, F4) joined as test-execution support and all four sources plus the Appendix C list were updated together. On 2026-11-10 `project-overview.md` §5 was found to have three of the then-four roles rotated relative to the other three sources, and was realigned to SRS §11 — the mapping its own line 21 already claimed to follow. |
+| **Role of each member stated in each report** | ✅ | [SRS.md §11](SRS.md), [design.md §12.2](design.md), [project-overview.md §5](project-overview.md), and both IEEE reports contain the same five responsibilities, with the registered names and roll numbers generated from [SRS.md](SRS.md) §11. The roster was four members until 2026-11-11, when Khaled Shreef (692400266, F4) joined as test-execution support and all four sources plus the Appendix C list were updated together. He also has his own row in the [SRS.md](SRS.md) revision history (1.3, ahead of the two rows that record the bookkeeping), so the fifth member appears under his own name where a change log is read, not only in a note. His §11 Phase 1 cell is not a bare "None": it names the baseline he joined after (revision 1.0, 28 October) and points at the two Phase 1 requirements he now owns. On 2026-11-10 `project-overview.md` §5 was found to have three of the then-four roles rotated relative to the other three sources, and was realigned to SRS §11 — the mapping its own line 21 already claimed to follow. |
 | Week 5 report, 200–500 words: idea, functionalities, similar applications, development platform | ✅ | [project-overview.md](project-overview.md) includes the four required subjects and a team-role table. Measured on 2026-11-11 with `wc -w` over the whole file (headings, table rows and link syntax all included, so it is the strict count): **415 words**, inside the 200–500 window, names and roll numbers filled in. The fifth member's row added 52 words to the **363** measured the same way on 2026-11-10 before he joined; an earlier note here read 334 words and was counted by a different method. |
 | Object-oriented PHP 8 | ✅ | `declare(strict_types=1)`, `final` classes, namespaces, typed properties. |
 | Applying design/architectural patterns | ✅ | §10.4–§10.7, restated in §2.5 of both generated reports. |
@@ -110,9 +110,22 @@ diagrams, plus the 40-row
 test-case table, the 12 test reports and the evidence inventory) into the IEEE template kept at
 [`SRS_template-ieee.docx`](SRS_template-ieee.docx) — rebuild them with the
 *docs: rebuild the IEEE Word reports* task instead of typing into the `.docx`, or the next run
-overwrites it. The cover and revision history are no longer editable fields: they are read from the
-Document control table in [SRS.md](SRS.md), so the five registered names, roll numbers and the
-institution are updated once, in Markdown.
+overwrites it. The cover, the revision history and the running header on every page are no longer
+editable fields: they are read from the Document control table in [SRS.md](SRS.md), so the five
+registered names, roll numbers and the institution are updated once, in Markdown. Until 2026-11-11
+the header was the exception — the generator filled the cover but left the template's own
+`<Project>` token in `word/header1.xml` and `word/header2.xml`, so all 70 pages printed
+"Software Requirements Specification for <Project>"; `check-docx-delivery.py` did not catch it
+because its placeholder scan read only `document.xml`. Both parts are now filled and scanned.
+Measured on 2026-11-11 inside the `.docx` packages: the source of the 38-page copy the owner keeps
+in Downloads (`IEEE-SRS-Phase1--Fixed.docx`) carries 73,643 characters of text, 32 tables / 323 rows
+and 24 figures occupying 83.5 in of the 9.00 in text column; the current Phase 1 file carries
+111,033 characters, 39 tables / 438 rows and 35 figures occupying 174.3 in. The arithmetic follows
+the two files: the extra figure column is 90.8 in, about 10 pages at the template's 9.00 in, and the
+extra 37,390 characters are about 15 more at the old build's own density (2,566 per page); the rest
+is slack, because a figure cannot split across a page break and 115 more table rows have to fit —
+the count of pages under 600 characters rises from 9 to 20 between the two PDFs. The fifth member
+accounts for one row in two tables and nothing else.
 
 That task ends with [`tools/check-docx-delivery.py`](../tools/check-docx-delivery.py), which fails
 the build on the three defects that made the last PDF unreadable: the IEEE template's `Normal` style

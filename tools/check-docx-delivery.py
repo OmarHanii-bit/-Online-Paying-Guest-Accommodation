@@ -161,7 +161,13 @@ def checks(path):
            if weak else "worst %.0f dpi, floor %d" % (worst, MIN_DPI))
 
     text = re.sub(r"<[^>]+>", "", doc)
-    left = [p for p in PLACEHOLDERS if p in text]
+    # Placeholders hide in the running header too, and that part prints on every page.
+    running = "".join(
+        re.sub(r"<[^>]+>", "", z.read(n).decode("utf-8", "ignore"))
+        for n in z.namelist()
+        if re.match(r"word/(header|footer)\d*\.xml$", n)
+    )
+    left = [p for p in PLACEHOLDERS if p in text or p in running]
     yield ("no-placeholders", "PASS" if not left else "FAIL",
            "clean" if not left else "still in the document: %s" % left)
 
