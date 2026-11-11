@@ -19,6 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCX = [ROOT / "docs" / "IEEE-SRS-Phase1.docx", ROOT / "docs" / "IEEE-SRS-Phase2.docx"]
+ALBUM = ROOT / "docs" / "IEEE-Diagrams-Album.docx"
+if ALBUM.exists():
+    DOCX.append(ALBUM)
 PNG_DIR = ROOT / "docs" / "diagrams" / "png"
 
 EMU = 914400.0
@@ -119,8 +122,16 @@ def checks(path):
     referenced = set(re.findall(r'Target="media/([^"]+)"', rels))
     max_w, max_h = content_box(doc)
 
-    yield ("figures-present", "PASS" if len(extents) == n_png else "FAIL",
-           "%d of %d diagrams embedded" % (len(extents), n_png))
+    plain = re.sub(r"<[^>]+>", " ", doc)
+    plates = len(re.findall(r"diagram album, plate \d+", plain))
+    if len(extents) == n_png:
+        verdict, detail = "PASS", "%d of %d diagrams embedded" % (len(extents), n_png)
+    elif not extents and plates == n_png:
+        verdict, detail = "PASS", "%d plates cited; the drawings are in the album" % plates
+    else:
+        verdict, detail = "FAIL", "%d embedded, %d plate citations, %d diagrams in the set" % (
+            len(extents), plates, n_png)
+    yield ("figures-present", verdict, detail)
     yield ("media-all-used", "PASS" if media == referenced else "FAIL",
            "%d image parts, %d referenced from the document" % (len(media), len(referenced)))
 
@@ -172,8 +183,9 @@ def checks(path):
            "clean" if not left else "still in the document: %s" % left)
 
     captions = len(re.findall(r"Figure \d+ —", text))
-    yield ("captions-match-figures", "PASS" if captions == len(extents) else "FAIL",
-           "%d captions against %d figures" % (captions, len(extents)))
+    want = len(extents) or plates
+    yield ("captions-match-figures", "PASS" if captions == want else "FAIL",
+           "%d captions against %d figures" % (captions, want))
 
     if "--verbose" in sys.argv:
         for part, pw, width_in, d in sorted(dpi_rows, key=lambda r: r[3]):

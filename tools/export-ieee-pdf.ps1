@@ -36,9 +36,12 @@ try {
     $package.Dispose()
 }
 $figureCount = [regex]::Matches($documentXml, '<wp:inline\b').Count
-if ($figureCount -ne 35) {
-    throw 'Expected exactly 35 inline diagrams in the Word document. No PDF was exported.'
+# Two legal builds: every diagram inline, or none inline with all 35 cited as album plates.
+$plateCount = [regex]::Matches($documentXml, 'diagram album, plate \d+').Count
+if ($figureCount -ne 35 -and -not ($figureCount -eq 0 -and $plateCount -eq 35)) {
+    throw "Expected either 35 inline diagrams or 35 album-plate citations. Found $figureCount inline, $plateCount plates. No PDF was exported."
 }
+$delivery = if ($figureCount) { "$figureCount inline diagrams" } else { "$plateCount album plates cited" }
 
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false
@@ -66,4 +69,4 @@ try {
 
 $size = (Get-Item $pdfPath).Length
 $sizeKb = [math]::Round($size / 1024, 1)
-Write-Host ('wrote {0} ({1} KB; {2} diagrams in source)' -f $pdfPath, $sizeKb, $figureCount)
+Write-Host ('wrote {0} ({1} KB; {2} in source)' -f $pdfPath, $sizeKb, $delivery)

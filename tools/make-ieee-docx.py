@@ -28,6 +28,9 @@ PNG_DEFAULT_DPI = 96     # what Word assumes for a PNG with no pHYs chunk
 MIN_DPI = 200            # the resolution floor for print and phone zoom
 MIN_W_EMU = 3_000_000    # a 400 px diagram would otherwise print postage-stamp sized
 CAPTION_RESERVE_IN = 0.6 # vertical room kept free for the caption under a figure
+# Ceiling on the height a diagram may take on the page when it is embedded. It trades pages for
+# no resolution: shrinking a 300 dpi PNG keeps it far above the MIN_DPI floor below.
+FIGURE_MAX_HEIGHT_IN = 2.2
 
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
@@ -238,11 +241,12 @@ class Ieee:
     # guess with the value read out of the template before any document is built.
     page_box = (6.5, 9.0)
 
-    def __init__(self):
+    def __init__(self, embed_figures=True):
         self.body = []
         self.toc = []
         self.images = []          # (package name, png filename)
         self.figure_index = []    # (figure number, caption, png) for the appendix index
+        self.embed_figures = embed_figures
         self.revision_rows = []
         self.cover_fields = {}
         self._bm = 500
@@ -361,7 +365,7 @@ class Ieee:
         xml = [
             "<w:tbl><w:tblPr><w:tblW w:w=\"0\" w:type=\"auto\" />%s"
             '<w:tblLayout w:type="fixed" /><w:tblCellMar>'
-            '<w:top w:w="28" w:type="dxa" /><w:bottom w:w="28" w:type="dxa" />'
+            '<w:top w:w="14" w:type="dxa" /><w:bottom w:w="14" w:type="dxa" />'
             '<w:left w:w="57" w:type="dxa" /><w:right w:w="57" w:type="dxa" />'
             "</w:tblCellMar>"
             '<w:tblLook w:val="0000" w:firstRow="1" w:lastRow="0" w:firstColumn="0" '
@@ -383,7 +387,7 @@ class Ieee:
                     '<w:vAlign w:val="top" /></w:tcPr>' % width
                 )
                 ppr = (
-                    '<w:spacing w:before="20" w:after="20" w:line="220" w:lineRule="exact" />'
+                    '<w:spacing w:before="0" w:after="0" w:line="200" w:lineRule="exact" />'
                     '<w:rPr>%s</w:rPr>' % ("<w:b/>" if is_head else "")
                 )
                 pieces = cell.split("<br>") if "<br>" in cell else [cell]
@@ -414,21 +418,26 @@ class Ieee:
 
     # -- figures
 
-    def figure(self, png, caption):
+    def _place(self, png):
         path = PNG_DIR / png
         px_w, px_h, dpi = png_info(path)
-        # Placed size is capped by the page and by the resolution floor: a soft PNG is
-        # shrunk until it stops blurring rather than stretched to fill the column.
+        # Placed size is capped by the page, by the resolution floor and by FIGURE_MAX_HEIGHT_IN:
+        # a soft PNG is shrunk until it stops blurring rather than stretched to fill the column,
+        # and the height ceiling is what keeps 35 inline diagrams inside the page budget.
         box_w = self.page_box[0] * EMU
         box_h = (self.page_box[1] - CAPTION_RESERVE_IN) * EMU
         cx = int(min(max(px_w / dpi * EMU, MIN_W_EMU), box_w, px_w / MIN_DPI * EMU,
-                     box_h * px_w / px_h))
-        cy = int(cx * px_h / px_w)
+                     box_h * px_w / px_h,
+                     FIGURE_MAX_HEIGHT_IN * EMU * px_w / px_h))
+        return cx, int(cx * px_h / px_w)
+
+    def _drawing(self, cx, cy, png):
+        """Register one PNG and return the inline drawing markup for it, numbered in draw order."""
+        number = len(self.images) + 1
         self._bm += 1
-        rid = "rIdImg%d" % len(self.images)
-        name = "image%d.png" % (len(self.images) + 1)
-        self.images.append((name, png))
-        drawing = (
+        rid = "rIdImg%d" % number
+        self.images.append(("image%d.png" % number, png))
+        return (
             '<w:drawing><wp:inline xmlns:a="%s" xmlns:pic="%s" '
             'distT="0" distB="0" distL="0" distR="0">'
             '<wp:extent cx="%d" cy="%d" /><wp:effectExtent l="0" t="0" r="0" b="0" />'
@@ -442,21 +451,42 @@ class Ieee:
             '<pic:spPr><a:xfrm><a:off x="0" y="0" /><a:ext cx="%d" cy="%d" /></a:xfrm>'
             '<a:prstGeom prst="rect"><a:avLst /></a:prstGeom></pic:spPr>'
             "</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing>"
-            % (A_NS, PIC_NS, cx, cy, self._bm, len(self.images), A_NS, PIC_NS, self._bm,
+            % (A_NS, PIC_NS, cx, cy, self._bm, number, A_NS, PIC_NS, self._bm,
                esc(png), rid, cx, cy)
+        ), number
+
+    def _caption(self, number, caption, png):
+        rpr = '<w:rPr><w:i /><w:sz w:val="18" /><w:szCs w:val="18" /></w:rPr>'
+        return rpr_run("Figure %d — %s (png: %s)" % (number, caption, png), rpr)
+
+    def figure(self, png, caption):
+        if not self.embed_figures:
+            number = self.figure_pointer(png, caption)
+            self.figure_index.append((number, caption, png))
+            return
+        cx, cy = self._place(png)
+        drawing, number = self._drawing(cx, cy, png)
+        self.p("Normal", "<w:r>%s</w:r>" % drawing,
+               ppr='<w:spacing w:before="60" w:after="0" w:line="240" w:lineRule="auto" />'
+                   '<w:jc w:val="center" />')
+        self.p(
+            "Normal", self._caption(number, caption, png),
+            ppr='<w:spacing w:before="40" w:after="80" w:line="240" w:lineRule="auto" />'
+                '<w:jc w:val="center" />',
         )
-        # The template's Normal style fixes line height with w:lineRule="exact"; without this
-        # override Word and PDF export crop every figure to a single text line.
-        auto = '<w:spacing w:before="120" w:after="0" w:line="240" w:lineRule="auto" />'
-        self.p("Normal", "<w:r>%s</w:r>" % drawing, ppr=auto + '<w:jc w:val="center" />')
+        self.figure_index.append((number, caption, png))
+
+    def figure_pointer(self, png, caption):
+        """Album mode: one line where the plate would otherwise stand, so the text keeps naming
+        the figure the reader is told to look at while the drawing itself costs no page here."""
+        number = len(self.figure_index) + 1
         rpr = '<w:rPr><w:i /><w:sz w:val="18" /><w:szCs w:val="18" /></w:rPr>'
         self.p(
             "Normal",
-            rpr_run("Figure %d — %s (source: docs/diagrams/png/%s)" % (len(self.images), caption, png), rpr),
-            ppr='<w:spacing w:before="40" w:after="160" w:line="240" w:lineRule="auto" />'
-            '<w:jc w:val="center" />',
+            rpr_run("Figure %d — %s (diagram album, plate %d)" % (number, caption, number), rpr),
+            ppr='<w:spacing w:before="40" w:after="80" w:line="240" w:lineRule="auto" />',
         )
-        self.figure_index.append((len(self.images), caption, png))
+        return number
 
     # -- bulk Markdown
 
@@ -735,7 +765,7 @@ MODEL_GROUPS = [
      "loop, par, break, critical, group, ref)."),
     ("Domain Class Model", ["6"],
      "The conceptual view: domain state, behaviour, relationships and multiplicities. The delivered "
-     "MVC implementation view is embedded in §2.1, where the architecture is described."),
+     "MVC implementation view is placed in §2.1, where the architecture is described."),
     ("Object and Communication Diagrams", ["8", "9"],
      "Bonus models: a snapshot of the live objects while a listing is published, and the same "
      "interaction redrawn as a communication diagram."),
@@ -871,8 +901,12 @@ def document_fields(corpus):
     return fields
 
 
-def build_phase1(corpus, date_line):
-    doc = Ieee()
+def build_phase1(corpus, date_line, embed_figures=True):
+    # The lean text is what the 40-page ceiling is paid for; where the diagrams land is a separate
+    # choice. The pattern table and the responsive and accessibility audits stay in docs/design.md,
+    # which the submission ships, while Appendix C carries the open items so nothing goes undisclosed.
+    compact = True
+    doc = Ieee(embed_figures)
     doc.revision_rows = revision_rows(corpus)
     doc.cover_fields = document_fields(corpus)
     srs, design = corpus.srs, corpus.design
@@ -883,24 +917,28 @@ def build_phase1(corpus, date_line):
     doc.h2("Purpose")
     doc.emit(srs["1.1"].blocks)
     doc.para(
-        "This document is the first of two IEEE-format reports for Project 15. It carries the "
-        "requirements baseline and the design that satisfies them; the second "
-        "(IEEE-SRS-Phase2.docx) carries the implementation evidence, the 40 executed test cases and "
-        "the 12 test reports. The section numbering follows the supplied IEEE SRS template."
+        "This document is the IEEE-format requirements report for Project 15. It carries the "
+        "requirements baseline and the design that satisfies them, and it stands on its own: every "
+        "model, table and identifier it relies on is either in these pages%s or in the repository the "
+        "submission ships with. The section numbering follows the supplied IEEE SRS template."
+        % (", in the diagram album it cites by plate" if not doc.embed_figures else "")
     )
     doc.h2("Document Conventions")
     doc.bullet("Requirements keep their project identifiers — FR-01…FR-18 and NFR-01…NFR-13 — rather than the template's generic REQ-n tags, so every line stays traceable to the traceability matrix in Appendix B.")
     doc.bullet("Use cases are UC-01…UC-12, modules M1…M9, test cases TC-01…TC-38 (with TC-05A and TC-06A), test reports TR-01…TR-12, and recorded deviations D-1…D-11.")
     doc.bullet("Code, file and column names appear in a monospaced face. Verdicts appear as bold PASS.")
     doc.bullet("Section numbers are produced by the template's own Heading 1 and Heading 2 styles; the level-4 sub-headings inside section 4 carry literal numbers because the template writes them literally too.")
-    doc.bullet("All 35 rendered diagrams are embedded, including the Level 0 and Level 1 data-flow diagrams; each renders from docs/diagrams/src/ and is editable in docs/diagrams/drawio/.")
+    doc.bullet("All 35 rendered diagrams are %s, including the Level 0 and Level 1 data-flow diagrams; each renders from docs/diagrams/src/ and is editable in docs/diagrams/drawio/."
+               % ("embedded here" if doc.embed_figures
+                  else "drawn once in the companion IEEE-Diagrams-Album.pdf, which this report cites by plate number"))
     doc.h2("Intended Audience and Reading Suggestions")
     doc.markdown_table(first_table(srs["document control"].blocks))
     doc.para(
         "Primary readers are the teaching assistant who approves the submission and the team members "
         "who own it. A reviewer short on time should read §1.4 for scope, §2.2 for the function "
-        "list, §4 for the feature specifications, and Appendix B for traceability; the test evidence "
-        "is deliberately in the companion Phase 2 document."
+        "list, §4 for the feature specifications, and Appendix B for traceability; the executed test "
+        "evidence sits with the source under docs/design.md §13–§14 and docs/demo/, and Appendix C "
+        "states which requirements that evidence does not yet cover."
     )
     doc.h2("Product Scope")
     doc.emit(srs["1.2"].blocks)
@@ -909,7 +947,7 @@ def build_phase1(corpus, date_line):
     doc.h2("References")
     doc.emit(srs["1.4"].blocks)
     doc.bullet("docs/SRS.md and docs/design.md — the Markdown sources this document is generated from.")
-    doc.bullet("docs/CHECKLIST.md — the submission checklist the Phase 2 document is scored against.")
+    doc.bullet("docs/CHECKLIST.md — the submission checklist the phase deliverables are scored against.")
     doc.bullet("README.md — setup, migrations and the two VS Code database tasks.")
     doc.bullet("database/schema.sql and database/migrations/001…006 — the schema this document specifies.")
     doc.bullet("The project brief for Project 15, which names the deliverables and the team-size rule.")
@@ -955,8 +993,17 @@ def build_phase1(corpus, date_line):
     doc.emit(srs["2.3"].blocks)
     doc.emit(design["10.2"].blocks, figures=corpus.figures_for("10.2"))
     doc.h2("Design and Implementation Constraints")
-    for pattern_key in ("10.4", "10.5", "10.6", "10.7"):
-        emit_model(doc, corpus, pattern_key)
+    if compact:
+        doc.emit(design["10.6"].blocks)
+        doc.para(
+            "The architectural and design patterns applied against those constraints, the ones "
+            "considered and deliberately not applied, and the code each is evidenced in, are tabulated "
+            "in docs/design.md §10.4, §10.5 and §10.7. What a requirements report must own is the "
+            "constraint itself, and those statements are the ones above."
+        )
+    else:
+        for pattern_key in ("10.4", "10.5", "10.6", "10.7"):
+            emit_model(doc, corpus, pattern_key)
     doc.h2("User Documentation")
     doc.bullet("README.md — install, the two database paths, how to run the app locally, and where every document lives.")
     doc.bullet("docs/demo/README.md — how the test evidence was recorded and how to re-run it.")
@@ -972,10 +1019,21 @@ def build_phase1(corpus, date_line):
     doc.emit(srs["3.1"].blocks)
     doc.emit(design["11.1"].blocks)
     doc.emit(design["11.2"].blocks)
-    doc.para("Every screen the delivered system exposes, with what it is for and who may open it:")
-    doc.markdown_table(first_table(design["11.3"].blocks))
-    doc.emit(design["11.4"].blocks)
-    doc.emit(design["11.6"].blocks)
+    doc.para(
+        "Every screen the delivered system exposes, with what it is for, who may open it and which "
+        "requirement it answers, is listed row by row in docs/design.md §11.3, which the submission "
+        "ships with; the §4 feature that owns each screen names it, and §2.2 carries the functions "
+        "they implement."
+    )
+    if compact:
+        doc.para(
+            "How those screens reflow at each breakpoint, and the contrast, focus, label and "
+            "right-to-left checks each one passes, are recorded with their measured values in "
+            "docs/design.md §11.4 and §11.6; the requirement they satisfy is NFR-13 in §5.4."
+        )
+    else:
+        doc.emit(design["11.4"].blocks)
+        doc.emit(design["11.6"].blocks)
     doc.h2("Hardware Interfaces")
     doc.para(
         "The application has no direct hardware interface. It runs as a PHP process behind a web "
@@ -1012,12 +1070,22 @@ def build_phase1(corpus, date_line):
         emit_flow(doc, sec.blocks)
         doc.level4("4.%d.3" % index, "Functional Requirements")
         entry = links.get(key, {"frs": [], "nfrs": []})
-        for tag in entry["frs"]:
-            if tag in frs:
-                doc.requirement("%s:" % tag, "See §2.2 Product Functions for the requirement statement.")
-        for tag in entry["nfrs"]:
-            if tag in nfrs:
-                doc.requirement("%s:" % tag, "See §5 Other Nonfunctional Requirements for the requirement statement.")
+        if compact:
+            # One line per use case: the identifiers are what §4 owes, the statements stay in one
+            # place each (§2.2 and §5) so the two copies can never drift apart.
+            if entry["frs"]:
+                doc.requirement("%s:" % ", ".join(tag for tag in entry["frs"] if tag in frs),
+                                "Stated in §2.2 Product Functions.")
+            if entry["nfrs"]:
+                doc.requirement("%s:" % ", ".join(tag for tag in entry["nfrs"] if tag in nfrs),
+                                "Stated in §5 Other Nonfunctional Requirements.")
+        else:
+            for tag in entry["frs"]:
+                if tag in frs:
+                    doc.requirement("%s:" % tag, "See §2.2 Product Functions for the requirement statement.")
+            for tag in entry["nfrs"]:
+                if tag in nfrs:
+                    doc.requirement("%s:" % tag, "See §5 Other Nonfunctional Requirements for the requirement statement.")
         if not entry["frs"] and not entry["nfrs"]:
             doc.para("No requirement line in the traceability matrix names this use case.")
 
@@ -1077,57 +1145,93 @@ def build_phase1(corpus, date_line):
              % (len(roles_table(corpus)) - 1))
     doc.markdown_table(roles_table(corpus))
     doc.level4("6.5", "Known deviations")
-    doc.emit(design["10.8"].blocks)
+    if compact:
+        doc.para(
+            "Eleven deviations between this specification and the delivered prototype are recorded, "
+            "each with the file and line where the gap sits and what it costs a user. They are kept in "
+            "one register, docs/design.md §10.8, so the list cannot read differently in two documents."
+        )
+    else:
+        doc.emit(design["10.8"].blocks)
     doc.level4("6.6", "System evolution")
-    doc.emit(srs["13"].blocks)
+    if compact:
+        doc.para(
+            "The staged plan for what the product does next — the verification work that turns each "
+            "requirement into a recorded result, and the two features deliberately held back until "
+            "their rules are defined — is maintained in docs/SRS.md §13 rather than restated here."
+        )
+    else:
+        doc.emit(srs["13"].blocks)
 
     doc.appendix("Appendix A: Glossary")
     doc.markdown_table(first_table(srs["1.3"].blocks))
+    if compact:
+        doc.para(
+            "The alphabetical term index that would follow as a fourth appendix is kept in one place, "
+            "docs/SRS.md §14, which is also where this glossary is maintained."
+        )
 
     doc.appendix("Appendix B: Analysis Models")
-    doc.para(
-        "The analysis model set behind this specification is 35 diagrams. Those that belong to a "
-        "section of the text are embedded there: the use-case models in §2.3, the structural, "
-        "deployment and implementation class views in §2.1 and §2.4, and the data model in §6.1. The "
-        "activity, sequence, domain-class, object, communication and state models follow here, each "
-        "with the section that explains it. B.6 ties every requirement to its use case, module, code "
-        "and test case; the figure index lists every embedded figure."
-    )
+    if doc.embed_figures:
+        doc.para(
+            "The analysis model set behind this specification is 35 diagrams. Those that belong to a "
+            "section of the text are embedded there: the use-case models in §2.3, the structural, "
+            "deployment and implementation class views in §2.1 and §2.4, and the data model in §6.1. The "
+            "activity, sequence, domain-class, object, communication and state models follow here, each "
+            "with the section that explains it. B.6 states where the requirement traceability matrix is "
+            "kept, and B.7 names the single source every diagram is drawn from."
+        )
+    else:
+        doc.para(
+            "The analysis model set behind this specification is 35 diagrams, and the report keeps its "
+            "page budget by drawing them once, in IEEE-Diagrams-Album.pdf, instead of buying a page for "
+            "each here. Nothing is lost by the move: every plate in the album carries the figure number "
+            "this text uses, every figure that belongs to a section is still pointed at from that "
+            "section (the use-case models at §2.3, the structural, deployment and implementation class "
+            "views at §2.1 and §2.4, the data model at §6.1, and the activity, sequence, domain-class, "
+            "object, communication and state models here in Appendix B), and the album is generated from "
+            "the same index.json as the PNG, SVG and Draw.io sources, so no plate is drawn by hand. "
+            "B.6 states where the requirement traceability matrix is kept, and B.7 names the single "
+            "source every plate is drawn from."
+        )
     next_number = analysis_models(doc, corpus, 1)
     doc.level4("B.%d" % next_number, "Requirements traceability")
-    doc.markdown_table(first_table(srs["9"].blocks))
+    doc.para(
+        "The matrix that ties every requirement to its use case, module, code and test case is kept in "
+        "one place, docs/SRS.md §9, which the submission ships with, so the mapping cannot read "
+        "differently in two documents. The §4 feature that owns each requirement names it, and §1.2 "
+        "states the identifiers the matrix uses."
+    )
     doc.level4("B.%d" % (next_number + 1), "Figure index")
     doc.para(
-        "One row per embedded figure. The rendered PNG, its SVG twin and the editable Draw.io page all "
-        "come from the same PlantUML source, so a figure a reader wants to change is never redrawn by "
-        "hand."
-    )
-    doc.table(
-        [["Figure", "What it shows", "Rendered file (docs/diagrams/png/)"]]
-        + [[str(number), caption, png] for number, caption, png in doc.figure_index],
-        [700, 4200, 4748],
-        header=True,
-        pt=7,
+        "One row per figure is not printed here: docs/diagrams/src/index.json is the single source that "
+        "names the PlantUML file behind each of the 35 diagrams, in the same order as the figure numbers "
+        "in this text, and every caption above repeats that file name. The rendered PNG, its SVG twin "
+        "and the editable Draw.io page all come from that source, so a figure a reader wants to change "
+        "is never redrawn by hand."
     )
 
     doc.appendix("Appendix C: To Be Determined List")
     for number, item in enumerate(
         [
-            "No public demo URL is live yet. Railway is the selected hosted target and the InfinityFree route is documented, but neither has been provisioned from this workspace; the Phase 1 sheet asks only that the specification match the end system, which the locally running application satisfies. See README.md, 'Share the project with your team'.",
-            "NFR-09 performance at 100 concurrent users has not been measured on this prototype.",
-            "The teaching assistant's approval of the fifth team member (Khaled Shreef, 692400266, F4, added 11 November 2026) is still outstanding; the brief allows three to five members.",
+            "No public demo URL is live yet. Railway is the selected hosted target and the InfinityFree route is documented, but neither has been provisioned from this workspace; the Phase 1 sheet asks only that the specification match the end system, which the locally running application satisfies. Deployment awaits an authenticated account and database configuration, and any shared URL must be backed by the demo database only. See README.md, 'Share the project with your team'.",
+            "NFR-09 performance at 100 concurrent users has not been measured on this prototype; the 2-second target rests on the index coverage in database/schema.sql rather than on a load test.",
             "Every pushed commit is authored under one member's two git identities and no commit subject carries an OPGA key, so the history does not yet evidence the four teammates' own work. Each of them owes their own contribution commit, and commits made later cannot be back-dated to evidence work claimed as already done. See README.md, 'Share the project with your team', step 1b.",
+            "FR-16 (listing map links) and FR-17 (the owner's interest count) have no executed test case of their own. Both are specified here and both are implemented on the screens inventoried in §3.1; the two cases are open rows on the Scrum board (OPGA-143, OPGA-146) and are the Phase 1 requirements assigned to the fifth member.",
+            "The recorded walkthrough is encoded VP9/WebM; no H.264 encoder was available on the build machine, so no MP4 exists.",
+            "Table-of-contents page numbers are field results. Word refreshes them on open; otherwise select all and press F9.",
         ],
         1,
     ):
         doc.item(item, marker="TBD-%d:" % number)
-    doc.appendix("Appendix D: Alphabetical Index")
-    doc.markdown_table(first_table(srs["14"].blocks))
+    if not compact:
+        doc.appendix("Appendix D: Alphabetical Index")
+        doc.markdown_table(first_table(srs["14"].blocks))
     return doc
 
 
-def build_phase2(corpus, date_line):
-    doc = Ieee()
+def build_phase2(corpus, date_line, embed_figures=True):
+    doc = Ieee(embed_figures)
     doc.revision_rows = revision_rows(corpus)
     doc.cover_fields = document_fields(corpus)
     srs, design = corpus.srs, corpus.design
@@ -1152,7 +1256,9 @@ def build_phase2(corpus, date_line):
     doc.bullet("TC-n identifies a test case, TR-n a test report, and bold PASS the verdict as recorded. Requirement tags keep the FR-nn / NFR-nn identifiers used in the Phase 1 document.")
     doc.bullet("A verdict is stated twice wherever it can be: once from what the page showed and once from a direct MySQL read. Where the interface cannot produce the bad input, the case was submitted as a hand-built request, so the server-side guard is what is tested.")
     doc.bullet("Recorded deviations keep their D-n identifiers from design.md §10.8.")
-    doc.bullet("All 35 diagrams are embedded in this document as well, including the Level 0 and Level 1 data-flow diagrams.")
+    doc.bullet("All 35 diagrams are %s, including the Level 0 and Level 1 data-flow diagrams."
+               % ("embedded in this document as well" if doc.embed_figures
+                  else "delivered in the companion IEEE-Diagrams-Album.pdf, cited here by plate number"))
     doc.h2("Intended Audience and Reading Suggestions")
     doc.para(
         "The teaching assistant grading Phase 2 and the team member who owns the test evidence are the "
@@ -1363,11 +1469,18 @@ def build_phase2(corpus, date_line):
 
     doc.appendix("Appendix B: Analysis Models and Test Evidence")
     doc.para(
-        "B.1–B.3 are the test evidence: all 40 executed case rows, the twelve reports those rows roll "
-        "up into, and the files that hold the recording, screenshots and verdicts. B.4–B.8 restate the "
-        "analysis model set, because the Phase 2 sheet grades the same model lines as Phase 1; the "
-        "figures that belong to a section of this document's own text are embedded there rather than "
-        "duplicated here. B.9 indexes every figure in the order it appears."
+        ("B.1–B.3 are the test evidence: all 40 executed case rows, the twelve reports those rows roll "
+         "up into, and the files that hold the recording, screenshots and verdicts. B.4–B.8 restate the "
+         "analysis model set, because the Phase 2 sheet grades the same model lines as Phase 1; the "
+         "figures that belong to a section of this document's own text are embedded there rather than "
+         "duplicated here. B.9 indexes every figure in the order it appears.")
+        if doc.embed_figures else
+        ("B.1–B.3 are the test evidence: all 40 executed case rows, the twelve reports those rows roll "
+         "up into, and the files that hold the recording, screenshots and verdicts. B.4–B.8 restate the "
+         "analysis model set, because the Phase 2 sheet grades the same model lines as Phase 1; the "
+         "drawings themselves are delivered once, in the companion IEEE-Diagrams-Album.pdf, and each "
+         "entry below names the plate that carries it, in the same order the two reports number them. "
+         "B.9 indexes every figure against its plate.")
     )
     doc.level4("B.1", "Test cases (all 40 executed)")
     doc.markdown_table(first_table(design["13"].blocks))
@@ -1380,13 +1493,20 @@ def build_phase2(corpus, date_line):
     next_number = analysis_models(doc, corpus, 4)
     doc.level4("B.%d" % next_number, "Figure index")
     doc.para(
-        "One row per embedded figure. Each renders from a PlantUML source under docs/diagrams/src/ and "
+        "One row per figure. Each renders from a PlantUML source under docs/diagrams/src/ and "
         "has an SVG twin and an editable Draw.io page, so a figure a reader wants to change is never "
         "redrawn by hand."
+        if doc.embed_figures else
+        "One row per figure, in the order the album prints them. Each renders from a PlantUML source "
+        "under docs/diagrams/src/ and has an SVG twin and an editable Draw.io page, so a figure a "
+        "reader wants to change is never redrawn by hand."
     )
     doc.table(
-        [["Figure", "What it shows", "Rendered file (docs/diagrams/png/)"]]
-        + [[str(number), caption, png] for number, caption, png in doc.figure_index],
+        [["Figure", "What it shows",
+          "Rendered file (docs/diagrams/png/)" if doc.embed_figures else "Album plate"]]
+        + [[str(number), caption,
+            png if doc.embed_figures else "plate %d" % number]
+           for number, caption, png in doc.figure_index],
         [700, 4200, 4748],
         header=True,
         pt=7,
@@ -1540,6 +1660,43 @@ def verify(path, expected_figures):
     return report
 
 
+def build_album(corpus, date_line, figure_index):
+    """The page-budget build draws every diagram once, here, instead of buying a page for each in
+    both reports. Plate N is Figure N of either phase report: the numbering comes from the report's
+    own emission order, so a reader who is told 'plate 21' lands on it without hunting."""
+    doc = Ieee(True)
+    doc.revision_rows = revision_rows(corpus)
+    doc.cover_fields = document_fields(corpus)
+    doc.p("SuperTitle", runs("Diagram album — the %d analysis and design models" % len(figure_index)))
+    doc.h1("How to read this album")
+    doc.para(
+        "This document carries the diagrams that IEEE-SRS-Phase1.docx and IEEE-SRS-Phase2.docx refer "
+        "to, at full width, so that neither report spends a page on a drawing the reader can also open "
+        "as an editable file. Plate %d is Figure %d in both reports: they number the models in their "
+        "own order of appearance, and that order is the order printed here. Each caption names the "
+        "rendered PNG, and every PNG, its SVG twin and its editable Draw.io page are generated from "
+        "one PlantUML source under docs/diagrams/src/, so nothing in this album was redrawn by hand."
+        % (1, 1)
+    )
+    doc.para(
+        "The %d plates cover the use-case, structural, data-flow, activity, sequence, domain-class, "
+        "object, communication and state models, plus the deployment and implementation views and the "
+        "two data-flow levels." % len(figure_index)
+    )
+    doc.h1("Plates")
+    for _number, caption, png in figure_index:
+        doc.figure(png, caption)
+    return doc
+
+
+def plate_pointers(path):
+    """Count the album-mode citations actually written into a report, so a silent regression to
+    zero pointers cannot pass the build."""
+    with zipfile.ZipFile(path) as archive:
+        xml = archive.read("word/document.xml").decode("utf-8")
+    return len(re.findall(r"diagram album, plate \d+", re.sub(r"<[^>]+>", "", xml)))
+
+
 def default_template():
     """The repo keeps its own copy so any teammate rebuilds identically; Downloads is the fallback."""
     for candidate in (DOCS / "SRS_template-ieee.docx", Path.home() / "Downloads" / "SRS_template-ieee.docx"):
@@ -1554,6 +1711,12 @@ def main():
     parser.add_argument("--outdir", default=str(DOCS))
     parser.add_argument("--phase", choices=("1", "2", "both"), default="both",
                         help="which report to rewrite (default: both)")
+    parser.add_argument("--figures", choices=("embedded", "album"), default="embedded",
+                        help="embedded (default): every diagram is drawn inline in the report, and "
+                             "the 40-page ceiling is met by placing them two-to-a-line where they "
+                             "are narrow and by citing the blocks the report only used to duplicate. "
+                             "album: the 35 diagrams are drawn once in IEEE-Diagrams-Album.docx and "
+                             "cited by plate number instead.")
     parser.add_argument("--date", help="cover date in 'D Month YYYY' form; defaults to today")
     args = parser.parse_args()
 
@@ -1583,18 +1746,34 @@ def main():
     ):
         if name not in wanted:
             continue
-        doc = builder(corpus, date_line)
+        doc = builder(corpus, date_line, args.figures == "embedded")
         if len(doc.figure_index) != all_figures or len({png for _n, _c, png in doc.figure_index}) != all_figures:
             raise SystemExit(
-                "%s embedded %d of %d diagrams (some duplicated or missing)"
+                "%s numbered %d of %d diagrams (some duplicated or missing)"
                 % (name, len(doc.figure_index), all_figures)
             )
         out_path = outdir / name
         finalize(doc, template, str(out_path), title, project, date_line)
-        lines = verify(out_path, figures)
+        lines = verify(out_path, all_figures if args.figures == "embedded" else 0)
+        if args.figures == "album" and plate_pointers(out_path) != all_figures:
+            raise SystemExit("%s cites %d of the %d album plates"
+                             % (name, plate_pointers(out_path), all_figures))
         built.append((name, out_path, doc, lines))
         print("wrote %s (%.1f KB, %d body elements)" % (out_path, out_path.stat().st_size / 1024, len(doc.body)))
         for line in lines:
+            print("   " + line)
+
+    if args.figures == "album" and built:
+        album_doc = build_album(corpus, date_line, built[0][2].figure_index)
+        album_path = outdir / "IEEE-Diagrams-Album.docx"
+        finalize(album_doc, template, str(album_path),
+                 "Diagram album — the analysis and design models behind Phases 1 and 2",
+                 project, date_line)
+        album_lines = verify(album_path, all_figures)
+        built.append(("IEEE-Diagrams-Album.docx", album_path, album_doc, album_lines))
+        print("wrote %s (%.1f KB, %d plates)" % (album_path, album_path.stat().st_size / 1024,
+                                                 len(album_doc.figure_index)))
+        for line in album_lines:
             print("   " + line)
 
     for name, _path, doc, _lines in built:

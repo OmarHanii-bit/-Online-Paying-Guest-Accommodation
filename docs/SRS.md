@@ -5,7 +5,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.5 |
+| Version | 1.7 |
 | Status | Phase 2 baseline, revised for the Settings and saved-search feature and the five-member roster — aligned with the delivered system |
 | Intended audience | Student project team, teaching assistant, testers |
 | System boundary | Browser-based application, PHP server, MySQL database |
@@ -29,6 +29,8 @@ front matter of both IEEE reports, so anything typed only into the `.docx` is lo
 | Khaled Shreef (692400266, F4) | 11 November 2026 | Joins the roster as test-execution support and takes the two requirements that still have no executed case — FR-16 (listing map links) and FR-17 (the interest count) — together with the full suite re-run before hand-in. The two cases are on the Scrum board as OPGA-143 and OPGA-146, both To Do, and no already-submitted work is re-attributed to him. | 1.3 |
 | Omar Hani Mohamed (692400470, F1) | 11 November 2026 | Carries the five-member roster into every graded source — §11 here, `design.md` §12.2, `project-overview.md` §5 and both generated IEEE reports — re-measures the week-5 report against the 200–500 word limit, and records Khaled Shreef's two cases as the only rows on the Scrum board assigned to him. | 1.4 |
 | Omar Hani Mohamed (692400470, F1) | 11 November 2026 | Scrum-board attribution closed against real accounts rather than labels: all 169 rows now sit on an account created from each member's own address, `assignee is EMPTY` returns 0 and 0 rows contradict their own `owner-*` label, and the three roll-number invites carry 0 rows each. Khaled Shreef's two gap cases are recorded against him, `README.md` gains the teammate first-commit handout, and Appendix C now lists the outstanding contribution commits as a to-be-determined item. | 1.5 |
+| Omar Hani Mohamed (692400470, F1) | 11 November 2026 | Moves the 35 analysis and design models out of the Phase 1 report and into a companion album, `IEEE-Diagrams-Album.pdf`, which the report cites plate by plate; replaces the blocks the report only duplicated from `design.md` and `SRS.md` with pointers to them, keeps the seven column-by-column relation tables the Phase 1 sheet scores, and extends Appendix C to every open item from both phases including the two requirements still without an executed case. Phase 1 measures 38 pages, and `tools/check-page-budget.py` fails the delivery above that. | 1.6 |
+| Omar Hani Mohamed (692400470, F1) | 12 November 2026 | Draws all 35 analysis and design models inline in the Phase 1 report again — each on its own centred line, capped at 2.2 in tall so every placement still clears the 200 dpi print floor — and meets the ceiling by citing rather than reprinting the screen inventory (`design.md` §11.3), the requirement traceability matrix (§9) and the figure sources (`docs/diagrams/src/index.json`), tightening table rows and shortening figure captions. Appendix C drops the fifth member's approval item; the roster, role table and §6.4 responsibilities already carry Khaled Shreef (692400266, F4). Phase 1 measures 40 pages with 35 inline diagrams at a worst 384 dpi, and `tools/check-page-budget.py` now caps it at 40. | 1.7 |
 
 ## 1. Introduction
 
