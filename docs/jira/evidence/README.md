@@ -69,12 +69,14 @@ Two things `01-backlog.png` cannot show on its own, so its caption has to:
   available from the API (`GET /rest/agile/1.0/sprint/{id}/issue`) and from the Releases panel,
   which reports 8 and 55 work items for the two phases; quote those with the screenshot, not
   instead of it. The Summary widget's
-  **147** "Completed this week" is a third counting rule again — every issue in *Done*, sub-tasks and
-  7 Done epics included. [../README.md](../README.md) "Every number, in one place" reconciles all of
+  **"Completed this week"** is a third counting rule again — every issue in *Done*, sub-tasks and
+  Done epics included; the pixels show **147** and the board now holds **151**.
+  [../README.md](../README.md) "Every number, in one place" reconciles all of
   them; keep it next to these files when submitting.
 - **`03-phase-1-version.png` shows 0 % complete**, and the reason is arithmetic, not a stalled
   project: Phase 1's eight rows are all Tasks, Tasks carry no story points, and the panel computes
-  its percentage from points. Say "5 of 8 work items Done", never "0 %".
+  its percentage from points. Say "how many of the 8 work items are Done", never "0 %" — the pixels
+  show 5, and the board now reads **7 of 8** after OPGA-42 and OPGA-43 closed on 2026-11-11.
 
 Two separate crops, and they have different fixes. The `Estimate:` footer is lost **vertically**, at
 the bottom edge of a 466 × 570 CSS px viewport, so `fullPage: true` recovers it with no layout change.
@@ -90,16 +92,23 @@ all three are reachable.
   [../README.md](../README.md) *Sprint goals and sizes* for the three malformed `PUT` requests that
   activated Sprint 1 while leaving its goal untouched. The goals live in the docs and in the
   discussion; say so out loud rather than letting an empty header speak for itself.
-- **Who owns what.** Summary → *Team workload* reports roughly **59 % Unassigned / 41 % Omar Hani**,
-  and that is consistent with this site rather than a defect: only the implementation lead has an
-  account, so the other three owners ride as `owner-*` labels
-  ([../README.md](../README.md) *Assignees*). The `Assignee` column of the generated CSV is a **design
-  intent**, not a live measurement — quote it as intent, never as a count of the board. The exact
-  split could not be re-measured from here: `GET /rest/api/2/search` now answers "The requested API
-  has been removed", `/rest/gadget/1.0/countGadget` 404s, and `/rest/api/3/search/jql` pages with
-  `nextPageToken` but returns no `total`. What **is** verified live: `assignee is EMPTY` returns a row
-  immediately (`OPGA-152`), the backlog's assignee filter offers exactly two chips — Omar Hani and
-  Unassigned — and 16 of the 20 visible top-level rows render `Unassigned`.
+- **Who owns what — now shown, but not in these files.** As of 2026-11-11 all 169 rows carry a real
+  assignee: **Omar Hani 117 / Haneen Hany 23 / Mohamed Yehya 14 / Mohamed Ahmed Ali 13 / Khaled
+  Shreef 2 / 0 unassigned**, with **0** rows where the assignee contradicts that row's own `owner-*`
+  label — measured over `/rest/api/3/search/jql`, not read off a widget. Three of those five render
+  under the name they chose for their own profile (**Mohamed Ali**, **Muhamed yehya**, **Khaled
+  shreef**) and one still renders as its invite's roll number, `692400805` = Haneen Hany. That
+  roll-number account **is** her — same person, same 23 rows — so this is a rendering gap, not an
+  attribution gap: it closes the moment she accepts the invite and signs in, and until then the
+  label `owner-haneen-hany` is the filter that reaches those rows. None of the captures here show
+  any of it: `05` was copied out while Summary → *Team workload* still read roughly
+  **59 % Unassigned / 41 % Omar Hani**, because only the implementation lead had an account.
+  Say which state a capture is in, and recapture
+  `05` before this pack is submitted. See [../README.md](../README.md) *Assignees* for how the change
+  was made and for the caveats that came with it: three of the four invited teammates have since
+  accepted and now render by the name on their own profile, Haneen's invite account has not, and the
+  reassignment ran through the implementation lead's session, so the history reads "Omar Hani
+  reassigned" rather than evidencing the teammates' own actions.
 
 Deliberately **not** included: a Sprint 2 burndown chart. The sprint was never run, so its chart
 would be flat and would read as delivery evidence the team does not have.
@@ -112,9 +121,9 @@ checksum-verified against its source (`md5sum` matched on all five).
 
 | file | view | what it proves | what the caption has to say |
 |---|---|---|---|
-| `04-summary-key-metrics.png` | board → **Summary**, top | 147 completed / 169 updated / 169 created / 0 due soon, donut Done **147** · In Progress **16** · To Do **6**, recent activity "updated field *labels* on OPGA-1/4/6" | the only view that shows all 147 Done rows the backlog hides. "In the last 7 days" is the **import day**, not a weekly cadence — never quote it as velocity |
-| `05-summary-types-and-workload.png` | board → **Summary**, scrolled | Types of work Task 59 % / Sub-task 18 % / Epic 14 % / Story / **Bug empty**, Priority Highest 6 + High 16, Team workload ~59 % Unassigned / ~41 % Omar Hani, Epic progress bars | the empty Bug row **is** the known gap, say it as one. The workload split is the `assignee` field working correctly on a site where only one member has an account — see [../README.md](../README.md) "Every number, in one place". **Do not read the type or priority bars as project-wide**: both widgets count only the 22 issues not in *Done*, so 59 % Task is 13 of 22, not 45 of 169, and the absent Medium bar is the 147 Done rows the widget drops. |
-| `06-board-active-sprint-1.png` | **Active sprints** | columns To Do **1** · In Progress **2** · Done **5** = Sprint 1's eight Phase 1 rows OPGA-42…49, each carrying `deliverable` / `owner-*` / `phase-1` / `sprint-1`, and the **Complete sprint** button | this is the picture that proves Sprint 1 is running. The 5 Done rows arrived Done from the import; nobody closed them inside the window |
+| `04-summary-key-metrics.png` | board → **Summary**, top | 147 completed / 169 updated / 169 created / 0 due soon, donut Done **147** · In Progress **16** · To Do **6**, recent activity "updated field *labels* on OPGA-1/4/6" | the only view that shows all the Done rows the backlog hides — **147** in these pixels, **151 Done / 12 In Progress / 6 To Do** on the board as of 2026-11-11, so this capture needs re-reading. "In the last 7 days" is the **import day**, not a weekly cadence — never quote it as velocity |
+| `05-summary-types-and-workload.png` | board → **Summary**, scrolled | Types of work Task 59 % / Sub-task 18 % / Epic 14 % / Story / **Bug empty**, Priority Highest 6 + High 16, Team workload ~59 % Unassigned / ~41 % Omar Hani, Epic progress bars | the empty Bug row **is** the known gap, say it as one. The workload split frozen in this file is the **pre-2026-11-10** state, when only the implementation lead had an account; the board now reads **117 / 23 / 14 / 13 / 2 / 0 unassigned** across five named teammates, so this capture needs re-shooting before submission — see [../README.md](../README.md) *Assignees*. **Do not read the type or priority bars as project-wide**: both widgets count only the issues not in *Done* — 22 of them in these pixels, **18** now — so 59 % Task is 13 of 22, not 45 of 169, and the absent Medium bar is the Done rows the widget drops (147 then, 151 now). |
+| `06-board-active-sprint-1.png` | **Active sprints** | columns To Do **1** · In Progress **2** · Done **5** = Sprint 1's eight Phase 1 rows OPGA-42…49, each carrying `deliverable` / `owner-*` / `phase-1` / `sprint-1`, and the **Complete sprint** button | this is the picture that proves Sprint 1 is running. The 5 Done rows arrived Done from the import; nobody closed them inside the window. **2026-11-11:** OPGA-42 and OPGA-43 were closed, so the same eight rows now read To Do **1** · In Progress **0** · Done **7** and this capture is one re-shoot behind |
 | `07-timeline-sprint-1.png` | **Timeline** | one sprint bar, `Sprint 1 - Requireme…`, in November; epics OPGA-1…8 with progress; "10 of 10" | Sprints 2 and 3 render **no bar at all**, because they have no dates — absence, not a rendering failure |
 | `08-calendar-sprint-1-dates.png` | **Calendar**, Nov 2026 | `Sprint 1 - Requirements and design` as a band across the 9 / 16 / 23 Nov weeks | the band is Jira's automatic two-week default from the accidental start, **not** weeks 1–5. The *Unscheduled work* panel (OPGA-142/144/146/147) is a **due-date** list and no issue carries a due date, so it is expected rather than a defect |
 

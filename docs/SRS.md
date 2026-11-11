@@ -5,13 +5,13 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.2 |
-| Status | Phase 2 baseline, revised for the Settings and saved-search feature — aligned with the delivered system |
+| Version | 1.3 |
+| Status | Phase 2 baseline, revised for the Settings and saved-search feature and the five-member roster — aligned with the delivered system |
 | Intended audience | Student project team, teaching assistant, testers |
 | System boundary | Browser-based application, PHP server, MySQL database |
 | Related documents | `design.md` (diagrams, architecture, front-end design, modules, test cases), `project-overview.md`, `use-case-diagram.puml` |
 | Team roles | §11 |
-| Prepared by | Omar Hani Mohamed (692400470, F1); Haneen Hany (692400805, H2); Mohamed Yehya (692501131, F1); Mohamed Ahmed Ali (692400656, H1) |
+| Prepared by | Omar Hani Mohamed (692400470, F1); Haneen Hany (692400805, H2); Mohamed Yehya (692501131, F1); Mohamed Ahmed Ali (692400656, H1); Khaled Shreef (692400266, F4) |
 | Institution / course | Software Engineering |
 | Course instructor | DR. Heba Hamdi; DR. Amira Mohey |
 
@@ -26,6 +26,7 @@ front matter of both IEEE reports, so anything typed only into the `.docx` is lo
 | Mohamed Yehya (692501131, F1) | 29 October 2026 | Phase 2 baseline — the requirements the implemented system satisfies: currency-aware search, listing status control, community and demo ratings. | 1.1 |
 | Haneen Hany (692400805, H2) | 30 October 2026 | Settings, saved searches, map links and the interest count; interface language across six catalogues; the named-cause setup reporter. | 1.2 |
 | Omar Hani Mohamed (692400470, F1) | 6 November 2026 | Reformatted into the IEEE SRS template as the Phase 1 requirements and design report, and Phase 2 verification report. | 1.2 (IEEE) |
+| Omar Hani Mohamed (692400470, F1) | 11 November 2026 | Roster widened to five members — Khaled Shreef (692400266, F4) joins as test-execution support and takes the two requirements that still lack an executed case (FR-16, FR-17). Recorded against §11, `design.md` §12.2 and `project-overview.md` §5; no already-submitted work is re-attributed. | 1.3 |
 
 ## 1. Introduction
 
@@ -528,12 +529,15 @@ The implementation is organized into the following modules; `design.md` §12.1 l
 
 The brief specifies a team of three to five. These are the registered members and the responsibilities each owns in both phases; the same assignment appears in the design report, the project overview and both generated IEEE reports.
 
+Khaled Shreef joined the roster on 11 November 2026, after both phase baselines were recorded, so his row carries Phase 2 work only — the two requirements that still have no executed test case (§4 FR-16 and FR-17) and the re-run of the suite before hand-in. Nothing already submitted is re-attributed to him: the 151 closed board rows keep the names of the four people who did them. The TA approval that a five-member group needs is tracked as its own row on the Scrum board.
+
 | Member (name and roll number) | Role | Phase 1 responsibilities | Phase 2 responsibilities |
 |---|---|---|---|
 | Haneen Hany — 692400805 (H2) | Requirements and documentation lead | Scope, glossary, functional/non-functional requirements, traceability | Reconcile requirements with delivered features; maintain the SRS and front-end design |
 | Mohamed Ahmed Ali — 692400656 (H1) | Analysis and diagrams lead | Use cases, activity diagrams, and use-case descriptions | Data-flow, sequence, and state diagrams |
 | Mohamed Yehya — 692501131 (F1) | Data and design lead | ER model, relational specification, and domain class model | Architecture, design patterns, database specification, and module inventory |
 | Omar Hani Mohamed — 692400470 (F1) | Implementation and verification lead | MVC prototype and test-case planning | Application modules, test execution, regression evidence, and demo recording |
+| Khaled Shreef — 692400266 (F4) | Test-execution support | None — joined after the Phase 1 submission | Design and run the two uncovered cases (FR-16 map links, FR-17 interest count), record them in `design.md` §13 and a §14 test report, and re-run the suite before hand-in |
 
 ## 12. User requirements
 

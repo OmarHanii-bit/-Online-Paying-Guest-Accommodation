@@ -18,7 +18,7 @@ The application uses object-oriented PHP 8 with MVC and MySQL. HTML5, CSS3, Boot
 
 ## 5. Team roles
 
-These are the registered team members. These four roles are the same in the SRS and design report.
+These are the registered team members. The first four are the roles named when this week-5 report was written; the fifth joined later and is marked as such. The role split is the same in the SRS and design report.
 
 | Member (name and roll number) | Role and responsibilities |
 |---|---|
@@ -26,3 +26,4 @@ These are the registered team members. These four roles are the same in the SRS 
 | Mohamed Yehya — 692501131 (F1) | Data and design: ER model, relational specification, domain class model, architecture, and module inventory |
 | Haneen Hany — 692400805 (H2) | Requirements and documentation: scope, glossary, functional and non-functional requirements, traceability, and SRS updates |
 | Omar Hani Mohamed — 692400470 (F1) | Implementation and verification: MVC modules, testing, regression evidence, and demo |
+| Khaled Shreef — 692400266 (F4) | Test-execution support: the two uncovered cases (FR-16, FR-17) and the pre-hand-in re-run. Joined 11 November 2026, after this week-5 report was written |

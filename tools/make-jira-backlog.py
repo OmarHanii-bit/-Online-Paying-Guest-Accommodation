@@ -43,6 +43,9 @@ ROLE_SLUG = {
     "analysis": "lead-analysis",
     "data": "lead-data",
     "implementation": "lead-implementation",
+    # Not "verification": the implementation lead's role already carries that word, and a
+    # second match would be an error rather than a silent steal of the other's rows.
+    "test-execution": "lead-test-execution",
 }
 
 # One story per functional requirement, in the users' own words. The requirement text, the
@@ -239,10 +242,13 @@ class Backlog:
 
     def lead(self, key):
         slug = ROLE_SLUG[key].replace("lead-", "")
-        for member, role in self.src["roles"]:
-            if slug in role.lower():
-                return member.split(" — ")[0]
-        raise SystemExit("docs/SRS.md §11 has no role matching %s" % key)
+        hits = [m for m, role in self.src["roles"] if slug in role.lower()]
+        if not hits:
+            raise SystemExit("docs/SRS.md §11 has no role matching %s" % key)
+        if len(hits) > 1:
+            raise SystemExit("the §11 role wording for %s matches %s — reword one of them so the "
+                             "assignment is unambiguous" % (key, " and ".join(sorted(hits))))
+        return hits[0].split(" — ")[0]
 
     def add(self, level, itype, summary, description, status, lead, labels=(), points=None,
             epic_name=None, sprint=None, release=None, parent=None):
@@ -392,7 +398,7 @@ def build(src, assignee=True):
             b.add(2, "Sub-task", "Design and run a test case for %s" % fr,
                   "docs/SRS.md §9 records this requirement as specified but not yet covered by an executed "
                   "case. Add the row to docs/design.md §13, run it against the app, and record it in a test "
-                  "report under §14.", "To Do", "implementation", labels=("gap", fr.lower()), parent=story)
+                  "report under §14.", "To Do", "test-execution", labels=("gap", fr.lower()), parent=story)
         b.add(2, "Sub-task", "Specify %s: use case, activity and screen" % fr,
               "Backlog refinement, owned by the %s lead in docs/SRS.md §11.\n\n"
               "Use cases: %s\nScreens: %s\nConfirm the wording of the requirement and the acceptance "

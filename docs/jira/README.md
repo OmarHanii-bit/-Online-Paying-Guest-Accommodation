@@ -23,11 +23,13 @@ already carry the work, so the board cannot drift away from the submitted report
 **Statuses are read from the evidence, never from intention.** A test case recorded PASS imports as
 *Done*; a requirement whose traceability row says "not measured" or "no executed case" imports as
 *In Progress* and gets an open sub-task saying what is missing; a 🟡 checklist row imports as *In
-Progress*, an ❌ or ❓ row as *To Do* at Highest priority. That is why 22 of the 169 issues are
+Progress*, an ❌ or ❓ row as *To Do* at Highest priority. That is why 18 of the 169 issues are
 still open, and where each one comes from: 2 stories (FR-16 and FR-17 are built but have no executed
-test case, so they also carry the 2 gap and 2 Specify sub-tasks), 2 quality tasks (NFR-09 has no
-measured load test, NFR-11 is verified by review only), 5 submission rows (three 🟡 cells plus the
-two discussions), 4 course rules (three 🟡 and the ❓ that only your TA can confirm), 2 blockers
+test case, so they also carry the 2 gap sub-tasks — Khaled Shreef's, opened 2026-11-11 — and 2 Specify
+sub-tasks), 2 quality tasks (NFR-09 has no
+measured load test, NFR-11 is verified by review only), 3 submission rows (the 🟡 Phase 2.1 re-grade
+plus the two discussions), 2 course rules (the 🟡 Git / GitHub row and the ❓ group-size approval that
+only your TA can confirm), 2 blockers
 (the demo URL and the teammate commits), and the 3 epics that roll up from them.
 
 ---
@@ -40,13 +42,17 @@ holds all 169 issues, entered from this file on 2026-11-09.
 | What the board shows | Verified against the CSV |
 |---|---|
 | 10 epics, 18 stories, 45 tasks, 96 sub-tasks; 159 parent links | same counts, 0 orphans |
-| 147 Done, 16 In Progress, 6 To Do | every issue's status matches its row |
+| 151 Done, 12 In Progress, 6 To Do | every issue's status matches its row |
 | 0 / 40 / 19 points, 59 total | `Story Points` matches on all 18 story rows |
 | Sprint 1 / 2 / 3 carry 8, 24 and 31 story-and-task rows | 8, 84 and 67 issues once the sub-tasks follow their parents |
 | 8 issues in **Phase 1**, 55 in **Phase 2** | the same fix-version rows |
 
-The check was a field-by-field diff of all 169 live issues against the file (summary, type, status,
-parent, labels, points, fix version): **169 matched, 0 differed.**
+The original check, on 2026-11-09, was a field-by-field diff of all 169 live issues against the file
+(summary, type, status, parent, labels, points, fix version): **169 matched, 0 differed.** Re-run on
+2026-11-11 after the six-row reconciliation, over all 169 live issues pulled through
+`/rest/api/3/search/jql`: the board and the file are the **same multiset** of
+(type, status, labels, story points) — 169 rows, nothing on one side missing from the other — and
+**0** rows have an assignee that contradicts their own `owner-*` label.
 
 **Why the rows went in through the API.** This site is on the new Jira Cloud platform, which ships
 no CSV wizard: there is no *Settings → System → External system import*, every `/secure/admin/…`
@@ -61,16 +67,34 @@ to the same endpoints the importer drives:
 - `POST /rest/agile/1.0/sprint/{id}/issue` to place the 63 sprint rows, which pulls the sub-tasks
   along with their parents.
 
-Two things the board therefore cannot show yet, and why they were left alone rather than faked:
+Two things the board could not show when the import finished. One was closed on 2026-11-10; the other
+is a standing decision and stays closed:
 
-- **Assignees.** Only [../SRS.md](../SRS.md) §11's implementation lead has an account on the site,
-  so the other three owners ride as `owner-<name>` labels on every row. Invite the teammates,
-  filter by `labels = "owner-haneen-hany"` (and the two Mohameds) and bulk-change the assignee.
-  Measured live on 2026-11-10, and this is the shape the board is *supposed* to have until then:
-  `assignee is EMPTY` returns rows, the backlog's assignee filter offers only two chips (Omar Hani,
-  Unassigned), and 16 of the 20 visible top-level rows render `Unassigned`. Summary → *Team workload*
-  shows the same thing as a percentage — see "Every number, in one place" for why the CSV's
-  `Assignee` column must not be quoted as a live count.
+- **Assignees.** *Every issue is attributed to the right person; four of the five names render as
+  names.* This used to read "only the implementation
+  lead has an account", and the board then carried 50 blank rows whose only attribution was an
+  `owner-<name>` label. The teammates were invited on 2026-11-10 and every blank was filled from its
+  own label, so `assignee is EMPTY` returns **0 rows**. Measured over all 169 issues through
+  `/rest/api/3/search/jql` on 2026-11-11: **0** issues whose assignee disagrees with that issue's own
+  `owner-*` label, and the live split is **Omar Hani 117 / Haneen Hany 23 / Mohamed Yehya 14 / Mohamed
+  Ahmed Ali 13 / Khaled Shreef 2**. What changed on 2026-11-11 is *which account* carries those rows:
+  three teammates arrived with their own personal accounts, and each one's rows were moved from the
+  roll-number invite onto the account they actually log in with — `692400656` → **Mohamed Ali**,
+  `692501131` → **Muhamed yehya**, and Khaled Shreef's two new rows went straight onto **Khaled
+  shreef**. One is left: Haneen Hany's 23 rows still sit on the invite that renders as **`692400805`**,
+  and the reason is narrower than "nobody signed in". Re-read against
+  `/rest/api/2/user/assignable/search?project=OPGA` and `user/picker?query=Haneen` on 2026-11-11, the
+  site holds **7** accounts and **none** of them is her personal address, so there is no second
+  account to move those 23 rows *onto* — but nothing is misattributed because of it, because
+  `692400805` **is** her account: the roll number is the invite, not a placeholder for somebody else.
+  What every one of these five accounts renders as is a label problem, not a credit problem, and it
+  fixes itself the first time she accepts the invite and signs in. Per [../SRS.md](../SRS.md) §11 the
+  mapping is `692400805` Haneen Hany, `692400656` Mohamed Ahmed Ali, `692501131` Mohamed Yehya,
+  `692400266` Khaled Shreef — and each registered member is exactly one person, so the three emptied
+  invites now sit alongside their owners' own accounts as duplicates that carry 0 rows. The second
+  caveat still stands: every one of these writes ran through the implementation lead's session, so the
+  issue history reads "Omar Hani reassigned". It does not evidence the teammates' own actions, which
+  their own commits still have to do.
 - **Sprint dates.** This sentence used to read "all three sprints are *future*", and it is no longer
   true: Sprint 1 is **active** with Jira's own two-week default `9 Nov – 23 Nov`, stamped by the
   accidental start recorded under *Sprint goals and sizes*. Sprints 2 and 3 remain *future* and render
@@ -155,7 +179,8 @@ staged for the camera.
    Releases panel is the version report here, and the caption has to explain the **0 %**: the panel
    counts completion in story points, and all eight Phase 1 rows are **Tasks** (OPGA-42…49, children
    of epic OPGA-10), which carry no points — the 59 estimated points are on the Stories in Sprints 2
-   and 3, not in Phase 1. So 5 of 8 *Done* still renders as 0 % estimated work complete. The board
+   and 3, not in Phase 1. So 7 of 8 *Done* — the count since OPGA-42 and OPGA-43 closed on
+   2026-11-11, 5 of 8 in the captures — still renders as 0 % estimated work complete. The board
    said the same thing while Sprint 1 was still a future section, when its footer read
    *3 work items / Estimate: 0* — the zero comes from the same rule, not from the row count. Quote
    the 8 and the 5, not the percentage.
@@ -166,22 +191,29 @@ The three captures are in [evidence/](evidence/), named and specified in
 ### Every number, in one place
 
 Nine different counters are visible on this site and no two count the same set. The rows below were
-read on 2026-11-09 and re-checked on 2026-11-10, and they add up: 147 + 16 + 6 = 169, and 159 sprint
-issues + 10 epics = 169.
+read on 2026-11-09, re-checked on 2026-11-10, and re-measured over the API on 2026-11-11 after the
+board moved; they add up: 151 + 12 + 6 = 169, and 159 sprint issues + 10 epics = 169. Four rows went
+from *In Progress* to *Done* on 2026-11-11 (OPGA-42, OPGA-43, OPGA-63, OPGA-64) because the work they
+name is submitted — the Phase 1.1 and Phase 1.2 IEEE documents, the role table in all four reports,
+and the 415-word week-5 report — so the *Done* figure moved 147 → 151 and the not-*Done* set 22 → 18.
+Anything below that was last read off the rendered widgets rather than measured over the API is
+marked **re-read needed**; the hidden browser pane cannot render a Jira board, so those pixels are
+outstanding.
 
 | where | what it shows | what it is actually counting |
 |---|---|---|
-| Summary → *Key metrics* → Work items | **147** "Completed this week" | issues in *Done* project-wide: **140** sprint rows (5 + 82 + 53) + **7** Done epics (OPGA-1…6, OPGA-8). It includes sub-tasks, so it is not a work-item count, and all 147 were resolved on the import day — inside the 7-day window, but not a weekly cadence. Never quote it as velocity. |
-| backlog section headers | **8 / 2 / 10** work items | top-level rows, but the rule differs by section state: a **future** section shows only rows **not in Done** (Sprint 2 = 2 In Progress, Sprint 3 = 7 In Progress + 3 To Do), while the **active** section shows all of its rows (Sprint 1 = 8, of which 5 are Done). Sprint 1 also renders the auto range `9 Nov – 23 Nov` from the accidental start; Sprints 2 and 3 show `Add dates` and no range. Footers read `Estimate: 0` under Sprint 2 and `Estimate: 3` under Sprint 3 — points summed only over the visible rows. |
-| Releases → Phase 1 | **8** work items, Completed **5**, Estimate **0 points** | top-level rows carrying that fix version, sub-tasks excluded — the eight Tasks OPGA-42…49, all children of epic OPGA-10, which is why the estimate is 0. |
+| Summary → *Key metrics* → Work items | **147** "Completed this week" — **re-read needed**; the project now has **151** in *Done* | issues in *Done* project-wide: **144** sprint rows (7 + 82 + 55) + **7** Done epics (OPGA-1…6, OPGA-8). It includes sub-tasks, so it is not a work-item count, and all of them were resolved inside the 7-day window — but on import and reconciliation days, not on a weekly cadence. Never quote it as velocity. |
+| backlog section headers | **8 / 2 / 8** work items — **re-read needed**, the 10 under Sprint 3 predates the four *Done* moves | top-level rows, but the rule differs by section state: a **future** section shows only rows **not in Done** (Sprint 2 = 2 In Progress, Sprint 3 = 5 In Progress + 3 To Do), while the **active** section shows all of its rows (Sprint 1 = 8, of which 7 are Done). Sprint 1 also renders the auto range `9 Nov – 23 Nov` from the accidental start; Sprints 2 and 3 show `Add dates` and no range. Footers read `Estimate: 0` under Sprint 2 and `Estimate: 3` under Sprint 3 — points summed only over the visible rows. |
+| Releases → Phase 1 | **8** work items, Completed **5** at that read — **7** now, Estimate **0 points** | top-level rows carrying that fix version, sub-tasks excluded — the eight Tasks OPGA-42…49, all children of epic OPGA-10, which is why the estimate is 0. |
 | Releases → Phase 2 | **55** work items | 24 + 31 top-level rows, same counting rule. |
 | sprint totals — **API only** | **0 / 40 / 19**, 59 points | the estimate including the Done stories. Nothing on the board shows 40 or 19. |
-| Summary → *Types of work* | Task **59 %** / Sub-task **18 %** / Epic **14 %** / Story (unlabelled bar, measured **9 %**) / Bug **empty** | **not** the project's type distribution — this widget counts only the **22 issues not in Done**. The CSV's own not-Done split is 13 Task + 4 Sub-task + 3 Epic + 2 Story = 22, which is 59.1 / 18.2 / 13.6 / 9.1 %, i.e. the four bars above to the percent. The project-wide distribution is Task 45 / Sub-task 96 / Story 18 / Epic 10 of 169 = **27 / 57 / 11 / 6 %**, and this screenshot does not show that. Never caption it "the backlog is 59 % tasks". |
-| Summary → *Priority breakdown* | Highest **6**, High **16**, Medium / Low / Lowest **empty** | the same scoping rule, and it is the cross-check that proves it: the CSV carries Highest 6 / High 16 / Medium 147, and those 147 Medium rows are exactly the 147 in *Done*. The widget drops them, so its two bars are the To Do and In Progress counts wearing priority labels. |
-| Summary → *Team workload* | roughly **59 % Unassigned / 41 % Omar Hani** | the `assignee` field over all issue types, and it is *correct* for this site: only the implementation lead has an account, so the three teammates' rows are unassigned by design and carry their owner as an `owner-*` label instead. The generated CSV's `Assignee` column (119 / 23 / 14 / 13 = 169, none blank) is the **intent**, not this board — never publish it as a live count. Verified live on 2026-11-10: `assignee is EMPTY` returns a row immediately (`OPGA-152`), the backlog's assignee filter has exactly two chips (Omar Hani, Unassigned), and 16 of the 20 visible top-level rows render `Unassigned`. The exact split could not be re-measured: `GET /rest/api/2/search` answers "The requested API has been removed", `/rest/gadget/1.0/countGadget` 404s, and `/rest/api/3/search/jql` pages by `nextPageToken` with **no `total`**. |
+| Summary → *Types of work* | Task **59 %** / Sub-task **18 %** / Epic **14 %** / Story (unlabelled bar, measured **9 %**) / Bug **empty** — **re-read needed**; the not-*Done* set is now 18 rows, so the derived split is Task **50 %** / Sub-task **22 %** / Epic **17 %** / Story **11 %** | **not** the project's type distribution — this widget counts only the issues **not in Done**, which were 22 at that read and are 18 now. The CSV's own not-Done split is 9 Task + 4 Sub-task + 3 Epic + 2 Story = 18, i.e. 50.0 / 22.2 / 16.7 / 11.1 %. The project-wide distribution is Task 45 / Sub-task 96 / Story 18 / Epic 10 of 169 = **27 / 57 / 11 / 6 %**, and this screenshot does not show that. Never caption it "the backlog is 59 % tasks". |
+| Summary → *Priority breakdown* | Highest **6**, High **16**, Medium / Low / Lowest **empty** — **re-read needed**; the derived High is **12** | the same scoping rule, and it is the cross-check that proves it: the CSV carries Highest 6 / High 12 / Medium 151, and those 151 Medium rows are exactly the 151 in *Done*. The widget drops them, so its two bars are the To Do and In Progress counts wearing priority labels. |
+| Summary → *Team workload* | Omar Hani **117** / Haneen Hany **23** / Mohamed Yehya **14** / Mohamed Ahmed Ali **13** / Khaled Shreef **2** / Unassigned **0** — **69.2 / 13.6 / 8.3 / 7.7 / 1.2 / 0 %** | the `assignee` field over all issue types. Measured live over `/rest/api/3/search/jql` on 2026-11-11 across all 169 issues, after Khaled Shreef's two rows were written and Mohamed Ahmed Ali's thirteen and Mohamed Yehya's fourteen were moved from their roll-number invites to the accounts that render as **Mohamed Ali** and **Muhamed yehya**; the same walk found **0** issues where assignee contradicts its own `owner-*` label. This is the CSV's `Assignee` column (117 / 23 / 14 / 13 / 2 = 169) as an **actual board count** — earlier revisions of this file called that column intent-only and reported ~59 % Unassigned / 41 % Omar, and `05-summary-types-and-workload.png` still shows that older state. The figure above is an API measurement, not a screenshot of this widget. |
 | development tab | *Source code management: Not set up*, 0 repositories / pull requests / deployments | true as of that check: the submission repo was not linked. The fix is to push and connect it, not to edit the board — see OPGA-69 and OPGA-73. |
 
-If a grader asks "why does the board show 15 items and the summary say 147?", the answer is the
+If a grader asks "why does the board show 15 items and the summary say 147?" — the numbers as the
+captured pixels read them, now 8 / 2 / 8 against **151** — the answer is the
 *Key metrics* and *backlog section headers* rows: the board hides completed work, the widget counts
 every issue including sub-tasks, and the inventory in between is 63 top-level rows + 96 sub-tasks +
 10 epics. The same question comes up a second time in the other direction, because *Types of work*
@@ -257,7 +289,7 @@ Scrum project.
    status is *To Do → In Progress → Done* under different names (*Open*, *Selected*, …), map the
    three values by hand, or edit the project's workflow — the importer will refuse an unknown one
    rather than inventing it.
-6. **User mapping:** match the four names in [../SRS.md](../SRS.md) §11 to real Jira accounts. If
+6. **User mapping:** match every name in [../SRS.md](../SRS.md) §11 to a real Jira account. If
    your site will not let you do that, regenerate with `--no-assignee` and assign later by
    filtering on the `owner-*` labels.
 7. **Run the import**, then put the work into sprints on the board's **Backlog** view — the part
@@ -372,9 +404,13 @@ Create these five filters and the board becomes the evidence table for both phas
 - `labels = blocker` — the three items CHECKLIST.md calls blockers, two of them still open.
 - `labels ~ "fr-" AND status != Done` — requirements claimed but not verified.
 - `labels = "phase-1" OR labels = "phase-2"` — the two submission sheets.
-- `labels = "owner-mohamed-yehya" AND status != Done` (and the three other `owner-*` values) — who
-  owes what evidence this week. This is the stand-up list while three of the four owners still have
-  no account on the site; once they do, filter on `assignee` instead.
+- `labels = "owner-mohamed-yehya" AND status != Done` (and the four other `owner-*` values) — who
+  owes what evidence this week. Since 2026-11-11 four of those five names also have a personal account
+  on the site — **Mohamed Ali**, **Muhamed yehya**, **Khaled shreef** and **Omar Hani** — so
+  `assignee in (…)` works for them and the `owner-*` labels are the cross-check rather than the only
+  attribution. It does not work for Haneen Hany: her rows are reachable only by
+  `labels = "owner-haneen-hany"`, because the account that carries them still renders as the roll
+  number `692400805` and no account exists for her own address yet.
 
 ---
 
@@ -391,7 +427,10 @@ after editing [../SRS.md](../SRS.md) or [../design.md](../design.md).
 
 The board is a snapshot of the file, not a mirror of it. A change to an FR, a test result or a
 checklist cell therefore needs the affected issues edited by hand (or a fresh import into a new
-project — never a second import into the same one). The check is the same field-by-field diff that
-proved the build: search the project, and for each row compare summary, type, status, parent,
-labels, points and fix version against the file. The generator's own output — issue counts, status
-counts and 0 / 40 / 19 points — is the left-hand side of that comparison.
+project — never a second import into the same one). The full check is the field-by-field diff that
+proved the build on 2026-11-09: search the project, and for each row compare summary, type, status,
+parent, labels, points and fix version against the file. The 2026-11-11 re-check was the cheaper
+version of it — the two sides as multisets of type, status, labels and points, plus the
+assignee-against-`owner-*`-label invariant — because only six rows had been touched since. The
+generator's own output — issue counts, status counts and 0 / 40 / 19 points — is the left-hand side
+of that comparison.

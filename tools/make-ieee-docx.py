@@ -676,7 +676,7 @@ def first_table(blocks):
 
 
 def roles_table(corpus):
-    """Return the shared, four-member role template used by both phase reports."""
+    """Return the shared role table, read from docs/SRS.md §11, used by both phase reports."""
     return first_table(corpus.sec("srs", "11").blocks)
 
 
@@ -1073,7 +1073,8 @@ def build_phase1(corpus, date_line):
     doc.level4("6.3", "Architecture and modules")
     doc.emit(srs["10"].blocks)
     doc.level4("6.4", "Team roles")
-    doc.para("The four registered members and their agreed responsibilities for both phases are listed below.")
+    doc.para("The %d registered members and their agreed responsibilities for both phases are listed below."
+             % (len(roles_table(corpus)) - 1))
     doc.markdown_table(roles_table(corpus))
     doc.level4("6.5", "Known deviations")
     doc.emit(design["10.8"].blocks)
@@ -1346,7 +1347,8 @@ def build_phase2(corpus, date_line):
     doc.level4("6.7", "Team roles")
     doc.para(
         "The project instructions require the role of each member to be stated in every report, so the "
-        "same four-member role template used by the Phase 1 report is repeated here."
+        "same %d-member role table used by the Phase 1 report is repeated here."
+        % (len(roles_table(corpus)) - 1)
     )
     doc.markdown_table(roles_table(corpus))
     doc.level4("6.8", "Acceptance criteria as executed")
@@ -1391,7 +1393,7 @@ def build_phase2(corpus, date_line):
     doc.appendix("Appendix C: To Be Determined List")
     for number, item in enumerate(
         [
-            "The four name and roll-number fields in the role table (§6.7 here and §6.4 in the Phase 1 document) must be filled with the registered team details.",
+            "The teaching assistant's approval of the fifth team member (Khaled Shreef, 692400266, F4, added 11 November 2026) is still outstanding; the brief allows three to five, and the Scrum board carries the approval as an open task.",
             "A public Railway URL a teammate or the teaching assistant can open, backed by the demo database only; deployment awaits an authenticated account and database configuration.",
             "NFR-09 — the 100-concurrent-user measurement behind the 2-second target was not taken.",
             "FR-16 and FR-17 have no executed test case of their own; they are specified on the screen inventory.",

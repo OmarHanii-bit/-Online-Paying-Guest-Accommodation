@@ -1717,7 +1717,7 @@ S-01 Find a room                                  S-02 Listing details
 
 ### 12.2 Team roles
 
-These are the registered members and the responsibilities each owns in both phases. The role split is identical to SRS §11 and appears in both generated reports.
+These are the registered members and the responsibilities each owns in both phases. The role split is identical to SRS §11 and appears in both generated reports. Khaled Shreef joined on 11 November 2026, after both phase baselines, so his row covers Phase 2 work only; the two §13 cases he owes (FR-16 and FR-17) are the only rows on the Scrum board assigned to him, and no already-recorded result is re-attributed.
 
 | Member (name and roll number) | Role | Phase 1 responsibilities | Phase 2 responsibilities |
 |---|---|---|---|
@@ -1725,6 +1725,7 @@ These are the registered members and the responsibilities each owns in both phas
 | Mohamed Ahmed Ali — 692400656 (H1) | Analysis and diagrams lead | Use cases, activity diagrams, and use-case descriptions | Data-flow, sequence, and state diagrams |
 | Mohamed Yehya — 692501131 (F1) | Data and design lead | ER model, relational specification, and domain class model | Architecture, design patterns, database specification, and module inventory |
 | Omar Hani Mohamed — 692400470 (F1) | Implementation and verification lead | MVC prototype and test-case planning | Application modules, test execution, regression evidence, and demo recording |
+| Khaled Shreef — 692400266 (F4) | Test-execution support | None — joined after the Phase 1 submission | Design and run the two uncovered cases (FR-16 map links, FR-17 interest count), record them in `design.md` §13 and a §14 test report, and re-run the suite before hand-in |
 
 ## 13. Test cases
 

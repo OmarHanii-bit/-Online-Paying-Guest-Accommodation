@@ -376,13 +376,13 @@ Points: 1
 Where the content is: [SRS.md §4](SRS.md) — FR-01…FR-18, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §4
 Gap / action: Content is mapped to the project IDs. Both IEEE reports include the four-member role template, user requirements, hardware figures, glossary, system evolution, data-flow diagrams, and index; the registered names, roll numbers and institution are already filled in from SRS.md.
 
-The status comes from the checklist mark, not from intention.",In Progress,High,Haneen Hany,deliverable phase-1 owner-haneen-hany sprint-1,,,Sprint 1 - Requirements and design,Phase 1
+The status comes from the checklist mark, not from intention.",Done,Medium,Haneen Hany,deliverable phase-1 owner-haneen-hany sprint-1,,,Sprint 1 - Requirements and design,Phase 1
 Task,43,10,Phase 1.2 - Non-Functional Requirements,"Phase 1 submission sheet, row 2.
 Points: 1
 Where the content is: [SRS.md §5](SRS.md) — NFR-01…NFR-13, in IEEE form as [IEEE-SRS-Phase1.docx](IEEE-SRS-Phase1.docx) §5
 Gap / action: Covers the named quality areas in 13 testable statements; the team and institution lines are generated from SRS.md.
 
-The status comes from the checklist mark, not from intention.",In Progress,High,Haneen Hany,deliverable phase-1 owner-haneen-hany sprint-1,,,Sprint 1 - Requirements and design,Phase 1
+The status comes from the checklist mark, not from intention.",Done,Medium,Haneen Hany,deliverable phase-1 owner-haneen-hany sprint-1,,,Sprint 1 - Requirements and design,Phase 1
 Task,44,10,Phase 1.3 - Use-case diagrams + detailed descriptions,"Phase 1 submission sheet, row 3.
 Points: 1
 Where the content is: [design.md §1](design.md) + `docs/use-case-diagram.puml`; UC-01…UC-12 fully-dressed in [SRS.md §4](SRS.md)
@@ -494,9 +494,9 @@ The status comes from the checklist mark, not from intention.",Done,Medium,Omar 
 Task,62,10,"Course rule - Group of 3–5, members approved by the TA","From CHECKLIST.md, Instructions to students.
 Note: Only you can confirm registration was completed.",To Do,Highest,Haneen Hany,course-rule owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
 Task,63,10,Course rule - Role of each member stated in each report,"From CHECKLIST.md, Instructions to students.
-Note: [SRS.md §11](SRS.md), [design.md §12.2](design.md), [project-overview.md §5](project-overview.md), and both IEEE reports contain the same four responsibilities, with the registered names and roll numbers generated from [SRS.md](SRS.md) §11.",In Progress,High,Haneen Hany,course-rule owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Note: [SRS.md §11](SRS.md), [design.md §12.2](design.md), [project-overview.md §5](project-overview.md), and both IEEE reports contain the same four responsibilities, with the registered names and roll numbers generated from [SRS.md](SRS.md) §11. On 2026-11-10 `project-overview.md` §5 was found to have three of the four roles rotated relative to the other three sources, and was realigned to SRS §11 — the mapping its own line 21 already claimed to follow.",Done,Medium,Haneen Hany,course-rule owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
 Task,64,10,"Course rule - Week 5 report, 200–500 words: idea, functionalities, similar applications, development platform","From CHECKLIST.md, Instructions to students.
-Note: [project-overview.md](project-overview.md) includes the four required subjects and a team-role table; confirm the final word count and fill the names before submission.",In Progress,High,Haneen Hany,course-rule owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
+Note: [project-overview.md](project-overview.md) includes the four required subjects and a team-role table. Measured on 2026-11-10: 334 words, inside the 200–500 window, with the names and roll numbers filled in.",Done,Medium,Haneen Hany,course-rule owner-haneen-hany sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
 Task,65,10,Course rule - Object-oriented PHP 8,"From CHECKLIST.md, Instructions to students.
 Note: `declare(strict_types=1)`, `final` classes, namespaces, typed properties.",Done,Medium,Omar Hani Mohamed,course-rule owner-omar-hani-mohamed sprint-3,,,"Sprint 3 - Settings, language, verification",Phase 2
 Task,66,10,Course rule - Applying design/architectural patterns,"From CHECKLIST.md, Instructions to students.
@@ -765,7 +765,7 @@ Sub-task,142,26,"Implement FR-16 (M9, M7)","Files named in docs/SRS.md §9:
 `maps_url()`, `app/Views/partials/map-links.php`, `.map-links` rules in `public/assets/style.css`
 
 Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-16 owner-omar-hani-mohamed,,,,
-Sub-task,143,26,Design and run a test case for FR-16,"docs/SRS.md §9 records this requirement as specified but not yet covered by an executed case. Add the row to docs/design.md §13, run it against the app, and record it in a test report under §14.",To Do,Highest,Omar Hani Mohamed,gap fr-16 owner-omar-hani-mohamed,,,,
+Sub-task,143,26,Design and run a test case for FR-16,"docs/SRS.md §9 records this requirement as specified but not yet covered by an executed case. Add the row to docs/design.md §13, run it against the app, and record it in a test report under §14.",To Do,Highest,Khaled Shreef,gap fr-16 owner-khaled-shreef,,,,
 Sub-task,144,26,"Specify FR-16: use case, activity and screen","Backlog refinement, owned by the requirements lead in docs/SRS.md §11.
 
 Use cases: UC-03, UC-04
@@ -775,7 +775,7 @@ Sub-task,145,27,"Implement FR-17 (M9, M4)","Files named in docs/SRS.md §9:
 `SettingsController::index` (sums `interest_count` from `Listing::ownerListings`), Inbox card in `settings/index.php`
 
 Module inventory: docs/design.md §12.1.",Done,Medium,Omar Hani Mohamed,implement fr-17 owner-omar-hani-mohamed,,,,
-Sub-task,146,27,Design and run a test case for FR-17,"docs/SRS.md §9 records this requirement as specified but not yet covered by an executed case. Add the row to docs/design.md §13, run it against the app, and record it in a test report under §14.",To Do,Highest,Omar Hani Mohamed,gap fr-17 owner-omar-hani-mohamed,,,,
+Sub-task,146,27,Design and run a test case for FR-17,"docs/SRS.md §9 records this requirement as specified but not yet covered by an executed case. Add the row to docs/design.md §13, run it against the app, and record it in a test report under §14.",To Do,Highest,Khaled Shreef,gap fr-17 owner-khaled-shreef,,,,
 Sub-task,147,27,"Specify FR-17: use case, activity and screen","Backlog refinement, owned by the requirements lead in docs/SRS.md §11.
 
 Use cases: UC-11
