@@ -27,6 +27,7 @@ front matter of both IEEE reports, so anything typed only into the `.docx` is lo
 | Haneen Hany (692400805, H2) | 30 October 2026 | Settings, saved searches, map links and the interest count; interface language across six catalogues; the named-cause setup reporter. | 1.2 |
 | Omar Hani Mohamed (692400470, F1) | 6 November 2026 | Reformatted into the IEEE SRS template as the Phase 1 requirements and design report, and Phase 2 verification report. | 1.2 (IEEE) |
 | Omar Hani Mohamed (692400470, F1) | 11 November 2026 | Roster widened to five members — Khaled Shreef (692400266, F4) joins as test-execution support and takes the two requirements that still lack an executed case (FR-16, FR-17). Recorded against §11, `design.md` §12.2 and `project-overview.md` §5; no already-submitted work is re-attributed. | 1.3 |
+| Omar Hani Mohamed (692400470, F1) | 11 November 2026 | Scrum-board attribution closed against real accounts rather than labels: all 169 rows now sit on an account created from each member's own address, `assignee is EMPTY` returns 0 and 0 rows contradict their own `owner-*` label, and the three roll-number invites carry 0 rows each. Khaled Shreef's two gap cases are recorded against him, `README.md` gains the teammate first-commit handout, and Appendix C now lists the outstanding contribution commits as a to-be-determined item. | 1.4 |
 
 ## 1. Introduction
 

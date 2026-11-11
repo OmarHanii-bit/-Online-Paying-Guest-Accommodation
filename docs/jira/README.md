@@ -70,31 +70,36 @@ to the same endpoints the importer drives:
 Two things the board could not show when the import finished. One was closed on 2026-11-10; the other
 is a standing decision and stays closed:
 
-- **Assignees.** *Every issue is attributed to the right person; four of the five names render as
-  names.* This used to read "only the implementation
+- **Assignees.** *Every issue is attributed to the right person, and every person's rows now sit on
+  an account created from their own address.* This used to read "only the implementation
   lead has an account", and the board then carried 50 blank rows whose only attribution was an
   `owner-<name>` label. The teammates were invited on 2026-11-10 and every blank was filled from its
   own label, so `assignee is EMPTY` returns **0 rows**. Measured over all 169 issues through
   `/rest/api/3/search/jql` on 2026-11-11: **0** issues whose assignee disagrees with that issue's own
-  `owner-*` label, and the live split is **Omar Hani 117 / Haneen Hany 23 / Mohamed Yehya 14 / Mohamed
-  Ahmed Ali 13 / Khaled Shreef 2**. What changed on 2026-11-11 is *which account* carries those rows:
-  three teammates arrived with their own personal accounts, and each one's rows were moved from the
-  roll-number invite onto the account they actually log in with — `692400656` → **Mohamed Ali**,
-  `692501131` → **Muhamed yehya**, and Khaled Shreef's two new rows went straight onto **Khaled
-  shreef**. One is left: Haneen Hany's 23 rows still sit on the invite that renders as **`692400805`**,
-  and the reason is narrower than "nobody signed in". Re-read against
-  `/rest/api/2/user/assignable/search?project=OPGA` and `user/picker?query=Haneen` on 2026-11-11, the
-  site holds **7** accounts and **none** of them is her personal address, so there is no second
-  account to move those 23 rows *onto* — but nothing is misattributed because of it, because
-  `692400805` **is** her account: the roll number is the invite, not a placeholder for somebody else.
-  What every one of these five accounts renders as is a label problem, not a credit problem, and it
-  fixes itself the first time she accepts the invite and signs in. Per [../SRS.md](../SRS.md) §11 the
-  mapping is `692400805` Haneen Hany, `692400656` Mohamed Ahmed Ali, `692501131` Mohamed Yehya,
-  `692400266` Khaled Shreef — and each registered member is exactly one person, so the three emptied
-  invites now sit alongside their owners' own accounts as duplicates that carry 0 rows. The second
-  caveat still stands: every one of these writes ran through the implementation lead's session, so the
-  issue history reads "Omar Hani reassigned". It does not evidence the teammates' own actions, which
-  their own commits still have to do.
+  `owner-*` label, and the live split is **Omar Hani 117 / haneenhany2020 23 / Muhamed yehya 14 /
+  Mohamed Ali 13 / Khaled shreef 2**. What changed on 2026-11-11 is *which account* carries those
+  rows: every teammate's work was moved off the roll-number invite that the CSV import used and onto
+  the account made from their own address — `692400656` → **Mohamed Ali**, `692501131` → **Muhamed
+  yehya**, Khaled Shreef's two new rows went straight onto **Khaled shreef**, and Haneen Hany's 23
+  rows were the last to move, onto **`haneenhany2020`**. Each of those five accounts is *proved* to
+  be its owner rather than assumed: Atlassian avatars are Gravatar images keyed on the account's
+  email, so the hash in `avatarUrls` is `md5(lowercased email)` — **`3a097aa3…`** is
+  `haneenhany2020@gmail.com`, **`c33c150…`** is `Muhamedyehya4@gmail.com`, **`300c3891…`** is
+  `mokamedo55pp@gmail.com`, **`7e7831c…`** is `Khaledshreef633@gmail.com`, and each of the three
+  leftover roll-number invites hashes to exactly `md5("<rollnumber>@ecu.edu.eg")` (**`d0c1d137…`**
+  for `692400805`, **`348bf285…`** for `692400656`, **`b196a361…`** for `692501131`). That equality
+  is the whole explanation for why those three render as digits: they are unclaimed invites to the
+  institutional alias, not someone else's account, and all three now carry **0 rows**. One gap is
+  left and it is cosmetic. Her account still carries the profile name Atlassian derived from her
+  address, so `assignee = "haneenhany2020"` returns **23** rows while `assignee = "Haneen Hany"`
+  returns **0**, and that reverses the moment she accepts the invite and sets her own display name;
+  `labels = "owner-haneen-hany"` reaches the same 23 rows either way. Per
+  [../SRS.md](../SRS.md) §11 the people behind those addresses are Haneen Hany (roll `692400805`),
+  Mohamed Ahmed Ali (`692400656`), Mohamed Yehya (`692501131`) and Khaled Shreef (`692400266`), and
+  each registered member is exactly one person. The second caveat still stands: every one of these
+  writes ran through the implementation lead's session, so the issue history reads "Omar Hani
+  reassigned". It does not evidence the teammates' own actions, which their own commits still have
+  to do.
 - **Sprint dates.** This sentence used to read "all three sprints are *future*", and it is no longer
   true: Sprint 1 is **active** with Jira's own two-week default `9 Nov – 23 Nov`, stamped by the
   accidental start recorded under *Sprint goals and sizes*. Sprints 2 and 3 remain *future* and render
@@ -209,7 +214,7 @@ outstanding.
 | sprint totals — **API only** | **0 / 40 / 19**, 59 points | the estimate including the Done stories. Nothing on the board shows 40 or 19. |
 | Summary → *Types of work* | Task **59 %** / Sub-task **18 %** / Epic **14 %** / Story (unlabelled bar, measured **9 %**) / Bug **empty** — **re-read needed**; the not-*Done* set is now 18 rows, so the derived split is Task **50 %** / Sub-task **22 %** / Epic **17 %** / Story **11 %** | **not** the project's type distribution — this widget counts only the issues **not in Done**, which were 22 at that read and are 18 now. The CSV's own not-Done split is 9 Task + 4 Sub-task + 3 Epic + 2 Story = 18, i.e. 50.0 / 22.2 / 16.7 / 11.1 %. The project-wide distribution is Task 45 / Sub-task 96 / Story 18 / Epic 10 of 169 = **27 / 57 / 11 / 6 %**, and this screenshot does not show that. Never caption it "the backlog is 59 % tasks". |
 | Summary → *Priority breakdown* | Highest **6**, High **16**, Medium / Low / Lowest **empty** — **re-read needed**; the derived High is **12** | the same scoping rule, and it is the cross-check that proves it: the CSV carries Highest 6 / High 12 / Medium 151, and those 151 Medium rows are exactly the 151 in *Done*. The widget drops them, so its two bars are the To Do and In Progress counts wearing priority labels. |
-| Summary → *Team workload* | Omar Hani **117** / Haneen Hany **23** / Mohamed Yehya **14** / Mohamed Ahmed Ali **13** / Khaled Shreef **2** / Unassigned **0** — **69.2 / 13.6 / 8.3 / 7.7 / 1.2 / 0 %** | the `assignee` field over all issue types. Measured live over `/rest/api/3/search/jql` on 2026-11-11 across all 169 issues, after Khaled Shreef's two rows were written and Mohamed Ahmed Ali's thirteen and Mohamed Yehya's fourteen were moved from their roll-number invites to the accounts that render as **Mohamed Ali** and **Muhamed yehya**; the same walk found **0** issues where assignee contradicts its own `owner-*` label. This is the CSV's `Assignee` column (117 / 23 / 14 / 13 / 2 = 169) as an **actual board count** — earlier revisions of this file called that column intent-only and reported ~59 % Unassigned / 41 % Omar, and `05-summary-types-and-workload.png` still shows that older state. The figure above is an API measurement, not a screenshot of this widget. |
+| Summary → *Team workload* | Omar Hani **117** / Haneen Hany **23** / Mohamed Yehya **14** / Mohamed Ahmed Ali **13** / Khaled Shreef **2** / Unassigned **0** — **69.2 / 13.6 / 8.3 / 7.7 / 1.2 / 0 %** | the `assignee` field over all issue types. Measured live over `/rest/api/3/search/jql` on 2026-11-11 across all 169 issues, after Khaled Shreef's two rows were written and Mohamed Ahmed Ali's thirteen and Mohamed Yehya's fourteen were moved from their roll-number invites to the accounts that render as **Mohamed Ali** and **Muhamed yehya**; the same walk found **0** issues where assignee contradicts its own `owner-*` label. This is the CSV's `Assignee` column (117 / 23 / 14 / 13 / 2 = 169) as an **actual board count** — earlier revisions of this file called that column intent-only and reported ~59 % Unassigned / 41 % Omar, and `05-summary-types-and-workload.png` still shows that older state. The figure above is an API measurement, not a screenshot of this widget. Note that the widget labels each slice by **account name**, so a recapture reads **haneenhany2020 / Muhamed yehya / Mohamed Ali / Khaled shreef / Omar Hani**, not the CSV's registered spellings; the rows behind each bar are identical either way. |
 | development tab | *Source code management: Not set up*, 0 repositories / pull requests / deployments | true as of that check: the submission repo was not linked. The fix is to push and connect it, not to edit the board — see OPGA-69 and OPGA-73. |
 
 If a grader asks "why does the board show 15 items and the summary say 147?" — the numbers as the
@@ -405,12 +410,11 @@ Create these five filters and the board becomes the evidence table for both phas
 - `labels ~ "fr-" AND status != Done` — requirements claimed but not verified.
 - `labels = "phase-1" OR labels = "phase-2"` — the two submission sheets.
 - `labels = "owner-mohamed-yehya" AND status != Done` (and the four other `owner-*` values) — who
-  owes what evidence this week. Since 2026-11-11 four of those five names also have a personal account
-  on the site — **Mohamed Ali**, **Muhamed yehya**, **Khaled shreef** and **Omar Hani** — so
-  `assignee in (…)` works for them and the `owner-*` labels are the cross-check rather than the only
-  attribution. It does not work for Haneen Hany: her rows are reachable only by
-  `labels = "owner-haneen-hany"`, because the account that carries them still renders as the roll
-  number `692400805` and no account exists for her own address yet.
+  owes what evidence this week. Since 2026-11-11 all five names have a personal account on the site,
+  so `assignee in (…)` works for every one of them and the `owner-*` labels are the cross-check
+  rather than the only attribution. The one exception is spelling: Haneen's account is still named
+  from her address, so filter her with `assignee = "haneenhany2020"` (or the label) and not
+  `assignee = "Haneen Hany"`, which returns 0 rows until she sets a display name.
 
 ---
 

@@ -1113,8 +1113,10 @@ def build_phase1(corpus, date_line):
     doc.appendix("Appendix C: To Be Determined List")
     for number, item in enumerate(
         [
-            "The public demo is not yet verified: the current InfinityFree URL returns HTTP 500. Record a working public URL only after the application has been tested by an external visitor.",
+            "No public demo URL is live yet. Railway is the selected hosted target and the InfinityFree route is documented, but neither has been provisioned from this workspace; the Phase 1 sheet asks only that the specification match the end system, which the locally running application satisfies. See README.md, 'Share the project with your team'.",
             "NFR-09 performance at 100 concurrent users has not been measured on this prototype.",
+            "The teaching assistant's approval of the fifth team member (Khaled Shreef, 692400266, F4, added 11 November 2026) is still outstanding; the brief allows three to five members.",
+            "Every pushed commit is authored under one member's two git identities and no commit subject carries an OPGA key, so the history does not yet evidence the four teammates' own work. Each of them owes their own contribution commit, and commits made later cannot be back-dated to evidence work claimed as already done. See README.md, 'Share the project with your team', step 1b.",
         ],
         1,
     ):
@@ -1394,6 +1396,7 @@ def build_phase2(corpus, date_line):
     for number, item in enumerate(
         [
             "The teaching assistant's approval of the fifth team member (Khaled Shreef, 692400266, F4, added 11 November 2026) is still outstanding; the brief allows three to five, and the Scrum board carries the approval as an open task.",
+            "The git history does not yet evidence the four teammates' own work: every pushed commit is authored under one member's two identities and no commit subject carries an OPGA key. Each teammate owes their own contribution commit, and a commit made later cannot be back-dated to cover work the earlier submission claimed as done. See README.md, 'Share the project with your team', step 1b.",
             "A public Railway URL a teammate or the teaching assistant can open, backed by the demo database only; deployment awaits an authenticated account and database configuration.",
             "NFR-09 — the 100-concurrent-user measurement behind the 2-second target was not taken.",
             "FR-16 and FR-17 have no executed test case of their own; they are specified on the screen inventory.",

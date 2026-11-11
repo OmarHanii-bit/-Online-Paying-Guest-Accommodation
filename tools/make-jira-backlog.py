@@ -125,9 +125,11 @@ BLOCKERS = [
      "service, the demo schema, a persistent upload volume and a generated domain are still needed, and "
      "none of them can be provisioned from this workspace. Only pg_accommodation_demo may be exposed."),
     ("Submission artefacts pushed, and teammate contribution commits", "implementation", "In Progress",
-     "The repository is pushed, but the submission artefacts are still untracked locally and the six "
-     "recorded commits are under the project owner's identity. Each teammate must make their own genuine "
-     "commit; no one can manufacture those contributions on their behalf."),
+     "The submission artefacts are tracked and pushed as of 2026-11-11. What is left is authorship: "
+     "measured with `git shortlog -sne`, all 24 commits are under the project owner's two identities "
+     "and 0 commit subjects carry an OPGA key. Each teammate must make their own genuine commit; no "
+     "one can manufacture those contributions on their behalf, and history cannot be back-filled. "
+     "README.md *1b. A teammate's first commit* is the handout they each run."),
 ]
 
 

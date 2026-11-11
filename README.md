@@ -145,6 +145,31 @@ git push -u origin main
 
 Every teammate runs `git clone`, then the Setup steps above. `git pull` afterwards keeps everyone on the same commit, and the commit history is the evidence of who did which module.
 
+**1b. A teammate's first commit.** This is what the *Instructions to students* row checks with `git shortlog -sne`: every member appearing as an author at least once. It cannot be done from the project owner's machine, because the identity in `git config` is what becomes the author. Each teammate, once they have been added as a collaborator (GitHub → the repository → Settings → Collaborators → Add people):
+
+```bash
+git clone https://github.com/<your-account>/-Online-Paying-Guest-Accommodation.git
+cd ./-Online-Paying-Guest-Accommodation
+git config user.name  "Their Registered Name"
+git config user.email "the address their GitHub account uses"
+```
+
+Paste the URL from the repository's **Code** button rather than typing it. The `./` before the folder name is not decoration: the repository's directory starts with a hyphen, so a bare `cd -Online-Paying-Guest-Accommodation` is parsed as options and fails with `cd: -O: invalid option`.
+
+Then they make their own change — one of the open rows carrying their name on the board — and publish it:
+
+```bash
+git pull --rebase origin main
+git add <only the files they changed>
+git status
+git commit -m "OPGA-142 design and run the FR-16 test case"
+git push origin main
+```
+
+Three conventions, both because they are honest and because a grader can verify them. The issue key goes at the **start of the subject line** (`OPGA-142 …`), which is what links the commit to the board. Never use a Smart Commit transition (`done #OPGA-142`): one keystroke moves somebody else's row on the sprint board. And `git status` before `git add`, never `git add -A`, so a commit carries the person's own work and nothing else.
+
+What does not earn the row: reformatting someone else's file, a commit the owner writes and attributes to a teammate, or a commit dated after the deadline for work submitted before it — history is dated and cannot be back-filled.
+
 **2. Same Wi-Fi, no hosting.** One person serves the app to the whole group:
 
 ```bash

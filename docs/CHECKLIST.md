@@ -55,7 +55,7 @@ contribution commits, the TA added as a repository collaborator, and both oral D
 | Applying design/architectural patterns | ✅ | §10.4–§10.7, restated in §2.5 of both generated reports. |
 | Testing | ✅ | 40 of 40 case rows executed and recorded; the browser-run subset is captured on video in [demo/](demo/README.md). |
 | UML diagrams (draw.io / StarUML) | ✅ | `.drawio` editable pages **and** PlantUML sources + SVG/PNG. |
-| Git / GitHub version control | 🟡 | The repository is pushed, but submission artefacts remain untracked locally and the six recorded commits are only under the project owner's identities. Track and push the artefacts; each teammate must make their own genuine contribution commit. |
+| Git / GitHub version control | 🟡 | The repository is pushed and the submission artefacts are tracked — 24 commits, measured with `git shortlog -sne` on 2026-11-11 — but all of them are under the project owner's two identities and **0** commit subjects carry an OPGA key, so nothing links history to the board. Each teammate must make their own genuine contribution commit; [../README.md](../README.md) *1b. A teammate's first commit* is the handout they run, and the one step that cannot happen from this workspace is adding their GitHub accounts as collaborators on the private repository. |
 | Own work only (plagiarism fails the course) | ✅ | Diagrams generated from this project's own `design.md`; code written against the audited implementation. Keep third-party code out. |
 
 ---
@@ -68,7 +68,11 @@ contribution commits, the TA added as a repository collaborator, and both oral D
    can be provisioned from this workspace. Use only a separate demo database, never personal data.
 2. **Teammate commits.** Teammates must create their own truthful commits under their own git
    identities; no one can manufacture those contributions on their behalf, and they cannot be
-   back-filled later. This is the only blocker that gets worse with every day it waits.
+   back-filled later. This is the only blocker that gets worse with every day it waits. It unblocks in
+   two steps, both outside this workspace: add each member's GitHub account as a collaborator on the
+   private repository, then have them run the *1b. A teammate's first commit* block in
+   [../README.md](../README.md#share-the-project-with-your-team) — the `git config` identity in the clone
+   is what becomes the commit author, so it has to be typed on their machine.
 3. **The two oral Discussions** (3 points each phase) and the TA as a repository collaborator. The
    Development tab of the board still reads *Source code management: Not set up* until the repo is
    connected — see OPGA-69 and OPGA-73.

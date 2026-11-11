@@ -93,22 +93,25 @@ all three are reachable.
   activated Sprint 1 while leaving its goal untouched. The goals live in the docs and in the
   discussion; say so out loud rather than letting an empty header speak for itself.
 - **Who owns what — now shown, but not in these files.** As of 2026-11-11 all 169 rows carry a real
-  assignee: **Omar Hani 117 / Haneen Hany 23 / Mohamed Yehya 14 / Mohamed Ahmed Ali 13 / Khaled
-  Shreef 2 / 0 unassigned**, with **0** rows where the assignee contradicts that row's own `owner-*`
-  label — measured over `/rest/api/3/search/jql`, not read off a widget. Three of those five render
-  under the name they chose for their own profile (**Mohamed Ali**, **Muhamed yehya**, **Khaled
-  shreef**) and one still renders as its invite's roll number, `692400805` = Haneen Hany. That
-  roll-number account **is** her — same person, same 23 rows — so this is a rendering gap, not an
-  attribution gap: it closes the moment she accepts the invite and signs in, and until then the
-  label `owner-haneen-hany` is the filter that reaches those rows. None of the captures here show
-  any of it: `05` was copied out while Summary → *Team workload* still read roughly
+  assignee: **Omar Hani 117 / haneenhany2020 23 / Muhamed yehya 14 / Mohamed Ali 13 / Khaled
+  shreef 2 / 0 unassigned**, with **0** rows where the assignee contradicts that row's own `owner-*`
+  label — measured over `/rest/api/3/search/jql`, not read off a widget. Those are the names the
+  accounts actually render, and every one of them is now an account created from that person's own
+  address: the gravatar hash in `avatarUrls` equals `md5(lowercased email)` for each, so **`3a097aa3…`**
+  is Haneen's `haneenhany2020@gmail.com`, **`c33c150…`** is `Muhamedyehya4@gmail.com`, **`300c3891…`**
+  is `mokamedo55pp@gmail.com` and **`7e7831c…`** is `Khaledshreef633@gmail.com`. The three invites to
+  `692400805@ecu.edu.eg`, `692400656@ecu.edu.eg` and `692501131@ecu.edu.eg` — which is why those
+  accounts render as digits, and why their hashes are exactly those roll numbers — were emptied and
+  carry **0 rows**. Two things still differ from what a capture shows. Her account carries the name
+  Atlassian derived from her email address rather than "Haneen Hany", a rendering gap and not an
+  attribution gap: same person, same 23 rows, and `labels = "owner-haneen-hany"` reaches them
+  whichever way the profile is named. None of the captures here show
   **59 % Unassigned / 41 % Omar Hani**, because only the implementation lead had an account.
   Say which state a capture is in, and recapture
   `05` before this pack is submitted. See [../README.md](../README.md) *Assignees* for how the change
-  was made and for the caveats that came with it: three of the four invited teammates have since
-  accepted and now render by the name on their own profile, Haneen's invite account has not, and the
-  reassignment ran through the implementation lead's session, so the history reads "Omar Hani
-  reassigned" rather than evidencing the teammates' own actions.
+  was made and for the caveats that came with it: the teammates' own accounts are the ones the rows
+  now point at, and the reassignment ran through the implementation lead's session, so the history
+  reads "Omar Hani reassigned" rather than evidencing the teammates' own actions.
 
 Deliberately **not** included: a Sprint 2 burndown chart. The sprint was never run, so its chart
 would be flat and would read as delivery evidence the team does not have.
