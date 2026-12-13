@@ -1,0 +1,147 @@
+<mxfile host="app.diagrams.net" agent="OPGA-Phase2" version="24.0.0">
+  <diagram id="impl-mvc" name="Implementation Class Diagram MVC">
+    <mxGraphModel dx="1800" dy="1180" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1160" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Implementation Class Diagram — MVC Pattern &amp; Applied Design Patterns (Java 21 / Spring Boot)" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="150" y="15" width="1500" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- VIEW LAYER -->
+        <mxCell id="b-view" value="View Layer — Thymeleaf HTML5 + Bootstrap 5.3 + Obsidian CSS (src/main/resources/templates)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;verticalAlign=top;spacingTop=8;fontSize=16;fontStyle=1;fontColor=#334155;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="1720" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="v-layout" value="&lt;b&gt;fragments/layout.html &amp; cards.html&lt;/b&gt;&lt;br&gt;data-theme, dir=ltr/rtl, navbar, flash alerts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="70" y="112" width="380" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="v-public" value="&lt;b&gt;home.html &amp; listings/{index, show}.html&lt;/b&gt;&lt;br&gt;Search grid, map links, contact gate, ratings" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="480" y="112" width="400" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="v-user" value="&lt;b&gt;auth/*, settings/index.html, listings/{form, mine, interests}&lt;/b&gt;&lt;br&gt;Profile, password, owner workspace, theme &amp; saved search" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="910" y="112" width="460" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="v-admin" value="&lt;b&gt;admin/* &amp; error/{400..500}.html&lt;/b&gt;&lt;br&gt;Moderation tables &amp; styled errors" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="112" width="330" height="58" as="geometry"/>
+        </mxCell>
+
+        <!-- CONTROLLER LAYER -->
+        <mxCell id="b-ctrl" value="Controller Layer — com.opga.web (Spring MVC @Controller + SecurityConfig / AccountStatusFilter)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;verticalAlign=top;spacingTop=8;fontSize=16;fontStyle=1;fontColor=#1E3A8A;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="215" width="1720" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-home" value="&lt;b&gt;HomeController&lt;/b&gt;&lt;br&gt;+ home(Model)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="65" y="262" width="190" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-auth" value="&lt;b&gt;AuthController&lt;/b&gt;&lt;br&gt;+ login(), register()&lt;br&gt;+ profile(), password()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="275" y="262" width="215" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-listing" value="&lt;b&gt;ListingController&lt;/b&gt;&lt;br&gt;+ index(), show(), create()&lt;br&gt;+ edit(), interest(), rate()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="510" y="262" width="240" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-owner" value="&lt;b&gt;OwnerController&lt;/b&gt;&lt;br&gt;+ mine(), interests()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="770" y="262" width="200" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-admin" value="&lt;b&gt;AdminController&lt;/b&gt;&lt;br&gt;+ dashboard(), users()&lt;br&gt;+ moderate(), remove()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="990" y="262" width="220" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-settings" value="&lt;b&gt;SettingsController&lt;/b&gt;&lt;br&gt;+ settings(), update()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="262" width="200" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-lang" value="&lt;b&gt;LanguageController&lt;/b&gt;&lt;br&gt;+ change()&lt;br&gt;+ GlobalModelAdvice" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="262" width="280" height="75" as="geometry"/>
+        </mxCell>
+
+        <!-- SERVICE + DESIGN PATTERNS LAYER -->
+        <mxCell id="b-svc" value="Application Service &amp; Design Patterns Layer — com.opga.service &amp; com.opga.config" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;verticalAlign=top;spacingTop=8;fontSize=16;fontStyle=1;fontColor=#166534;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="395" width="1720" height="275" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s-user" value="&lt;b&gt;UserService&lt;/b&gt;&lt;br&gt;+ register(), updateProfile()&lt;br&gt;+ changePassword()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="65" y="445" width="245" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-listing" value="&lt;b&gt;ListingService&lt;/b&gt;&lt;br&gt;+ search(), detail(), create()&lt;br&gt;+ addInterest(), rate(), update()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="330" y="445" width="275" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-admin" value="&lt;b&gt;AdminService&lt;/b&gt;&lt;br&gt;+ counts(), users()&lt;br&gt;+ moderateUser()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="625" y="445" width="235" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-saved" value="&lt;b&gt;SavedSearchService&lt;/b&gt;&lt;br&gt;+ save(), list(), remove()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="880" y="445" width="245" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-pref" value="&lt;b&gt;PreferenceService&lt;/b&gt;&lt;br&gt;+ find(), theme(), update()&lt;br&gt;+ saveLanguage()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="445" width="265" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-storage" value="&lt;b&gt;StorageService&lt;/b&gt;&lt;br&gt;+ storeAll() [magic bytes]&lt;br&gt;+ delete(), deleteAll()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="445" width="300" height="75" as="geometry"/>
+        </mxCell>
+
+        <!-- Design Patterns sub-band -->
+        <mxCell id="p-singleton" value="&lt;b&gt;«Singleton» AppConfig&lt;/b&gt;&lt;br&gt;- INSTANCE : AppConfig (Holder)&lt;br&gt;+ getInstance() : AppConfig" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#15803D;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="65" y="550" width="330" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-map" value="&lt;b&gt;«Delegation» MapLinkService&lt;/b&gt;&lt;br&gt;- delegate : MapProviderDelegate&lt;br&gt;GoogleMapsDelegate | AppleMapsDelegate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#15803D;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="425" y="550" width="405" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-notif" value="&lt;b&gt;«Delegation» NotificationService&lt;/b&gt;&lt;br&gt;- channel : NotificationChannel&lt;br&gt;IntentNotificationChannel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#15803D;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="860" y="550" width="380" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-obs" value="&lt;b&gt;«Observer» ListingSubject → ListingObserver&lt;/b&gt;&lt;br&gt;AuditLogObserver · InterestNotificationObserver · ListingMetricsObserver" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#15803D;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="550" width="460" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- REPOSITORY LAYER -->
+        <mxCell id="b-repo" value="Persistence Layer — com.opga.repository (Spring Data JPA Repositories + ListingSpecifications)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=2;verticalAlign=top;spacingTop=8;fontSize=16;fontStyle=1;fontColor=#334155;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="705" width="1720" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-all" value="UserRepository  |  ListingRepository  |  ListingPhotoRepository  |  InterestRepository  |  ListingRatingRepository  |  SavedSearchRepository  |  UserPreferenceRepository  |  ListingSpecifications" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="752" width="1665" height="58" as="geometry"/>
+        </mxCell>
+
+        <!-- DOMAIN MODEL LAYER -->
+        <mxCell id="b-dom" value="MVC Model / Domain Layer — com.opga.domain (JPA Entities + PersistableEnum Converters)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;verticalAlign=top;spacingTop=8;fontSize=16;fontStyle=1;fontColor=#78350F;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="865" width="1720" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-user" value="&lt;b&gt;User&lt;/b&gt;&lt;br&gt;Role, UserStatus" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="65" y="912" width="215" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-listing" value="&lt;b&gt;Listing&lt;/b&gt;&lt;br&gt;Currency, RoomType, Status" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="305" y="912" width="235" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-photo" value="&lt;b&gt;ListingPhoto&lt;/b&gt;&lt;br&gt;fileName" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="565" y="912" width="205" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-int" value="&lt;b&gt;Interest&lt;/b&gt;&lt;br&gt;(listing, user)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="795" y="912" width="205" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-rate" value="&lt;b&gt;ListingRating&lt;/b&gt;&lt;br&gt;scores 1..5, isDemo" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1025" y="912" width="225" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-pref" value="&lt;b&gt;UserPreference&lt;/b&gt;&lt;br&gt;Theme, LanguageCode" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1275" y="912" width="220" height="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-saved" value="&lt;b&gt;SavedSearch&lt;/b&gt;&lt;br&gt;label, filter bounds" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="912" width="210" height="58" as="geometry"/>
+        </mxCell>
+
+        <!-- Layer Arrows -->
+        <mxCell id="a1" value="renders view + DTO/ViewModels" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#475569;strokeWidth=2;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="b-ctrl" target="b-view">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="delegates transactional business logic" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#2563EB;strokeWidth=2;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b-ctrl" target="b-svc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" value="persists &amp; queries via Spring Data JPA" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#16A34A;strokeWidth=2;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b-svc" target="b-repo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" value="maps rows to JPA entities" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#D97706;strokeWidth=2;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b-repo" target="b-dom">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="Strict MVC separation: Controllers never issue SQL and return view names/redirects + ListingDetailView/ListingCard DTOs; Services enforce @Transactional boundaries, ownership checks, and Observer/Delegation/Singleton rules; Views never execute database queries." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;fontSize=14;align=left;spacingLeft=14;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1020" width="1720" height="65" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

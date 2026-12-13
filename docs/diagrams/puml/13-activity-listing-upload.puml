@@ -1,0 +1,36 @@
+@startuml
+!include style.puml
+title Activity Diagram — Publish / Edit Listing & Magic-Byte Photo Validation
+
+start
+:Owner submits listing form + optional photos + CSRF;
+:Validate title, price > 0, currency, room type & area;
+if (Fields valid?) then (no)
+  :Redisplay form with retained input & field errors;
+  stop
+else (yes)
+  :Persist Listing row inside @Transactional service;
+  while (More uploaded files?) is (yes)
+    if (Existing + new > 5 OR size > 5 MB?) then (yes)
+      :Throw UploadException;
+      :Delete stored files & roll back transaction;
+      :Redisplay form with error;
+      stop
+    else (no)
+      :Inspect magic bytes (JPG / PNG / WebP);
+      if (Signature valid?) then (no)
+        :Throw UploadException;
+        :Delete stored files & roll back transaction;
+        stop
+      else (yes)
+        :Write UUID filename to UPLOAD_DIR;
+        :Attach ListingPhoto entity;
+      endif
+    endif
+  endwhile (no)
+  :Commit Listing & ListingPhoto rows;
+  :Notify ListingSubject (CREATED / UPDATED);
+  :Redirect (PRG) to listing detail with flash;
+  stop
+endif
+@enduml

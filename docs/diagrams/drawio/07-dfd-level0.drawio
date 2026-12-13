@@ -1,0 +1,49 @@
+<mxfile host="app.diagrams.net" agent="OPGA-Phase2" version="24.0.0">
+  <diagram id="dfd-0" name="DFD Level 0 Context">
+    <mxGraphModel dx="1600" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="620" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Data-Flow Diagram — Level 0 (Context Diagram)" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="400" y="16" width="800" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="visitor" value="&lt;b&gt;Visitor / Seeker&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=2;fontSize=17;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="210" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="proc0" value="&lt;b&gt;0.0&lt;/b&gt;&lt;br&gt;&lt;b&gt;Online Paying Guest&lt;/b&gt;&lt;br&gt;&lt;b&gt;Accommodation System&lt;/b&gt;&lt;br&gt;(Spring Boot MVC Monolith)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=3;fontSize=17;fontColor=#1E1B4B;" vertex="1" parent="1">
+          <mxGeometry x="640" y="185" width="320" height="220" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="owner" value="&lt;b&gt;Accommodation Owner&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontSize=17;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="120" width="240" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="admin" value="&lt;b&gt;Administrator&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=17;fontColor=#7F1D1D;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="380" width="240" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="f1" value="Registration, login, search filters, saved searches, interest, ratings" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#2563EB;strokeWidth=2;fontSize=13;fontColor=#1E3A8A;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="visitor" target="proc0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f2" value="Filtered listings, ratings, map links, revealed owner contact" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#4F46E5;strokeWidth=2;fontSize=13;fontColor=#1E1B4B;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.72;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="proc0" target="visitor">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3" value="Listing details, up to 5 photos, status updates" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#16A34A;strokeWidth=2;fontSize=13;fontColor=#14532D;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=0.88;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="owner" target="proc0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f4" value="Owner workspace counts, interested seeker contacts, alerts" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#15803D;strokeWidth=2;fontSize=13;fontColor=#14532D;labelBackgroundColor=#FFFFFF;exitX=0.95;exitY=0.38;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="proc0" target="owner">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f5" value="Block/unblock/delete user, remove listing" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#DC2626;strokeWidth=2;fontSize=13;fontColor=#7F1D1D;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=0.95;entryY=0.65;entryDx=0;entryDy=0;" edge="1" parent="1" source="admin" target="proc0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f6" value="Platform counts, user/listing moderation lists" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#991B1B;strokeWidth=2;fontSize=13;fontColor=#7F1D1D;labelBackgroundColor=#FFFFFF;exitX=0.85;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="proc0" target="admin">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

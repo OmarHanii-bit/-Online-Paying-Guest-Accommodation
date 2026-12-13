@@ -1,0 +1,118 @@
+<mxfile host="app.diagrams.net" agent="OPGA-Phase2" version="24.0.0">
+  <diagram id="dfd-1" name="DFD Level 1">
+    <mxGraphModel dx="1720" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="960" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Data-Flow Diagram — Level 1 (Principal Processes &amp; Data Stores)" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="300" y="16" width="1120" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- External Entities -->
+        <mxCell id="e-visitor" value="&lt;b&gt;Visitor / Seeker&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=2;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="30" y="140" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-owner" value="&lt;b&gt;Listing Owner&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="30" y="420" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-admin" value="&lt;b&gt;Administrator&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="30" y="720" width="180" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Processes -->
+        <mxCell id="p1" value="&lt;b&gt;1.0 Account &amp; Auth&lt;/b&gt;&lt;br&gt;Register, BCrypt login,&lt;br&gt;profile, password, status check" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="470" y="90" width="290" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2" value="&lt;b&gt;2.0 Search &amp; Saved Searches&lt;/b&gt;&lt;br&gt;Area/type/currency/price filters,&lt;br&gt;sort, paging, named search CRUD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="470" y="250" width="290" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3" value="&lt;b&gt;3.0 Listing &amp; Photo Mgmt&lt;/b&gt;&lt;br&gt;Create/edit/status/delete,&lt;br&gt;magic-byte photo validation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="470" y="410" width="290" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4" value="&lt;b&gt;4.0 Interest, Contact Gate &amp; Ratings&lt;/b&gt;&lt;br&gt;Idempotent interest, owner contact gate,&lt;br&gt;1–5 community/demo ratings &amp; Observer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="470" y="570" width="290" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="p5" value="&lt;b&gt;5.0 Admin Moderation &amp; Settings&lt;/b&gt;&lt;br&gt;Counts, block/delete users, remove listings,&lt;br&gt;theme &amp; 6-language preferences" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="470" y="730" width="290" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Stores -->
+        <mxCell id="d1" value="&lt;b&gt;D1 | users&lt;/b&gt; (accounts, role, status)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="100" width="460" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="&lt;b&gt;D2 | listings &amp; listing_photos&lt;/b&gt; (+ UPLOAD_DIR files)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="270" width="460" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="d3" value="&lt;b&gt;D3 | interests &amp; listing_ratings&lt;/b&gt; (contact gate &amp; scores)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="470" width="460" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="d4" value="&lt;b&gt;D4 | user_preferences &amp; saved_searches&lt;/b&gt;" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="680" width="460" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- Flows -->
+        <mxCell id="f-v-p1" value="credentials / profile" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#2563EB;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="e-visitor" target="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f-v-p2" value="filters / results + map URLs" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#4F46E5;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="e-visitor" target="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f-v-p4" value="interest / rating / owner contact" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#D97706;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="e-visitor" target="p4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="210"/>
+              <mxPoint x="290" y="600"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f-o-p3" value="listing fields &amp; photos" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#16A34A;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="e-owner" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f-o-p4" value="interested seeker list &amp; count" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#B45309;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p4" target="e-owner">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="640"/>
+              <mxPoint x="350" y="485"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f-a-p5" value="moderation cmds / counts" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#DC2626;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="e-admin" target="p5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="f-p1-d1" value="read/write user" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#334155;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p1" target="d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f-p2-d2" value="query available listings" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#334155;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2" target="d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f-p2-d4" value="save/load filter set" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#334155;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2" target="d4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="880" y="315"/>
+              <mxPoint x="880" y="695"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f-p3-d2" value="listing &amp; photo CRUD" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#16A34A;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p3" target="d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f-p4-d3" value="interest &amp; rating rows" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#D97706;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p4" target="d3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f-p5-d1" value="block/delete cascades" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#DC2626;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p5" target="d1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1040" y="750"/>
+              <mxPoint x="1040" y="145"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f-p5-d4" value="theme, lang &amp; notify flags" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#334155;strokeWidth=2;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p5" target="d4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

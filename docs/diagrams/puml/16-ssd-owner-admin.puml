@@ -1,0 +1,32 @@
+@startuml
+!include style.puml
+title System Sequence Diagram (SSD) — Owner Listing Lifecycle & Admin Moderation
+autonumber
+
+actor Owner as O
+participant ":OPGA System" as SYS
+actor Administrator as A
+
+O -> SYS : createListing(title, desc, price, currency, area, address, roomType, photos[], csrf)
+loop validate each uploaded photo (max 5, <= 5 MB, JPG/PNG/WebP)
+  SYS -> SYS : verify magic bytes & generate UUID filename
+end
+alt valid submission
+  SYS --> O : 302 redirect to /listings/{id} + success flash
+else invalid field or photo signature
+  SYS --> O : rollback listing/files + redisplay form with errors
+end
+
+O -> SYS : changeListingStatus(listingId, "RESERVED" | "AVAILABLE", csrf)
+SYS --> O : updated availability status
+
+O -> SYS : viewInterestedSeekers(listingId)
+SYS --> O : active interested seekers (name, e-mail, phone)
+
+A -> SYS : moderateUser(targetUserId, "block" | "unblock" | "delete", csrf)
+alt self-moderation attempted
+  SYS --> A : error("You cannot change your own administrator account here.")
+else valid moderation target
+  SYS --> A : persisted status change / cascade delete + flash
+end
+@enduml

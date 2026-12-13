@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:attr="lang=${currentLanguage.dbValue()},dir=${dir},data-theme=${theme ?: 'dark'}">
+<head th:replace="~{fragments/layout :: head('Interests')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="main" class="shell">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-head">
+        <div>
+            <span class="eyebrow" th:text="${@messages.t('Interest received')}">Interest received</span>
+            <h1 th:text="${listing.title}">Sunlit private room in Maadi</h1>
+            <p>
+                <span th:text="${interests.size()}">0</span>
+                <span th:text="${@messages.t('people have expressed interest in this room.')}">people have expressed interest in this room.</span>
+            </p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-ghost btn-sm" th:href="@{/listings/{id}(id=${listing.id})}"
+               th:text="${@messages.t('View listing')}">View listing</a>
+            <a class="btn btn-ghost btn-sm" th:href="@{/my-listings}" th:text="${@messages.t('My listings')}">My listings</a>
+        </div>
+    </div>
+
+    <div class="table-wrap" th:if="${!interests.isEmpty()}">
+        <table class="data">
+            <thead>
+            <tr>
+                <th th:text="${@messages.t('Name')}">Name</th>
+                <th th:text="${@messages.t('Phone')}">Phone</th>
+                <th th:text="${@messages.t('Email')}">Email</th>
+                <th th:text="${@messages.t('Expressed')}">Expressed</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="interest : ${interests}">
+                <td>
+                    <span class="avatar" style="display:inline-grid; margin-inline-end:8px;"
+                          th:text="${@view.initials(interest.name())}">YA</span>
+                    <strong th:text="${interest.name()}">Yassin Adel</strong>
+                </td>
+                <td><a th:href="|tel:${interest.phone()}|" th:text="${interest.phone()}">+20 100 000 0003</a></td>
+                <td><a th:href="|mailto:${interest.email()}|" th:text="${interest.email()}">seeker@example.test</a></td>
+                <td class="muted" th:text="${@view.dateTime(interest.createdAt())}">11 Dec 2026, 10:00</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="empty" th:if="${interests.isEmpty()}">
+        <span class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 6h16v12H4z" stroke-linejoin="round"/>
+                <path d="m4 7 8 6 8-6" stroke-linejoin="round"/>
+            </svg>
+        </span>
+        <h3 th:text="${@messages.t('No interest yet')}">No interest yet</h3>
+        <p th:text="${@messages.t('When a seeker expresses interest, their contact details appear here.')}">
+            When a seeker expresses interest, their contact details appear here.
+        </p>
+        <a class="btn btn-ghost mt-8" th:href="@{/listings/{id}/edit(id=${listing.id})}"
+           th:text="${@messages.t('Improve this listing')}">Improve this listing</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

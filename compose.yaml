@@ -1,0 +1,42 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: pg_accommodation_java
+      MYSQL_USER: opga
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-opga-local-password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-opga-root-password}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-opga-root-password}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  app:
+    build: .
+    environment:
+      DB_URL: jdbc:mysql://db:3306/pg_accommodation_java?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+      DB_USER: opga
+      DB_PASS: ${MYSQL_PASSWORD:-opga-local-password}
+      UPLOAD_DIR: /app/uploads
+      SECURE_COOKIES: "false"
+      THYMELEAF_CACHE: "true"
+    ports:
+      - "8080:8080"
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
+  uploads:

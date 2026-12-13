@@ -1,0 +1,37 @@
+@startuml
+!include style.puml
+title Detailed MVC Sequence — Publish Listing with Photo Validation Loop & Observer
+autonumber
+
+actor Owner
+participant "ListingController" as C
+participant "ListingService" as S
+participant "StorageService" as ST
+participant "ListingRepository" as LR
+participant "ListingSubject" as SUB
+database "MySQL & UPLOAD_DIR" as STORE
+
+Owner -> C : POST /listings/new (ListingForm + MultipartFile[], CSRF)
+C -> C : Bean Validation + enum checks
+alt Validation errors
+  C --> Owner : render listings/form with field errors
+else Valid form
+  C -> S : create(ownerId, form)
+  S -> LR : saveAndFlush(listing)
+  S -> ST : storeAll(photos, 0)
+  loop For each uploaded photo (max AppConfig.MAX_PHOTOS_PER_LISTING = 5)
+    ST -> ST : check size <= 5 MB & magic bytes (JPG/PNG/WebP)
+    alt Invalid image signature or count > 5
+      ST -> STORE : delete any stored files in batch
+      ST --> S : throw UploadException
+      S --> C : transaction rolled back
+      C --> Owner : render listings/form with upload error
+    else Valid image
+      ST -> STORE : write UUID filename to UPLOAD_DIR
+    end
+  end
+  S -> LR : saveAndFlush(listing + ListingPhoto rows)
+  S -> SUB : notifyObservers(CREATED)
+  C --> Owner : 302 redirect /listings/{id} + "Accommodation created."
+end
+@enduml

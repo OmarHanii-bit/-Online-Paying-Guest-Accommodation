@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPGA Project Poster — Online Paying Guest Accommodation</title>
+<style>
+  @page {
+    size: 60cm 100cm;
+    margin: 0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 60cm;
+    height: 100cm;
+    background: #0B0D12;
+    color: #E8EAF0;
+    font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans Arabic', sans-serif;
+    overflow: hidden;
+  }
+  .poster {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    padding: 3cm;
+    background: #0B0D12;
+    display: flex;
+    flex-direction: column;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2cm;
+    border-bottom: 1px solid #2A2F3A;
+    padding-bottom: 1cm;
+  }
+  .logo-text {
+    font-size: 5cm;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #B8A4FF 0%, #48C78E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .logo-sub {
+    font-size: 1.5cm;
+    color: #B8A4FF;
+    margin-top: 0.5cm;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .poster-images {
+    display: flex;
+    gap: 1cm;
+    align-items: flex-start;
+  }
+  .poster-images img {
+    width: 12cm;
+    height: 9cm;
+    object-fit: cover;
+    border: 3px solid #2A2F3A;
+    box-shadow: 0 0 20px rgba(184, 164, 255, 0.3);
+    border-radius: 8px;
+    background: #151820;
+  }
+  .title-section {
+    margin-bottom: 2.5cm;
+    text-align: center;
+  }
+  .project-title {
+    font-size: 7cm;
+    font-weight: 900;
+    line-height: 0.95;
+    margin-bottom: 1cm;
+    letter-spacing: -3px;
+  }
+  .project-title span {
+    display: block;
+  }
+  .project-title .accent {
+    color: #B8A4FF;
+  }
+  .project-subtitle {
+    font-size: 2.5cm;
+    color: #A5AEBF;
+    line-height: 1.4;
+    max-width: 45cm;
+    margin: 0 auto 0.5cm auto;
+  }
+  .project-tagline {
+    font-size: 1.8cm;
+    color: #48C78E;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .abstract-section {
+    margin-bottom: 2.5cm;
+    background: linear-gradient(180deg, #151820 0%, #0F121A 100%);
+    border: 1px solid #2A2F3A;
+    border-radius: 12px;
+    padding: 2cm;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8cm;
+    margin-bottom: 1.2cm;
+    padding-bottom: 0.8cm;
+    border-bottom: 1px solid #2A2F3A;
+  }
+  .section-number {
+    font-size: 2cm;
+    font-weight: 900;
+    color: #B8A4FF;
+  }
+  .section-title {
+    font-size: 2.5cm;
+    font-weight: 800;
+    color: #E8EAF0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .abstract-text {
+    font-size: 1.6cm;
+    line-height: 1.6;
+    color: #C9CED6;
+    text-align: justify;
+    max-width: 52cm;
+    margin: 0 auto;
+  }
+  .abstract-text p {
+    margin-bottom: 0.8cm;
+  }
+  .abstract-text p:last-child { margin-bottom: 0; }
+  .highlight {
+    color: #B8A4FF;
+    font-weight: 700;
+  }
+  .features-section {
+    margin-bottom: 2.5cm;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5cm;
+    margin-top: 1cm;
+  }
+  .feature-card {
+    background: linear-gradient(180deg, #151820 0%, #0F121A 100%);
+    border: 1px solid #2A2F3A;
+    border-radius: 10px;
+    padding: 1.5cm;
+  }
+  .feature-icon {
+    font-size: 2.5cm;
+    margin-bottom: 0.8cm;
+    display: block;
+  }
+  .feature-title {
+    font-size: 1.6cm;
+    font-weight: 800;
+    color: #E8EAF0;
+    margin-bottom: 0.5cm;
+    display: block;
+  }
+  .feature-desc {
+    font-size: 1.2cm;
+    color: #A5AEBF;
+    line-height: 1.5;
+  }
+  .tech-section {
+    margin-bottom: 2.5cm;
+  }
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1cm;
+    margin-top: 1cm;
+  }
+  .tech-item {
+    background: #151820;
+    border: 1px solid #2A2F3A;
+    border-radius: 8px;
+    padding: 1.2cm;
+    text-align: center;
+  }
+  .tech-name {
+    font-size: 1.4cm;
+    font-weight: 700;
+    color: #B8A4FF;
+    display: block;
+    margin-bottom: 0.3cm;
+  }
+  .tech-detail {
+    font-size: 1.1cm;
+    color: #A5AEBF;
+  }
+  .arch-section {
+    margin-bottom: 2.5cm;
+  }
+  .arch-diagram {
+    background: #151820;
+    border: 1px solid #2A2F3A;
+    border-radius: 10px;
+    padding: 1.5cm;
+    margin-top: 1cm;
+    font-family: 'Courier New', monospace;
+    font-size: 1cm;
+    line-height: 1.6;
+    color: #A5AEBF;
+    overflow-x: auto;
+    max-height: 12cm;
+  }
+  .arch-diagram .title {
+    color: #B8A4FF;
+    font-size: 1.3cm;
+    font-weight: 700;
+    margin-bottom: 0.8cm;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: left;
+  }
+  .footer {
+    margin-top: auto;
+    border-top: 2px solid #B8A4FF;
+    padding-top: 1.5cm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-title {
+    font-size: 2.5cm;
+    font-weight: 800;
+    color: #E8EAF0;
+    margin-bottom: 1.5cm;
+    letter-spacing: 2px;
+  }
+  .team-table {
+    border-collapse: separate;
+    border-spacing: 0 0.4cm;
+    margin-bottom: 1.5cm;
+  }
+  .team-table td {
+    padding: 0.4cm 1cm;
+    font-size: 1.4cm;
+    color: #C9CED6;
+    border-bottom: 1px solid #2A2F3A;
+  }
+  .team-table td:first-child {
+    font-weight: 700;
+    color: #B8A4FF;
+    width: 4cm;
+  }
+  .team-table td:nth-child(2) {
+    color: #A5AEBF;
+    width: 3cm;
+  }
+  .team-table tr:last-child td {
+    border-bottom: none;
+  }
+  .footer-note {
+    font-size: 1.2cm;
+    color: #6B7280;
+    margin-top: 1cm;
+  }
+  .footer-note b {
+    color: #B8A4FF;
+  }
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- ============ HEADER ============ -->
+  <div class="header">
+    <div class="branding">
+      <div class="logo-text">OPGA</div>
+      <div class="logo-sub">Online Paying Guest Accommodation</div>
+    </div>
+    <div class="poster-images">
+      <img src="docs/diagrams/png/01-system-architecture.png" alt="System Architecture Diagram" />
+      <img src="docs/diagrams/png/04-erd-physical.png" alt="ERD Diagram" />
+    </div>
+  </div>
+
+  <!-- ============ TITLE SECTION ============ -->
+  <div class="title-section">
+    <div class="project-title">
+      <span>Online Paying Guest</span>
+      <span class="accent">Accommodation Platform</span>
+      <span>Phase 2 — Java 21 &amp; Spring Boot 3.5 Rebuild</span>
+    </div>
+    <div class="project-subtitle">
+      A complete server-rendered accommodation platform connecting seekers, owners, and administrators
+      with secure contact disclosure, six-language localisation (including Arabic RTL), and the Obsidian Black
+      design system. Built with three architectural patterns — Client-Server, Data-Centred Repository, and MVC —
+      plus Singleton, Delegation, and Observer design patterns.
+    </div>
+    <div class="project-tagline">Student Project · Phase 2 · Ready for Submission</div>
+  </div>
+  <!-- ============ ABSTRACT ============ -->
+  <div class="abstract-section">
+    <div class="section-header">
+      <div class="section-number">01</div>
+      <div class="section-title">Project Abstract</div>
+    </div>
+    <div class="abstract-text">
+      <p><span class="highlight">Problem Statement:</span> Students and workers struggle to find verified,
+      longer-term paying-guest accommodation. Owners lack a simple platform to advertise and manage listings,
+      and administrators have no moderation tools. Phase 1 used PHP; Phase 2 rebuilds the entire system in
+      Java 21 with Spring Boot 3.5, preserving all 21 functional requirements while adding enterprise-grade
+      security, transactional correctness, and the Obsidian Black design system.</p>
+      <p><span class="highlight">Solution:</span> OPGA Phase 2 is a modular monolith serving thin browser
+      clients over HTTPS. Three architectural patterns work together: <span class="highlight">Client-Server</span>
+      for centralized authority, <span class="highlight">Data-Centred Repository</span> for immediate consistency
+      across one MySQL 8 database, and <span class="highlight">MVC</span> for clean separation of routing,
+      domain logic, and views. Three object-oriented design patterns — <span class="highlight">Singleton</span>
+      (configuration/connection), <span class="highlight">Delegation</span> (map/notification providers),
+      and <span class="highlight">Observer</span> (interest/audit/metrics notifications) — decouple concerns
+      and enable runtime provider swapping.</p>
+      <p><span class="highlight">Key Outcomes:</span> 9 implemented modules (exceeds the 5-module minimum),
+      21 functional requirements covered, 14 non-functional requirements addressed, 30 automated tests with
+      zero failures, 69 HTTP smoke checks passed, 21 UML diagrams (Draw.io + PlantUML) with zero clipping,
+      responsive dark/light UI with Arabic RTL, and this print-ready poster. The system is production-ready
+      for free/student hosting with a single executable JAR.</p>
+    </div>
+  </div>
+
+  <!-- ============ KEY FEATURES ============ -->
+  <div class="features-section">
+    <div class="section-header">
+      <div class="section-number">02</div>
+      <div class="section-title">Key Features</div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🔐</span>
+        <span class="feature-title">Secure Authentication</span>
+        <span class="feature-desc">BCrypt(12) hashing, CSRF protection, session management, role-based access control</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🏠</span>
+        <span class="feature-title">Listing Management</span>
+        <span class="feature-desc">Create, edit, delete listings with up to 5 photos (≤5 MB each), status toggle (available/reserved/rented)</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔍</span>
+        <span class="feature-title">Smart Search</span>
+        <span class="feature-desc">Search by area, room type, currency (EGP/EUR/USD), price range with pagination and sorting</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📞</span>
+        <span class="feature-title">Contact Disclosure</span>
+        <span class="feature-desc">Owner phone/email revealed only after seeker records interest; owner and admin always have access</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">⭐</span>
+        <span class="feature-title">Ratings &amp; Reviews</span>
+        <span class="feature-desc">1–5 star listing and owner ratings, one per user per listing, aggregate scores with counts</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">👨‍💼</span>
+        <span class="feature-title">Admin Moderation</span>
+        <span class="feature-desc">Platform counts, user block/unblock/delete, listing removal, styled 403 access control</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💾</span>
+        <span class="feature-title">Saved Searches</span>
+        <span class="feature-desc">Named searches with filters, unique per user, persist across sessions</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌍</span>
+        <span class="feature-title">6 Languages + RTL</span>
+        <span class="feature-desc">English, Arabic (RTL), French, Italian, German, Spanish; dark/light theme; 215 keys per catalogue</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📱</span>
+        <span class="feature-title">Responsive Design</span>
+        <span class="feature-desc">Mobile-first from 360 px to desktop, Bootstrap 5.3, Obsidian Black theme, no-JavaScript fallback</span>
+  <!-- ============ TECHNOLOGY STACK ============ -->
+  <div class="tech-section">
+    <div class="section-header">
+      <div class="section-number">03</div>
+      <div class="section-title">Technology Stack</div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-item">
+        <span class="tech-name">Java 21</span>
+        <span class="tech-detail">Language &amp; Runtime</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-name">Spring Boot 3.5</span>
+        <span class="tech-detail">Framework + Embedded Tomcat</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-name">Spring Security 6</span>
+        <span class="tech-detail">Auth, CSRF, Authorization</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-name">Spring Data JPA</span>
+        <span class="tech-detail">Hibernate 6 + Repositories</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-name">MySQL 8</span>
+        <span class="tech-detail">7 Tables, utf8mb4, Flyway</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-name">Thymeleaf</span>
+        <span class="tech-detail">Server-rendered Views</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-name">Bootstrap 5.3</span>
+        <span class="tech-detail">Responsive UI + RTL</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-name">Obsidian CSS</span>
+        <span class="tech-detail">Dark/Light Design System</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SYSTEM ARCHITECTURE ============ -->
+  <div class="arch-section">
+    <div class="section-header">
+      <div class="section-number">04</div>
+      <div class="section-title">System Architecture</div>
+    </div>
+    <div class="arch-diagram">
+      <div class="title">Three Architectural Patterns Applied</div>
+Browser (Bootstrap 5 UI) ── HTTP/HTTPS ──► Java FrontController Servlet
+                                       │
+                         ┌─────────────┼─────────────┐
+                         ▼             ▼             ▼
+                    Controllers   Models/DAOs     Views
+                    (Auth, Listing,  (User, Listing,  (Thymeleaf +
+                     Admin, Settings)  Interest, etc.)  Bootstrap)
+                         │             │
+                         └─────────────┴─────────────┘
+                                       ▼
+                             MySQL 8 (7 Tables)
+                                       │
+                    ┌──────────────────┼──────────────────┐
+                    ▼                  ▼                  ▼
+                Singleton          Delegation          Observer
+               (AppConfig,      (MapLinkService,   (ListingSubject →
+                DatabaseConnection)  NotificationService) AuditLogObserver)
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <div class="footer">
+    <div class="footer-title">Project Team — Phase 2</div>
+    <table class="team-table">
+      <tr>
+        <td>Omar Hani Mohamed (F1)</td>
+        <td>692400470</td>
+      </tr>
+      <tr>
+        <td>Haneen Hany (H2)</td>
+        <td>692400805</td>
+      </tr>
+      <tr>
+        <td>Khaled Shreef Abobakr (F4)</td>
+        <td>692400266</td>
+      </tr>
+      <tr>
+        <td>Mohamed Yehya (F1)</td>
+        <td>692501131</td>
+      </tr>
+      <tr>
+        <td>Mohamed Ahmed Ali (H1)</td>
+        <td>692400656</td>
+      </tr>
+    </table>
+    <div class="footer-note">
+      <b>Online Paying Guest Accommodation (OPGA) — Project 15</b> · Egyptian Chinese University —
+      Faculty of Computers and Information Systems · Phase 2 Submission · Ready for Print
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
+      </div>
+    </div>
+  </div>

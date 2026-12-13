@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:attr="lang=${currentLanguage.dbValue()},dir=${dir},data-theme=${theme ?: 'dark'}">
+<head th:replace="~{fragments/layout :: head(${listing == null ? 'Post accommodation' : 'Edit listing'})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="main" class="shell">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-head">
+        <div>
+            <span class="eyebrow" th:text="${listing == null ? @messages.t('New listing') : @messages.t('Edit listing')}">
+                New listing
+            </span>
+            <h1 th:text="${listing == null ? @messages.t('Post accommodation') : @messages.t('Edit your listing')}">
+                Post accommodation
+            </h1>
+            <p th:text="${@messages.t('Clear photos and an honest description help seekers decide quickly.')}">
+                Clear photos and an honest description help seekers decide quickly.
+            </p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-ghost btn-sm" th:href="${listing == null} ? @{/my-listings} : @{/listings/{id}(id=${listing.id})}"
+               th:text="${@messages.t('Cancel')}">Cancel</a>
+        </div>
+    </div>
+
+    <div class="settings-grid">
+        <div class="settings-stack">
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 th:text="${@messages.t('Room details')}">Room details</h2>
+                        <p class="muted small mb-0" th:text="${@messages.t('All fields are required unless marked optional.')}">
+                            All fields are required unless marked optional.
+                        </p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="alert alert-error" th:if="${formError != null}" role="alert">
+                        <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5" stroke-linecap="round"/>
+                        </svg>
+                        <span th:text="${formError}">A photo could not be uploaded.</span>
+                    </div>
+
+                    <form method="post" enctype="multipart/form-data" th:object="${form}"
+                          th:action="${listing == null} ? @{/listings/new} : @{/listings/{id}/edit(id=${listing.id})}">
+                        <div class="alert alert-error" th:if="${#fields.hasAnyErrors()}" role="alert">
+                            <span th:text="${@messages.t('Please check the highlighted fields.')}">Please check the highlighted fields.</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="field full" th:classappend="${#fields.hasErrors('title')} ? 'field-error'">
+                                <label for="title" th:text="${@messages.t('Title')}">Title</label>
+                                <input class="input" id="title" type="text" th:field="*{title}" required maxlength="160"
+                                       th:placeholder="${@messages.t('Sunlit private room in Maadi')}">
+                                <p class="form-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Enter a title.</p>
+                            </div>
+                            <div class="field full" th:classappend="${#fields.hasErrors('description')} ? 'field-error'">
+                                <label for="description" th:text="${@messages.t('Description')}">Description</label>
+                                <textarea class="textarea" id="description" th:field="*{description}" required maxlength="10000"
+                                          th:placeholder="${@messages.t('Describe the room, the flat, the building and what is included.')}"></textarea>
+                                <span class="hint" th:text="${@messages.t('Up to 10,000 characters. Mention utilities, transport and house rules.')}">
+                                    Up to 10,000 characters. Mention utilities, transport and house rules.
+                                </span>
+                                <p class="form-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Enter a description.</p>
+                            </div>
+                            <div class="field" th:classappend="${#fields.hasErrors('price')} ? 'field-error'">
+                                <label for="price" th:text="${@messages.t('Monthly price')}">Monthly price</label>
+                                <input class="input" id="price" type="number" min="0.01" step="0.01" th:field="*{price}" required
+                                       placeholder="8500.00">
+                                <p class="form-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Enter a price.</p>
+                            </div>
+                            <div class="field" th:classappend="${#fields.hasErrors('currency')} ? 'field-error'">
+                                <label for="currency" th:text="${@messages.t('Currency')}">Currency</label>
+                                <select class="select" id="currency" th:field="*{currency}" required>
+                                    <option value="EGP">EGP</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="USD">USD</option>
+                                </select>
+                                <p class="form-error" th:if="${#fields.hasErrors('currency')}" th:errors="*{currency}">Choose a currency.</p>
+                            </div>
+                            <div class="field" th:classappend="${#fields.hasErrors('roomType')} ? 'field-error'">
+                                <label for="roomType" th:text="${@messages.t('Room type')}">Room type</label>
+                                <select class="select" id="roomType" th:field="*{roomType}" required>
+                                    <option value="" th:text="${@messages.t('Select a room type')}">Select a room type</option>
+                                    <option value="private" th:text="${@messages.t('Private')}">Private</option>
+                                    <option value="shared" th:text="${@messages.t('Shared')}">Shared</option>
+                                    <option value="studio" th:text="${@messages.t('Studio')}">Studio</option>
+                                </select>
+                                <p class="form-error" th:if="${#fields.hasErrors('roomType')}" th:errors="*{roomType}">Choose a room type.</p>
+                            </div>
+                            <div class="field" th:classappend="${#fields.hasErrors('area')} ? 'field-error'">
+                                <label for="area" th:text="${@messages.t('Area')}">Area</label>
+                                <input class="input" id="area" type="text" th:field="*{area}" required maxlength="120"
+                                       th:placeholder="${@messages.t('Maadi')}">
+                                <p class="form-error" th:if="${#fields.hasErrors('area')}" th:errors="*{area}">Enter an area.</p>
+                            </div>
+                            <div class="field full" th:classappend="${#fields.hasErrors('address')} ? 'field-error'">
+                                <label for="address" th:text="${@messages.t('Address')}">Address</label>
+                                <input class="input" id="address" type="text" th:field="*{address}" required maxlength="255"
+                                       th:placeholder="${@messages.t('12 Road 9, Maadi, Cairo')}">
+                                <span class="hint" th:text="${@messages.t('Include enough detail for a map search. The full address is shown on the listing.')}">
+                                    Include enough detail for a map search. The full address is shown on the listing.
+                                </span>
+                                <p class="form-error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}">Enter an address.</p>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="field">
+                            <label for="photos" th:text="${@messages.t('Photos (optional)')}">Photos (optional)</label>
+                            <input class="input" id="photos" name="photos" type="file" multiple
+                                   accept="image/jpeg,image/png,image/webp">
+                            <span class="hint" th:text="${@messages.t('Up to five photos in total, 5 MB each. JPG, PNG or WebP only.')}">
+                                Up to five photos in total, 5 MB each. JPG, PNG or WebP only.
+                            </span>
+                        </div>
+
+                        <div th:if="${!existingPhotos.isEmpty()}" class="mt-16">
+                            <span class="label" th:text="${@messages.t('Current photos')}">Current photos</span>
+                            <div class="detail-gallery mt-8" style="grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));">
+                                <img class="thumb" th:each="photo : ${existingPhotos}"
+                                     th:src="@{/uploads/{name}(name=${photo})}" alt="" loading="lazy">
+                            </div>
+                            <p class="muted small mt-8" th:text="${@messages.t('New photos are added to the current ones. Remove a listing to remove its photos.')}">
+                                New photos are added to the current ones. Remove a listing to remove its photos.
+                            </p>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit"
+                                    th:text="${listing == null ? @messages.t('Publish listing') : @messages.t('Save changes')}">
+                                Publish listing
+                            </button>
+                            <a class="btn btn-ghost" th:href="${listing == null} ? @{/my-listings} : @{/listings/{id}(id=${listing.id})}"
+                               th:text="${@messages.t('Cancel')}">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <aside class="settings-stack">
+            <div class="panel panel-pad panel-quiet">
+                <h3 th:text="${@messages.t('A good listing')}">A good listing</h3>
+                <p class="muted small" th:text="${@messages.t('Say what is included, how far the transport is, and who else lives in the flat.')}">
+                    Say what is included, how far the transport is, and who else lives in the flat.
+                </p>
+                <p class="muted small mb-0" th:text="${@messages.t('Seekers see the first photo in search results, so lead with the room itself.')}">
+                    Seekers see the first photo in search results, so lead with the room itself.
+                </p>
+            </div>
+            <div class="panel panel-pad panel-quiet" th:if="${listing != null}">
+                <h3 th:text="${@messages.t('Availability')}">Availability</h3>
+                <p class="muted small" th:text="${@messages.t('Change the status from My listings. Removed listings disappear from search.')}">
+                    Change the status from My listings. Removed listings disappear from search.
+                </p>
+                <a class="btn btn-ghost btn-sm btn-block" th:href="@{/my-listings}"
+                   th:text="${@messages.t('Manage availability')}">Manage availability</a>
+            </div>
+        </aside>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

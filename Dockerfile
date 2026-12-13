@@ -1,24 +1,36 @@
-FROM php:8.2-apache
+# syntax=docker/dockerfile:1
 
-ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+# ---- Build stage ----------------------------------------------------------
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /workspace
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends libonig-dev libonig5 \
-    && docker-php-ext-install pdo_mysql mbstring \
-    && a2enmod rewrite \
-    && sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
-    && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
-    && apt-get purge -y --auto-remove libonig-dev \
-    && rm -rf /var/lib/apt/lists/*
+# Resolve dependencies first so source changes do not invalidate the cache.
+COPY pom.xml .
+RUN mvn -B -q dependency:go-offline
 
-WORKDIR /var/www/html
+COPY src ./src
+RUN mvn -B -q clean package -DskipTests
 
-COPY . /var/www/html/
-COPY tools/deploy/railway-entrypoint.sh /usr/local/bin/railway-entrypoint
+# ---- Runtime stage --------------------------------------------------------
+FROM eclipse-temurin:21-jre-jammy
+WORKDIR /app
 
-RUN chmod +x /usr/local/bin/railway-entrypoint \
-    && mkdir -p public/uploads \
-    && chown -R www-data:www-data public/uploads
+RUN groupadd --system opga \
+    && useradd --system --gid opga --home-dir /app --shell /usr/sbin/nologin opga \
+    && mkdir -p /app/uploads \
+    && chown -R opga:opga /app
 
+COPY --from=build --chown=opga:opga /workspace/target/opga.jar /app/opga.jar
+
+ENV UPLOAD_DIR=/app/uploads \
+    PORT=8080 \
+    SECURE_COOKIES=true \
+    THYMELEAF_CACHE=true \
+    JAVA_TOOL_OPTIONS="-XX:+UseSerialGC -XX:MaxRAMPercentage=75 -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=20"
+
+USER opga
 EXPOSE 8080
-CMD ["/usr/local/bin/railway-entrypoint"]
+
+VOLUME ["/app/uploads"]
+
+ENTRYPOINT ["java", "-jar", "/app/opga.jar"]

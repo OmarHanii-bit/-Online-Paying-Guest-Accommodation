@@ -1,0 +1,40 @@
+@startuml
+!include style.puml
+title Activity Diagram — Registration, Authentication & Admin Moderation
+
+start
+if (Flow?) then (Register & Login)
+  :Submit name, e-mail, phone & password (>= 8 chars) + CSRF;
+  if (Valid & e-mail unique?) then (no)
+    :Redisplay errors (no account created);
+    stop
+  else (yes)
+    :Encode password with BCrypt (cost 12) & save ACTIVE USER;
+    :Authenticate via DaoAuthenticationProvider;
+    if (Account status == BLOCKED?) then (yes)
+      :Reject login with blocked notice;
+      stop
+    else (no)
+      :Issue HttpOnly session & redirect to /listings;
+      stop
+    endif
+  endif
+else (Admin Moderation)
+  :Verify ROLE_ADMIN & CSRF token;
+  if (Target user == actor admin?) then (yes)
+    :Reject self-moderation with flash error;
+    stop
+  else (no)
+    if (Operation == block?) then (yes)
+      :Set status = BLOCKED;
+      note right: AccountStatusFilter invalidates\nactive sessions on next request
+    elseif (Operation == unblock?) then (yes)
+      :Set status = ACTIVE;
+    else (delete user or remove listing)
+      :Cascade delete DB rows & unlink UPLOAD_DIR photos;
+    endif
+    :Redirect to moderation list with flash;
+    stop
+  endif
+endif
+@enduml

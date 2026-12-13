@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:attr="lang=${currentLanguage.dbValue()},dir=${dir},data-theme=${theme ?: 'dark'}">
+<head th:replace="~{fragments/layout :: head('Review listings')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="main" class="shell">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-head">
+        <div>
+            <span class="eyebrow" th:text="${@messages.t('Administration')}">Administration</span>
+            <h1 th:text="${@messages.t('Review listings')}">Review listings</h1>
+            <p th:text="${@messages.t('Check scores and interest, open a listing, or remove it permanently.')}">
+                Check scores and interest, open a listing, or remove it permanently.
+            </p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-ghost btn-sm" th:href="@{/admin}" th:text="${@messages.t('Overview')}">Overview</a>
+            <a class="btn btn-ghost btn-sm" th:href="@{/admin/users}" th:text="${@messages.t('Manage users')}">Manage users</a>
+        </div>
+    </div>
+
+    <div class="table-wrap" th:if="${!listings.isEmpty()}">
+        <table class="data">
+            <thead>
+            <tr>
+                <th th:text="${@messages.t('Listing')}">Listing</th>
+                <th th:text="${@messages.t('Owner')}">Owner</th>
+                <th th:text="${@messages.t('Price')}">Price</th>
+                <th th:text="${@messages.t('Status')}">Status</th>
+                <th th:text="${@messages.t('Interests')}">Interests</th>
+                <th th:text="${@messages.t('Community ratings')}">Community ratings</th>
+                <th th:text="${@messages.t('Actions')}">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="listing : ${listings}" th:with="summary=${ratings.get(listing.id)}">
+                <td>
+                    <strong>
+                        <a th:href="@{/listings/{id}(id=${listing.id})}" th:text="${listing.title}">Room in Maadi</a>
+                    </strong>
+                    <div class="muted small">
+                        <span th:text="${listing.area}">Maadi</span> ·
+                        <span th:text="${@view.roomTypeLabel(listing.roomType)}">Private</span>
+                    </div>
+                </td>
+                <td>
+                    <span th:text="${listing.owner.name}">Nour Hassan</span>
+                    <div class="muted small" th:text="${listing.owner.email}">owner@example.test</div>
+                </td>
+                <td class="mono" th:text="${@view.money(listing.price, listing.currency)}">EGP 8,500.00</td>
+                <td>
+                    <span class="pill" th:classappend="${listing.status.name() == 'AVAILABLE' ? 'pill-success' : (listing.status.name() == 'RESERVED' ? 'pill-warning' : '')}"
+                          th:text="${@view.statusLabel(listing.status)}">Available</span>
+                </td>
+                <td th:text="${interestCounts.get(listing.id)}">0</td>
+                <td>
+                    <span th:if="${summary != null and summary.hasCommunity()}"
+                          th:text="${@view.average(summary.communityListingAverage()) + ' / 5'}">4.8 / 5</span>
+                    <span class="muted" th:if="${summary == null or !summary.hasCommunity()}"
+                          th:text="${@messages.t('None yet')}">None yet</span>
+                    <div class="muted small" th:if="${summary != null and summary.hasDemo()}"
+                         th:text="${@messages.t('Includes sample scores')}">Includes sample scores</div>
+                </td>
+                <td>
+                    <div class="actions">
+                        <a class="btn btn-ghost btn-sm" th:href="@{/listings/{id}(id=${listing.id})}"
+                           th:text="${@messages.t('View')}">View</a>
+                        <form method="post" th:action="@{/admin/listings/{id}/remove(id=${listing.id})}"
+                              th:attr="data-confirm=${#messages.msg('Permanently remove this listing?')}">
+                            <button class="btn btn-danger btn-sm" type="submit" th:text="${@messages.t('Remove')}">Remove</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="empty" th:if="${listings.isEmpty()}">
+        <h3 th:text="${@messages.t('No listings to review')}">No listings to review</h3>
+        <p th:text="${@messages.t('Published rooms will appear here for moderation.')}">
+            Published rooms will appear here for moderation.
+        </p>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

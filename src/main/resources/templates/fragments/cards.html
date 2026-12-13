@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<article th:fragment="card(card)" class="listing-card">
+    <a class="listing-media" th:href="@{/listings/{id}(id=${card.id()})}"
+       th:aria-label="${card.title()}">
+        <img th:if="${card.photo() != null}" th:src="@{/uploads/{name}(name=${card.photo()})}"
+             th:alt="${card.title()}" loading="lazy">
+        <span class="media-fallback" th:if="${card.photo() == null}" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M4 20V9l8-5 8 5v11" stroke-linejoin="round"/>
+                <path d="M9 20v-6h6v6" stroke-linejoin="round"/>
+            </svg>
+        </span>
+        <span class="media-badge">
+            <span class="status-dot" th:classappend="${#strings.toLowerCase(card.status().name())}"></span>
+            <span th:text="${@view.statusLabel(card.status())}">Available</span>
+        </span>
+    </a>
+    <div class="listing-body">
+        <div class="listing-top">
+            <h3 class="listing-title">
+                <a th:href="@{/listings/{id}(id=${card.id()})}" th:text="${card.title()}">Room in Maadi</a>
+            </h3>
+            <div class="listing-price">
+                <span th:text="${@view.money(card.price(), card.currency())}">EGP 8,500.00</span>
+                <small th:text="${@messages.t('/ month')}">/ month</small>
+            </div>
+        </div>
+        <div class="listing-location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" stroke-linejoin="round"/>
+                <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+            <span th:text="${card.area()}">Maadi</span>
+            <span class="dot"></span>
+            <span th:text="${@view.roomTypeLabel(card.roomType())}">Private</span>
+        </div>
+        <p class="listing-desc" th:text="${@view.preview(card.description(), 110)}">A quiet room close to the metro.</p>
+        <div class="listing-footer">
+            <span class="rating-inline" th:if="${card.ratings().hasCommunity()}">
+                <span class="star" aria-hidden="true">★</span>
+                <span th:text="${@view.average(card.ratings().communityListingAverage())}">4.8</span>
+                <span class="muted" th:text="|(${card.ratings().communityCount()})|">(12)</span>
+            </span>
+            <span class="rating-inline muted" th:unless="${card.ratings().hasCommunity()}"
+                  th:text="${@messages.t('No community ratings yet')}">No community ratings yet</span>
+            <a class="chip chip-accent" th:href="@{/listings/{id}(id=${card.id()})}"
+               th:text="${@messages.t('View details')}">View details</a>
+        </div>
+    </div>
+</article>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+@startuml
+!include style.puml
+title State Machine Diagram — Listing & Account Lifecycles
+
+skinparam state {
+  BackgroundColor #EEF2FF
+  BorderColor #4F46E5
+  FontColor #1E1B4B
+  FontSize 12
+}
+
+state "Listing Lifecycle" as L {
+  [*] --> AVAILABLE : owner creates listing\n(status = available)
+  AVAILABLE --> RESERVED : owner sets reserved\n[leaves public search]
+  RESERVED --> AVAILABLE : owner reopens\n[returns to search]
+  AVAILABLE --> RENTED : owner marks rented\n[refuses new interests]
+  RESERVED --> RENTED : owner marks rented
+  RENTED --> AVAILABLE : owner reopens
+  AVAILABLE --> DELETED : owner or admin deletes\n[ON DELETE CASCADE + unlink files]
+  RESERVED --> DELETED : owner or admin deletes
+  RENTED --> DELETED : owner or admin deletes
+  DELETED --> [*]
+}
+
+state "User Account Lifecycle" as U {
+  [*] --> ACTIVE : register [BCrypt(12), role=USER]
+  ACTIVE --> BLOCKED : admin blocks [!self]\n/ AccountStatusFilter drops session
+  BLOCKED --> ACTIVE : admin unblocks [!self]
+  ACTIVE --> REMOVED_USER : admin deletes [!self]\n[cascades listings, interests, ratings]
+  BLOCKED --> REMOVED_USER : admin deletes [!self]
+  REMOVED_USER --> [*]
+}
+
+note bottom of L
+  Schema preserves legacy 'removed' enum value for backwards data
+  compatibility; current owner and admin deletion performs hard delete.
+end note
+@enduml

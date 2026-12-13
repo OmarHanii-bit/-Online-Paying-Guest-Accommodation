@@ -1,0 +1,69 @@
+@startuml
+!include style.puml
+title Object Diagram (Bonus) — Runtime Snapshot During Interest Disclosure
+
+top to bottom direction
+skinparam object {
+  BackgroundColor #FFFFFF
+  BorderColor #475569
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontSize 11
+}
+
+object "appConfig : AppConfig" as cfg {
+  pageSize = 9
+  maxPhotos = 5
+  currencies = [EGP, EUR, USD]
+}
+
+object "listingController : ListingController" as ctrl
+object "listingService : ListingService" as svc
+object "mapLinkService : MapLinkService" as maps {
+  defaultDelegate = googleDelegate
+}
+object "googleDelegate : GoogleMapsDelegate" as gmap
+
+object "listing204 : Listing" as l204 {
+  id = 204
+  title = "Sunlit private room in Maadi"
+  price = 8500.00 EGP
+  status = AVAILABLE
+}
+
+object "owner101 : User" as u101 {
+  id = 101
+  name = "Nour Hassan"
+  role = USER
+  status = ACTIVE
+}
+
+object "seeker102 : User" as u102 {
+  id = 102
+  name = "Yassin Adel"
+  role = USER
+  status = ACTIVE
+}
+
+object "interest55 : Interest" as int55 {
+  id = 55
+  listing_id = 204
+  user_id = 102
+}
+
+object "listingSubject : ListingSubject" as sub
+object "auditObserver : AuditLogObserver" as obs1
+object "notifObserver : InterestNotificationObserver" as obs2
+
+ctrl --> svc : invokes
+svc ..> cfg : reads rules
+svc --> l204 : locks & reads
+l204 --> u101 : owner
+int55 --> l204 : listing
+int55 --> u102 : seeker
+svc --> maps : builds map URLs
+maps --> gmap : delegates
+svc --> sub : notifies INTEREST_ADDED
+sub --> obs1 : updates log
+sub --> obs2 : triggers intent log
+@enduml

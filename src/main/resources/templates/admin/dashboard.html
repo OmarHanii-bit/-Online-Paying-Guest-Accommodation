@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:attr="lang=${currentLanguage.dbValue()},dir=${dir},data-theme=${theme ?: 'dark'}">
+<head th:replace="~{fragments/layout :: head('Administration')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="main" class="shell">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-head">
+        <div>
+            <span class="eyebrow" th:text="${@messages.t('Administration')}">Administration</span>
+            <h1 th:text="${@messages.t('Moderation overview')}">Moderation overview</h1>
+            <p th:text="${@messages.t('Review accounts and listings, and remove content that breaks the rules.')}">
+                Review accounts and listings, and remove content that breaks the rules.
+            </p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-ghost btn-sm" th:href="@{/admin/users}" th:text="${@messages.t('Manage users')}">Manage users</a>
+            <a class="btn btn-primary btn-sm" th:href="@{/admin/listings}" th:text="${@messages.t('Review listings')}">Review listings</a>
+        </div>
+    </div>
+
+    <div class="stat-grid">
+        <div class="stat-card accent">
+            <span class="label" th:text="${@messages.t('Accounts')}">Accounts</span>
+            <strong th:text="${counts.users()}">0</strong>
+            <span th:text="${@messages.t('Registered users and administrators')}">Registered users and administrators</span>
+        </div>
+        <div class="stat-card">
+            <span class="label" th:text="${@messages.t('Listings')}">Listings</span>
+            <strong th:text="${counts.listings()}">0</strong>
+            <span th:text="${@messages.t('Excluding removed listings')}">Excluding removed listings</span>
+        </div>
+        <div class="stat-card">
+            <span class="label" th:text="${@messages.t('Interests')}">Interests</span>
+            <strong th:text="${counts.interests()}">0</strong>
+            <span th:text="${@messages.t('Owner contact disclosures')}">Owner contact disclosures</span>
+        </div>
+        <div class="stat-card">
+            <span class="label" th:text="${@messages.t('Role')}">Role</span>
+            <strong style="font-size: 1.25rem;" th:text="${@messages.t('Administrator')}">Administrator</strong>
+            <span th:text="${@messages.t('You cannot moderate your own account')}">You cannot moderate your own account</span>
+        </div>
+    </div>
+
+    <div class="dash-grid">
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2 th:text="${@messages.t('Moderation tools')}">Moderation tools</h2>
+                    <p class="muted small mb-0" th:text="${@messages.t('Two focused screens keep moderation deliberate.')}">
+                        Two focused screens keep moderation deliberate.
+                    </p>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="settings-stack">
+                    <div class="settings-row">
+                        <div>
+                            <strong th:text="${@messages.t('User accounts')}">User accounts</strong>
+                            <span th:text="${@messages.t('Block or unblock accounts, and delete users with their listings.')}">
+                                Block or unblock accounts, and delete users with their listings.
+                            </span>
+                        </div>
+                        <a class="btn btn-ghost btn-sm" th:href="@{/admin/users}" th:text="${@messages.t('Manage users')}">Manage users</a>
+                    </div>
+                    <div class="settings-row">
+                        <div>
+                            <strong th:text="${@messages.t('Published listings')}">Published listings</strong>
+                            <span th:text="${@messages.t('Review scores, interest counts and remove inappropriate rooms.')}">
+                                Review scores, interest counts and remove inappropriate rooms.
+                            </span>
+                        </div>
+                        <a class="btn btn-ghost btn-sm" th:href="@{/admin/listings}" th:text="${@messages.t('Review listings')}">Review listings</a>
+                    </div>
+                    <div class="settings-row">
+                        <div>
+                            <strong th:text="${@messages.t('Public site')}">Public site</strong>
+                            <span th:text="${@messages.t('Check the experience seekers and owners see.')}">
+                                Check the experience seekers and owners see.
+                            </span>
+                        </div>
+                        <a class="btn btn-ghost btn-sm" th:href="@{/listings}" th:text="${@messages.t('Open listings')}">Open listings</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="settings-stack">
+            <div class="panel panel-pad panel-quiet">
+                <h3 th:text="${@messages.t('Moderation principles')}">Moderation principles</h3>
+                <p class="muted small" th:text="${@messages.t('Remove listings that are misleading, duplicated or unsafe. Keep decisions documented in the project report.')}">
+                    Remove listings that are misleading, duplicated or unsafe. Keep decisions documented in the project report.
+                </p>
+                <p class="muted small mb-0" th:text="${@messages.t('Blocking an account ends its sessions at the next request and hides its listings from search.')}">
+                    Blocking an account ends its sessions at the next request and hides its listings from search.
+                </p>
+            </div>
+            <div class="panel panel-pad panel-quiet">
+                <h3 th:text="${@messages.t('Signed in as')}">Signed in as</h3>
+                <div class="owner-line">
+                    <span class="avatar" th:text="${@view.initials(currentUser.displayName())}">DA</span>
+                    <div>
+                        <strong th:text="${currentUser.displayName()}">Demo Administrator</strong>
+                        <span th:text="${currentUser.email()}">admin@example.test</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

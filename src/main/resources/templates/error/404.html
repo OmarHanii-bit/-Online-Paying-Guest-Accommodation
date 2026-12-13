@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:attr="lang=${currentLanguage?.dbValue() ?: 'en'},dir=${dir ?: 'ltr'},data-theme=${theme ?: 'dark'}">
+<head th:replace="~{fragments/layout :: head('Not found')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="main" class="shell">
+    <div class="empty mt-24" style="min-height: 52vh; justify-content: center;">
+        <span class="eyebrow" th:text="${@messages.t('Error 404')}">Error 404</span>
+        <h1 class="mb-8" th:text="${@messages.t('We could not find that page')}">We could not find that page</h1>
+        <p th:text="${errorMessage != null ? @messages.t(errorMessage) : @messages.t('The page may have moved, or the accommodation may no longer be listed.')}">
+            The page may have moved, or the accommodation may no longer be listed.
+        </p>
+        <div class="flex flex-wrap gap-8 mt-8">
+            <a class="btn btn-primary" th:href="@{/listings}" th:text="${@messages.t('Browse accommodation')}">Browse accommodation</a>
+            <a class="btn btn-ghost" th:href="@{/}" th:text="${@messages.t('Go home')}">Go home</a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

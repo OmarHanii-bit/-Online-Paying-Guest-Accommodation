@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:attr="lang=${currentLanguage.dbValue()},dir=${dir},data-theme=${theme ?: 'dark'}">
+<head th:replace="~{fragments/layout :: head('Settings')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="main" class="shell">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-head">
+        <div>
+            <span class="eyebrow" th:text="${@messages.t('Your account')}">Your account</span>
+            <h1 th:text="${@messages.t('Settings')}">Settings</h1>
+            <p th:text="${@messages.t('Appearance, language, notifications and saved searches.')}">
+                Appearance, language, notifications and saved searches.
+            </p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-ghost btn-sm" th:href="@{/profile}" th:text="${@messages.t('Profile')}">Profile</a>
+            <a class="btn btn-ghost btn-sm" th:href="@{/profile/password}" th:text="${@messages.t('Change password')}">Change password</a>
+        </div>
+    </div>
+
+    <div class="settings-grid">
+        <div class="settings-stack">
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 th:text="${@messages.t('Appearance and notifications')}">Appearance and notifications</h2>
+                        <p class="muted small mb-0" th:text="${@messages.t('The theme applies to every page on this account.')}">
+                            The theme applies to every page on this account.
+                        </p>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <form method="post" th:action="@{/settings}" th:object="${form}">
+                        <span class="label" th:text="${@messages.t('Appearance')}">Appearance</span>
+                        <div class="theme-options mt-8 mb-24">
+                            <div class="theme-option">
+                                <input type="radio" name="theme" value="DARK" id="themeDark"
+                                       th:checked="${form.theme == 'DARK'}">
+                                <label for="themeDark">
+                                    <span class="theme-swatch dark" aria-hidden="true"></span>
+                                    <span>
+                                        <strong th:text="${@messages.t('Obsidian dark')}">Obsidian dark</strong>
+                                        <span th:text="${@messages.t('Low light, high contrast')}">Low light, high contrast</span>
+                                    </span>
+                                </label>
+                            </div>
+                            <div class="theme-option">
+                                <input type="radio" name="theme" value="LIGHT" id="themeLight"
+                                       th:checked="${form.theme == 'LIGHT'}">
+                                <label for="themeLight">
+                                    <span class="theme-swatch light" aria-hidden="true"></span>
+                                    <span>
+                                        <strong th:text="${@messages.t('Light')}">Light</strong>
+                                        <span th:text="${@messages.t('Bright, paper-like surfaces')}">Bright, paper-like surfaces</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <span class="label" th:text="${@messages.t('Notifications')}">Notifications</span>
+                        <div class="settings-stack mt-8">
+                            <label class="check">
+                                <input type="checkbox" th:field="*{notifyInterest}">
+                                <span>
+                                    <strong th:text="${@messages.t('Interest on my listings')}">Interest on my listings</strong>
+                                    <span th:text="${@messages.t('Show a reminder when someone is waiting for an answer.')}">
+                                        Show a reminder when someone is waiting for an answer.
+                                    </span>
+                                </span>
+                            </label>
+                            <label class="check">
+                                <input type="checkbox" th:field="*{notifyRating}">
+                                <span>
+                                    <strong th:text="${@messages.t('New ratings')}">New ratings</strong>
+                                    <span th:text="${@messages.t('Let me know when a seeker rates a room.')}">
+                                        Let me know when a seeker rates a room.
+                                    </span>
+                                </span>
+                            </label>
+                            <label class="check">
+                                <input type="checkbox" th:field="*{notifyNewListings}">
+                                <span>
+                                    <strong th:text="${@messages.t('New listings')}">New listings</strong>
+                                    <span th:text="${@messages.t('Occasional updates about new rooms that match my searches.')}">
+                                        Occasional updates about new rooms that match my searches.
+                                    </span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="submit" th:text="${@messages.t('Save settings')}">Save settings</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="panel" id="saved-searches">
+                <div class="panel-header">
+                    <div>
+                        <h2 th:text="${@messages.t('Saved searches')}">Saved searches</h2>
+                        <p class="muted small mb-0" th:text="${@messages.t('Reopen a saved filter set in one click.')}">
+                            Reopen a saved filter set in one click.
+                        </p>
+                    </div>
+                    <a class="btn btn-ghost btn-sm" th:href="@{/listings}" th:text="${@messages.t('Find a room')}">Find a room</a>
+                </div>
+                <div class="panel-body">
+                    <div th:if="${!searches.isEmpty()}">
+                        <div class="saved-search" th:each="search : ${searches}">
+                            <div>
+                                <a th:href="@{/listings(area=${search.area},roomType=${search.roomType},currency=${search.currency},minPrice=${search.minPrice},maxPrice=${search.maxPrice})}"
+                                   th:text="${search.label}">Maadi private rooms</a>
+                                <div class="filters">
+                                    <span th:if="${!search.area.isBlank()}" th:text="${search.area}">Maadi</span>
+                                    <span th:if="${!search.area.isBlank() and !search.roomType.isBlank()}"> · </span>
+                                    <span th:if="${!search.roomType.isBlank()}" th:text="${@view.roomTypeLabel(search.roomType)}">Private</span>
+                                    <span th:if="${search.minPrice != null or search.maxPrice != null}"> · </span>
+                                    <span th:if="${search.minPrice != null}" th:text="${search.minPrice}">0</span>
+                                    <span th:if="${search.minPrice != null and search.maxPrice != null}"> – </span>
+                                    <span th:if="${search.maxPrice != null}" th:text="${search.maxPrice}">10000</span>
+                                    <span th:if="${search.currency != null and !search.currency.isBlank()}" th:text="${search.currency}">EGP</span>
+                                </div>
+                            </div>
+                            <form method="post" th:action="@{/listings/searches/{id}/delete(id=${search.id})}">
+                                <button class="btn btn-danger btn-sm" type="submit" th:text="${@messages.t('Remove')}">Remove</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="empty" th:if="${searches.isEmpty()}" style="padding: 32px 20px;">
+                        <h3 th:text="${@messages.t('No saved searches yet')}">No saved searches yet</h3>
+                        <p th:text="${@messages.t('Run a search, then choose Save this search to keep the filters.')}">
+                            Run a search, then choose Save this search to keep the filters.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="settings-stack">
+            <div class="panel panel-pad">
+                <span class="label" th:text="${@messages.t('Language')}">Language</span>
+                <p class="muted small" th:text="${@messages.t('The interface is available in six languages, including Arabic with right-to-left layout.')}">
+                    The interface is available in six languages, including Arabic with right-to-left layout.
+                </p>
+                <form method="post" th:action="@{/language}" class="flex gap-8">
+                    <input type="hidden" name="next" value="/settings">
+                    <label class="sr-only" for="settingsLanguage" th:text="${@messages.t('Language')}">Language</label>
+                    <select class="select" id="settingsLanguage" name="language">
+                        <option th:each="language : ${languages}" th:value="${language.dbValue()}"
+                                th:text="${language.endonym()}" th:selected="${language == currentLanguage}">English</option>
+                    </select>
+                    <button class="btn btn-soft" type="submit" th:text="${@messages.t('Apply')}">Apply</button>
+                </form>
+            </div>
+
+            <div class="side-stat">
+                <span th:text="${@messages.t('Interests on your listings')}">Interests on your listings</span>
+                <strong th:text="${interestCount}">0</strong>
+                <span th:text="${@messages.t('Visible from My listings')}">Visible from My listings</span>
+            </div>
+
+            <div class="panel panel-pad panel-quiet">
+                <h3 th:text="${@messages.t('Account')}">Account</h3>
+                <p class="muted small" th:text="${@messages.t('Signed in as %1$s.', currentUser.email())}">
+                    Signed in as owner@example.test.
+                </p>
+                <div class="settings-stack">
+                    <a class="btn btn-ghost btn-sm btn-block" th:href="@{/profile}" th:text="${@messages.t('Edit profile')}">Edit profile</a>
+                    <a class="btn btn-ghost btn-sm btn-block" th:href="@{/my-listings}" th:text="${@messages.t('My listings')}">My listings</a>
+                    <a class="btn btn-ghost btn-sm btn-block" th:href="@{/profile/password}"
+                       th:text="${@messages.t('Change password')}">Change password</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

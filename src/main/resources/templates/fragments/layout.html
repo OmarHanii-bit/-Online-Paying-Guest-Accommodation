@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Online Paying Guest Accommodation — find and list longer-term rooms for students and workers.">
+    <title th:text="${title + ' · ' + (appName ?: 'PG Accommodation')}">OPGA</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:if="${dir != 'rtl'}" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:if="${dir == 'rtl'}" th:href="@{/vendor/bootstrap/bootstrap.rtl.min.css}">
+    <link rel="stylesheet" th:href="@{/css/obsidian.css}">
+</head>
+<body>
+
+<header th:fragment="nav" class="site-header">
+    <div class="shell nav-inner">
+        <a class="brand" th:href="@{/}" th:aria-label="${appName ?: 'PG Accommodation'}">
+            <span class="brand-mark">PG</span>
+            <span class="brand-name">
+                <span th:text="${appName ?: 'PG Accommodation'}">PG Accommodation</span>
+                <small th:text="${@messages.t('Longer-term rooms')}">Longer-term rooms</small>
+            </span>
+        </a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-controls="primary-menu"
+                aria-expanded="false" th:aria-label="${#messages.msg('Toggle navigation')}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <div class="nav-menu" id="primary-menu">
+            <nav class="nav-links" th:aria-label="${#messages.msg('Primary navigation')}">
+                <a class="nav-link" th:href="@{/listings}"
+                   th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/listings')} ? 'is-active'">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/>
+                    </svg>
+                    <span th:text="${@messages.t('Find a room')}">Find a room</span>
+                </a>
+                <a class="nav-link" th:if="${currentUser != null}" th:href="@{/listings/new}"
+                   th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/listings/new')} ? 'is-active'">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                    </svg>
+                    <span th:text="${@messages.t('Post accommodation')}">Post accommodation</span>
+                </a>
+                <a class="nav-link" th:if="${currentUser != null}" th:href="@{/my-listings}"
+                   th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/my-listings')} ? 'is-active'">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M4 20V9l8-5 8 5v11" stroke-linejoin="round"/>
+                        <path d="M9 20v-6h6v6" stroke-linejoin="round"/>
+                    </svg>
+                    <span th:text="${@messages.t('My listings')}">My listings</span>
+                </a>
+                <a class="nav-link" th:if="${currentUser != null and currentUser.admin()}" th:href="@{/admin}"
+                   th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/admin')} ? 'is-active'">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <path d="M4 19h16M6 19V9m4 10V5m4 14v-7m4 7V7" stroke-linecap="round"/>
+                    </svg>
+                    <span th:text="${@messages.t('Administration')}">Administration</span>
+                </a>
+            </nav>
+            <div class="nav-actions">
+                <form class="lang-form" method="post" th:action="@{/language}" th:if="${languages != null}">
+                    <input type="hidden" name="next" th:value="${currentPath ?: ''}">
+                    <label class="sr-only" for="navLanguage" th:text="${@messages.t('Language')}">Language</label>
+                    <select class="lang-select" id="navLanguage" name="language" data-auto-submit>
+                        <option th:each="language : ${languages}"
+                                th:value="${language.dbValue()}"
+                                th:text="${language.endonym()}"
+                                th:selected="${language == currentLanguage}">English</option>
+                    </select>
+                    <button class="btn-apply" type="submit" th:text="${@messages.t('Apply')}">Apply</button>
+                </form>
+                <a class="nav-link" th:if="${currentUser != null}" th:href="@{/settings}"
+                   th:classappend="${currentPath != null and #strings.startsWith(currentPath, '/settings')} ? 'is-active'">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.6 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.6-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z" stroke-linejoin="round"/>
+                    </svg>
+                    <span th:text="${@messages.t('Settings')}">Settings</span>
+                </a>
+                <th:block th:if="${currentUser != null}">
+                    <a class="user-chip" th:href="@{/profile}" th:title="${currentUser.displayName()}">
+                        <span class="avatar" th:text="${@view.initials(currentUser.displayName())}">NH</span>
+                        <span th:text="${currentUser.displayName()}">Nour</span>
+                    </a>
+                    <form class="logout-form" method="post" th:action="@{/logout}">
+                        <button class="logout-button" type="submit" th:text="${@messages.t('Log out')}">Log out</button>
+                    </form>
+                </th:block>
+                <th:block th:if="${currentUser == null}">
+                    <a class="btn btn-ghost btn-sm" th:href="@{/login}" th:text="${@messages.t('Log in')}">Log in</a>
+                    <a class="btn btn-primary btn-sm" th:href="@{/register}" th:text="${@messages.t('Register')}">Register</a>
+                </th:block>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div th:fragment="alerts" class="flash-stack" th:if="${success != null or error != null or warning != null}">
+    <div class="alert alert-success" role="status" th:if="${success != null}">
+        <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span th:text="${success}">Saved.</span>
+    </div>
+    <div class="alert alert-error" role="alert" th:if="${error != null}">
+        <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5" stroke-linecap="round"/>
+        </svg>
+        <span th:text="${error}">Something went wrong.</span>
+    </div>
+    <div class="alert alert-warning" role="status" th:if="${warning != null}">
+        <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 4 21 20H3L12 4Z" stroke-linejoin="round"/><path d="M12 9v5M12 17v.5" stroke-linecap="round"/>
+        </svg>
+        <span th:text="${warning}">Please check the form.</span>
+    </div>
+</div>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="shell footer-inner">
+        <div>
+            <div class="footer-brand">
+                <span class="brand-mark">PG</span>
+                <span th:text="${appName ?: 'PG Accommodation'}">PG Accommodation</span>
+            </div>
+            <p class="footer-note mt-8" th:text="${@messages.t('Accommodation for students and workers. Verify details with the owner before making arrangements.')}">
+                Accommodation for students and workers. Verify details with the owner before making arrangements.
+            </p>
+        </div>
+        <div class="footer-links">
+            <a th:href="@{/listings}" th:text="${@messages.t('Find a room')}">Find a room</a>
+            <a th:href="@{/settings}" th:if="${currentUser != null}" th:text="${@messages.t('Settings')}">Settings</a>
+            <a th:href="@{/login}" th:if="${currentUser == null}" th:text="${@messages.t('Log in')}">Log in</a>
+            <span th:text="${@messages.t('Built with Java and Spring Boot')}">Built with Java and Spring Boot</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

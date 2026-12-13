@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:attr="lang=${currentLanguage.dbValue()},dir=${dir},data-theme=${theme ?: 'dark'}">
+<head th:replace="~{fragments/layout :: head('Register')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="auth-shell">
+    <aside th:replace="~{fragments/auth :: aside}"></aside>
+    <div class="auth-main">
+        <div class="auth-card">
+            <span class="eyebrow" th:text="${@messages.t('Join PG Accommodation')}">Join PG Accommodation</span>
+            <h1 th:text="${@messages.t('Create your account')}">Create your account</h1>
+            <p class="sub" th:text="${@messages.t('It takes a minute. Your phone number is only shown to owners you contact.')}">
+                It takes a minute. Your phone number is only shown to owners you contact.
+            </p>
+
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <form method="post" th:action="@{/register}" th:object="${form}" class="form-grid">
+                <div class="alert alert-error full" th:if="${#fields.hasAnyErrors()}" role="alert">
+                    <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5" stroke-linecap="round"/>
+                    </svg>
+                    <span th:text="${@messages.t('Please check the highlighted fields.')}">Please check the highlighted fields.</span>
+                </div>
+                <div class="field" th:classappend="${#fields.hasErrors('name')} ? 'field-error'">
+                    <label for="name" th:text="${@messages.t('Full name')}">Full name</label>
+                    <input class="input" id="name" type="text" th:field="*{name}" required autofocus
+                           autocomplete="name" th:placeholder="${@messages.t('Nour Hassan')}">
+                    <p class="form-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Enter a name.</p>
+                </div>
+                <div class="field" th:classappend="${#fields.hasErrors('email')} ? 'field-error'">
+                    <label for="email" th:text="${@messages.t('Email')}">Email</label>
+                    <input class="input" id="email" type="email" th:field="*{email}" required
+                           autocomplete="email" th:placeholder="${@messages.t('you@example.com')}">
+                    <p class="form-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Enter a valid email.</p>
+                </div>
+                <div class="field" th:classappend="${#fields.hasErrors('phone')} ? 'field-error'">
+                    <label for="phone" th:text="${@messages.t('Phone')}">Phone</label>
+                    <input class="input" id="phone" type="tel" th:field="*{phone}" required
+                           autocomplete="tel" th:placeholder="${@messages.t('+20 100 000 0000')}">
+                    <p class="form-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}">Enter a phone number.</p>
+                </div>
+                <div class="field" th:classappend="${#fields.hasErrors('password')} ? 'field-error'">
+                    <label for="password" th:text="${@messages.t('Password')}">Password</label>
+                    <input class="input" id="password" type="password" th:field="*{password}" required
+                           autocomplete="new-password" minlength="10" maxlength="72">
+                    <span class="hint" th:text="${@messages.t('At least 10 characters.')}">At least 10 characters.</span>
+                    <p class="form-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Use a longer password.</p>
+                </div>
+                <div class="field" th:classappend="${#fields.hasErrors('confirmPassword')} ? 'field-error'">
+                    <label for="confirmPassword" th:text="${@messages.t('Confirm password')}">Confirm password</label>
+                    <input class="input" id="confirmPassword" type="password" th:field="*{confirmPassword}" required
+                           autocomplete="new-password" minlength="10" maxlength="72">
+                    <p class="form-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}">
+                        Passwords must match.
+                    </p>
+                </div>
+                <div class="field">
+                    <button class="btn btn-primary btn-block btn-lg" type="submit"
+                            th:text="${@messages.t('Create an account')}">Create an account</button>
+                </div>
+            </form>
+            <div class="auth-foot">
+                <span th:text="${@messages.t('Already registered?')}">Already registered?</span>
+                <a th:href="@{/login}" th:text="${@messages.t('Log in')}">Log in</a>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

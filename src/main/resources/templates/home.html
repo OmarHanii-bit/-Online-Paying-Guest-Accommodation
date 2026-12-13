@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:attr="lang=${currentLanguage.dbValue()},dir=${dir},data-theme=${theme ?: 'dark'}">
+<head th:replace="~{fragments/layout :: head('Find a room')}"></head>
+<body>
+<a class="skip-link" th:href="'#main'" th:text="${@messages.t('Skip to content')}">Skip to content</a>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="main">
+    <div class="shell">
+        <div th:replace="~{fragments/layout :: alerts}"></div>
+    </div>
+
+    <section class="hero shell">
+        <div>
+            <span class="eyebrow" th:text="${@messages.t('Longer-term rooms')}">Longer-term rooms</span>
+            <h1 class="display">
+                <span th:text="${@messages.t('Find a place that')}">Find a place that</span>
+                <em th:text="${@messages.t('feels like home.')}">feels like home.</em>
+            </h1>
+            <p class="lead hero-sub"
+               th:text="${@messages.t('Browse verified rooms for students and workers, contact owners directly, and keep every search in one calm place.')}">
+                Browse verified rooms for students and workers, contact owners directly, and keep every search in one calm place.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary btn-lg" th:href="@{/listings}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/>
+                    </svg>
+                    <span th:text="${@messages.t('Browse accommodation')}">Browse accommodation</span>
+                </a>
+                <a class="btn btn-ghost btn-lg" th:href="@{/register}" th:if="${currentUser == null}"
+                   th:text="${@messages.t('Create an account')}">Create an account</a>
+                <a class="btn btn-ghost btn-lg" th:href="@{/listings/new}" th:if="${currentUser != null}"
+                   th:text="${@messages.t('Post accommodation')}">Post accommodation</a>
+            </div>
+            <div class="stat-strip">
+                <div class="stat-item">
+                    <strong th:text="${availableCount}">0</strong>
+                    <span th:text="${@messages.t('Available listings')}">Available listings</span>
+                </div>
+                <div class="stat-item">
+                    <strong th:text="${memberCount}">0</strong>
+                    <span th:text="${@messages.t('Members')}">Members</span>
+                </div>
+                <div class="stat-item">
+                    <strong>6</strong>
+                    <span th:text="${@messages.t('Languages')}">Languages</span>
+                </div>
+            </div>
+        </div>
+
+        <aside class="hero-panel">
+            <h2 th:text="${@messages.t('Search accommodation')}">Search accommodation</h2>
+            <p class="sub" th:text="${@messages.t('Start broad, then narrow the results.')}">Start broad, then narrow the results.</p>
+            <form method="get" th:action="@{/listings}">
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="heroArea" th:text="${@messages.t('Area')}">Area</label>
+                        <input class="input" id="heroArea" name="area" type="search"
+                               th:placeholder="${@messages.t('Maadi, Zamalek, Nasr City…')}">
+                    </div>
+                    <div class="field">
+                        <label for="heroRoomType" th:text="${@messages.t('Room type')}">Room type</label>
+                        <select class="select" id="heroRoomType" name="roomType">
+                            <option value="" th:text="${@messages.t('Any')}">Any</option>
+                            <option value="private" th:text="${@messages.t('Private')}">Private</option>
+                            <option value="shared" th:text="${@messages.t('Shared')}">Shared</option>
+                            <option value="studio" th:text="${@messages.t('Studio')}">Studio</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="heroCurrency" th:text="${@messages.t('Currency')}">Currency</label>
+                        <select class="select" id="heroCurrency" name="currency">
+                            <option value="" th:text="${@messages.t('Any')}">Any</option>
+                            <option value="EGP">EGP</option>
+                            <option value="EUR">EUR</option>
+                            <option value="USD">USD</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="heroMinPrice" th:text="${@messages.t('Minimum price')}">Minimum price</label>
+                        <input class="input" id="heroMinPrice" name="minPrice" type="number" min="0" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label for="heroMaxPrice" th:text="${@messages.t('Maximum price')}">Maximum price</label>
+                        <input class="input" id="heroMaxPrice" name="maxPrice" type="number" min="0" step="0.01">
+                    </div>
+                    <div class="field full">
+                        <button class="btn btn-primary btn-block" type="submit">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/>
+                            </svg>
+                            <span th:text="${@messages.t('Search')}">Search</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </aside>
+    </section>
+
+    <section class="shell section">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow" th:text="${@messages.t('Recently added')}">Recently added</span>
+                <h2 th:text="${@messages.t('Fresh rooms, ready to view')}">Fresh rooms, ready to view</h2>
+                <p th:text="${@messages.t('Only available listings from active owners appear here.')}">
+                    Only available listings from active owners appear here.
+                </p>
+            </div>
+            <a class="btn btn-ghost btn-sm" th:href="@{/listings}">
+                <span th:text="${@messages.t('See all listings')}">See all listings</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="card-grid" th:if="${!latest.isEmpty()}">
+            <th:block th:each="card : ${latest}">
+                <article th:replace="~{fragments/cards :: card(${card})}"></article>
+            </th:block>
+        </div>
+        <div class="empty" th:if="${latest.isEmpty()}">
+            <span class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 20V9l8-5 8 5v11" stroke-linejoin="round"/>
+                    <path d="M9 20v-6h6v6" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <h3 th:text="${@messages.t('No listings yet')}">No listings yet</h3>
+            <p th:text="${@messages.t('Be the first to post a room. It only takes a few minutes.')}">
+                Be the first to post a room. It only takes a few minutes.
+            </p>
+            <a class="btn btn-primary mt-8" th:href="@{/listings/new}"
+               th:text="${@messages.t('Post accommodation')}">Post accommodation</a>
+        </div>
+    </section>
+
+    <section class="shell section">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow" th:text="${@messages.t('How it works')}">How it works</span>
+                <h2 th:text="${@messages.t('Three steps, no agency fees')}">Three steps, no agency fees</h2>
+            </div>
+        </div>
+        <div class="card-grid">
+            <div class="panel panel-pad">
+                <span class="eyebrow" th:text="${@messages.t('Step 1')}">Step 1</span>
+                <h3 th:text="${@messages.t('Create an account')}">Create an account</h3>
+                <p class="text-2" th:text="${@messages.t('Register with your name, email and phone number so owners know who is asking.')}">
+                    Register with your name, email and phone number so owners know who is asking.
+                </p>
+            </div>
+            <div class="panel panel-pad">
+                <span class="eyebrow" th:text="${@messages.t('Step 2')}">Step 2</span>
+                <h3 th:text="${@messages.t('Find or post a room')}">Find or post a room</h3>
+                <p class="text-2" th:text="${@messages.t('Filter by area, room type and price. Owners can publish up to five photos per listing.')}">
+                    Filter by area, room type and price. Owners can publish up to five photos per listing.
+                </p>
+            </div>
+            <div class="panel panel-pad">
+                <span class="eyebrow" th:text="${@messages.t('Step 3')}">Step 3</span>
+                <h3 th:text="${@messages.t('Connect directly')}">Connect directly</h3>
+                <p class="text-2" th:text="${@messages.t('Express interest once, then the owner contact details are revealed to both sides.')}">
+                    Express interest once, then the owner contact details are revealed to both sides.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="shell section">
+        <div class="panel panel-pad flex-between flex-wrap">
+            <div>
+                <span class="eyebrow" th:text="${@messages.t('Ready when you are')}">Ready when you are</span>
+                <h2 class="mb-8" th:text="${@messages.t('List your room on PG Accommodation')}">List your room on PG Accommodation</h2>
+                <p class="muted mb-0" th:text="${@messages.t('Publish a clear description, a fair price and real photos.')}">
+                    Publish a clear description, a fair price and real photos.
+                </p>
+            </div>
+            <a class="btn btn-primary" th:href="@{/listings/new}"
+               th:text="${@messages.t('Post accommodation')}">Post accommodation</a>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

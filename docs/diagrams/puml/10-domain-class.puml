@@ -1,0 +1,149 @@
+@startuml
+!include style.puml
+title Updated Domain Class Diagram — Entities, Enumerations & Converters
+
+top to bottom direction
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 22
+skinparam ranksep 30
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #475569
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+  FontSize 12
+  AttributeFontSize 10
+  MethodFontSize 10
+}
+skinparam enum {
+  BackgroundColor #FEF3C7
+  BorderColor #B45309
+  FontColor #78350F
+  FontSize 11
+}
+
+package "com.opga.domain" {
+  class User {
+    - id: Long
+    - name: String
+    - email: String
+    - phone: String
+    - role: Role
+    - status: UserStatus
+    + isActive(): boolean
+  }
+
+  class Listing {
+    - id: Long
+    - title: String
+    - price: BigDecimal
+    - currency: Currency
+    - area: String
+    - address: String
+    - roomType: RoomType
+    - status: ListingStatus
+    + addPhoto(ListingPhoto): void
+    + isVisible(): boolean
+  }
+
+  class ListingPhoto {
+    - id: Long
+    - fileName: String
+  }
+
+  class Interest {
+    - id: Long
+    - createdAt: LocalDateTime
+  }
+
+  class ListingRating {
+    - id: Long
+    - listingScore: Integer
+    - ownerScore: Integer
+    - demo: boolean
+  }
+
+  class UserPreference {
+    - userId: Long
+    - theme: Theme
+    - language: LanguageCode
+    - notifyInterest: boolean
+    - notifyRating: boolean
+    - notifyNewListings: boolean
+  }
+
+  class SavedSearch {
+    - id: Long
+    - userId: Long
+    - label: String
+    - area: String
+    - roomType: String
+    - currency: String
+    - minPrice: BigDecimal
+    - maxPrice: BigDecimal
+  }
+
+  enum Role {
+    USER
+    ADMIN
+  }
+  enum UserStatus {
+    ACTIVE
+    BLOCKED
+  }
+  enum ListingStatus {
+    AVAILABLE
+    RESERVED
+    RENTED
+    REMOVED
+  }
+  enum Currency {
+    EGP
+    EUR
+    USD
+  }
+  enum RoomType {
+    PRIVATE
+    SHARED
+    STUDIO
+  }
+  enum Theme {
+    DARK
+    LIGHT
+  }
+  enum LanguageCode {
+    EN
+    AR
+    FR
+    IT
+    DE
+    ES
+  }
+}
+
+package "com.opga.domain.converter" {
+  abstract class "AbstractEnumConverter<E>" as Conv {
+    + convertToDatabaseColumn(E): String
+    + convertToEntityAttribute(String): E
+  }
+}
+
+User "1" -- "0..*" Listing : owns
+Listing "1" *-- "0..5" ListingPhoto : photos
+User "1" -- "0..*" Interest : expresses
+Listing "1" -- "0..*" Interest : receives
+User "0..1" -- "0..*" ListingRating : writes
+Listing "1" -- "0..*" ListingRating : is rated
+User "1" -- "0..1" UserPreference : configures
+User "1" -- "0..*" SavedSearch : saves
+
+User ..> Role
+User ..> UserStatus
+Listing ..> Currency
+Listing ..> RoomType
+Listing ..> ListingStatus
+UserPreference ..> Theme
+UserPreference ..> LanguageCode
+Conv ..> Currency : persists lowercase enums
+@enduml

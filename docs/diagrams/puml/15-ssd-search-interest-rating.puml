@@ -1,0 +1,32 @@
+@startuml
+!include style.puml
+title System Sequence Diagram (SSD) — Search, Express Interest & Submit Rating
+autonumber
+
+actor "Visitor / Seeker" as U
+participant ":OPGA System" as SYS
+
+U -> SYS : searchListings(area, roomType, currency, minPrice, maxPrice, sort)
+alt price bound without currency
+  SYS --> U : warning("Choose a currency to filter by price.") + unfiltered results
+else valid filters
+  SYS --> U : paged available listings + map links + community/demo scores
+end
+
+U -> SYS : viewListing(listingId)
+SYS --> U : listing details + photos + map links (contact hidden until interest)
+
+opt authenticated seeker expresses interest
+  U -> SYS : expressInterest(listingId, csrfToken)
+  alt owner or unavailable listing
+    SYS --> U : 403 Forbidden / unavailable notice
+  else valid seeker
+    SYS --> U : 302 redirect + revealed owner phone & e-mail
+  end
+end
+
+opt authenticated non-owner rates listing
+  U -> SYS : submitRating(listingId, listingScore 1..5, ownerScore 1..5, csrfToken)
+  SYS --> U : 302 redirect + updated community rating average
+end
+@enduml

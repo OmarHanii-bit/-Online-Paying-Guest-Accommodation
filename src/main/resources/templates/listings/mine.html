@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:attr="lang=${currentLanguage.dbValue()},dir=${dir},data-theme=${theme ?: 'dark'}">
+<head th:replace="~{fragments/layout :: head('My listings')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="main" class="shell">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-head">
+        <div>
+            <span class="eyebrow" th:text="${@messages.t('Your rooms')}">Your rooms</span>
+            <h1 th:text="${@messages.t('My listings')}">My listings</h1>
+            <p th:text="${@messages.t('Change availability, review interest and keep every listing accurate.')}">
+                Change availability, review interest and keep every listing accurate.
+            </p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-primary" th:href="@{/listings/new}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                </svg>
+                <span th:text="${@messages.t('Post accommodation')}">Post accommodation</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="stat-grid">
+        <div class="stat-card accent">
+            <span class="label" th:text="${@messages.t('Listings')}">Listings</span>
+            <strong th:text="${rows.size()}">0</strong>
+            <span th:text="${@messages.t('Including reserved and rented rooms')}">Including reserved and rented rooms</span>
+        </div>
+        <div class="stat-card">
+            <span class="label" th:text="${@messages.t('Interests')}">Interests</span>
+            <strong th:text="${totalInterests}">0</strong>
+            <span th:text="${@messages.t('Across all your rooms')}">Across all your rooms</span>
+        </div>
+        <div class="stat-card">
+            <span class="label" th:text="${@messages.t('Available')}">Available</span>
+            <strong th:text="${availableCount}">0</strong>
+            <span th:text="${@messages.t('Visible in search')}">Visible in search</span>
+        </div>
+        <div class="stat-card">
+            <span class="label" th:text="${@messages.t('Saved searches')}">Saved searches</span>
+            <strong>—</strong>
+            <span th:text="${@messages.t('Manage them in settings')}">Manage them in settings</span>
+        </div>
+    </div>
+
+    <div class="table-wrap" th:if="${!rows.isEmpty()}">
+        <table class="data">
+            <thead>
+            <tr>
+                <th th:text="${@messages.t('Listing')}">Listing</th>
+                <th th:text="${@messages.t('Price')}">Price</th>
+                <th th:text="${@messages.t('Status')}">Status</th>
+                <th th:text="${@messages.t('Interests')}">Interests</th>
+                <th th:text="${@messages.t('Actions')}">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="row : ${rows}">
+                <td>
+                    <strong>
+                        <a th:href="@{/listings/{id}(id=${row.listing().id})}" th:text="${row.listing().title}">Room in Maadi</a>
+                    </strong>
+                    <div class="muted small">
+                        <span th:text="${row.listing().area}">Maadi</span> ·
+                        <span th:text="${@view.roomTypeLabel(row.listing().roomType)}">Private</span>
+                    </div>
+                </td>
+                <td class="mono" th:text="${@view.money(row.listing().price, row.listing().currency)}">EGP 8,500.00</td>
+                <td>
+                    <span class="pill" th:classappend="${row.listing().status.name() == 'AVAILABLE' ? 'pill-success' : (row.listing().status.name() == 'RESERVED' ? 'pill-warning' : '')}">
+                        <span class="status-dot" th:classappend="${#strings.toLowerCase(row.listing().status.name())}"></span>
+                        <span th:text="${@view.statusLabel(row.listing().status)}">Available</span>
+                    </span>
+                </td>
+                <td>
+                    <a th:href="@{/my-listings/{id}/interests(id=${row.listing().id})}">
+                        <span th:text="${row.interestCount()}">0</span>
+                        <span th:text="${@messages.t('view')}">view</span>
+                    </a>
+                </td>
+                <td>
+                    <div class="actions">
+                        <a class="btn btn-ghost btn-sm" th:href="@{/listings/{id}/edit(id=${row.listing().id})}"
+                           th:text="${@messages.t('Edit')}">Edit</a>
+                        <form method="post" th:action="@{/listings/{id}/status(id=${row.listing().id})}" class="flex gap-8">
+                            <select class="select" name="status" data-auto-submit style="min-height:34px; padding-block:4px; width:auto;"
+                                    th:aria-label="${#messages.msg('Status')}">
+                                <option value="available" th:selected="${row.listing().status.name() == 'AVAILABLE'}"
+                                        th:text="${@messages.t('Available')}">Available</option>
+                                <option value="reserved" th:selected="${row.listing().status.name() == 'RESERVED'}"
+                                        th:text="${@messages.t('Reserved')}">Reserved</option>
+                                <option value="rented" th:selected="${row.listing().status.name() == 'RENTED'}"
+                                        th:text="${@messages.t('Rented')}">Rented</option>
+                            </select>
+                            <button class="btn btn-ghost btn-sm" type="submit" th:text="${@messages.t('Update')}">Update</button>
+                        </form>
+                        <form method="post" th:action="@{/listings/{id}/delete(id=${row.listing().id})}"
+                              th:attr="data-confirm=${#messages.msg('Permanently delete this listing and its interests?')}">
+                            <button class="btn btn-danger btn-sm" type="submit" th:text="${@messages.t('Delete')}">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="empty" th:if="${rows.isEmpty()}">
+        <span class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 20V9l8-5 8 5v11" stroke-linejoin="round"/>
+                <path d="M9 20v-6h6v6" stroke-linejoin="round"/>
+            </svg>
+        </span>
+        <h3 th:text="${@messages.t('You have not posted a room yet')}">You have not posted a room yet</h3>
+        <p th:text="${@messages.t('Publish a listing with clear photos and a fair price to start receiving interest.')}">
+            Publish a listing with clear photos and a fair price to start receiving interest.
+        </p>
+        <a class="btn btn-primary mt-8" th:href="@{/listings/new}"
+           th:text="${@messages.t('Post accommodation')}">Post accommodation</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

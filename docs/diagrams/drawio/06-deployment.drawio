@@ -1,0 +1,95 @@
+﻿<mxfile host="app.diagrams.net" agent="OpenCode" version="32.8.0">
+  <diagram id="deployment" name="Deployment">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Deployment Diagram — Oracle Cloud Always Free (or Docker host)" style="text;html=1;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="400" y="15" width="1000" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="browser" value="&lt;b&gt;Client browser&lt;/b&gt;&lt;br&gt;HTTPS · responsive UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;fontSize=17;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="180" width="260" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="vm" value="&lt;b&gt;Ubuntu 24.04 VM — Docker Compose&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;fontSize=20;fontStyle=1;verticalAlign=top;spacingTop=12;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="400" y="70" width="1000" height="680" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="caddy" value="&lt;b&gt;Caddy reverse proxy&lt;/b&gt;&lt;br&gt;:443 TLS · automatic certificate&lt;br&gt;:80 redirect" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=16;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="450" y="150" width="280" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="app" value="&lt;b&gt;app container&lt;/b&gt;&lt;br&gt;Spring Boot JAR · Java 21&lt;br&gt;:8080 (private)&lt;br&gt;UPLOAD_DIR=/app/uploads" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=16;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="850" y="150" width="300" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uploads" value="&lt;b&gt;uploads volume&lt;/b&gt;&lt;br&gt;persistent listing images&lt;br&gt;backed up nightly" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;fontSize=16;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="450" y="390" width="280" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="db" value="&lt;b&gt;db container&lt;/b&gt;&lt;br&gt;MySQL 8.4 / MariaDB&lt;br&gt;:3306 (private network)&lt;br&gt;named volume mysql-data" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=16;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="850" y="390" width="300" height="160" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backup" value="&lt;b&gt;Backup job&lt;/b&gt;&lt;br&gt;cron · mysqldump + uploads tar&lt;br&gt;copied off the VM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="450" y="590" width="280" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="repo" value="&lt;b&gt;GitHub repository&lt;/b&gt;&lt;br&gt;Java source · docs · diagrams" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;fontSize=16;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="60" y="820" width="260" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="actions" value="&lt;b&gt;GitHub Actions&lt;/b&gt;&lt;br&gt;mvn clean test&lt;br&gt;mvn package · Docker build" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;fontSize=15;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="400" y="820" width="300" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e-browser" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;startArrow=block;strokeColor=#475569;strokeWidth=2;fontSize=14;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="browser" target="caddy">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-proxy" value="reverse proxy&#10;127.0.0.1:8080" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;startArrow=block;strokeColor=#475569;strokeWidth=2;fontSize=13;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="caddy" target="app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-db" value="JDBC&#10;internal network" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;startArrow=block;strokeColor=#475569;strokeWidth=2;fontSize=13;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="app" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-uploads" value="image files" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;startArrow=block;strokeColor=#475569;strokeWidth=2;fontSize=13;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="app" target="uploads">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="241"/>
+              <mxPoint x="790" y="450"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-archive" value="archive" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#94A3B8;strokeWidth=2;fontSize=13;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="backup" target="uploads">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-dump" value="mysqldump" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#94A3B8;strokeWidth=2;fontSize=13;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="backup" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="645"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-push" value="push" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#94A3B8;strokeWidth=2;fontSize=13;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="repo" target="actions">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-image" value="image" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#94A3B8;strokeWidth=2;fontSize=13;fontColor=#334155;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actions" target="app">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="550" y="760"/>
+              <mxPoint x="1210" y="760"/>
+              <mxPoint x="1210" y="215"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="note" value="Firewall: expose only 80/443. MySQL and the application port stay on the private Docker network.&#10;The JAR can also run directly behind Caddy with the same environment variables." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;fontSize=14;align=left;spacingLeft=12;verticalAlign=middle;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="60" y="960" width="1200" height="70" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+

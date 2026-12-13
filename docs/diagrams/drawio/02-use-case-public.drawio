@@ -1,0 +1,108 @@
+<mxfile host="app.diagrams.net" agent="OpenCode" version="32.8.0">
+  <diagram id="uc-public" name="Public and registered use cases">
+    <mxGraphModel dx="1200" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="Use Case Diagram (a) — Visitor and Registered User" style="text;html=1;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="150" y="15" width="800" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="system" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;verticalAlign=top;spacingTop=10;fontSize=20;fontStyle=1;fontColor=#0F172A;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="350" y="60" width="470" height="1200" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="v" value="Visitor" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#111827;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="150" width="50" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ru" value="Registered User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFFFFF;strokeColor=#111827;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="110" y="660" width="60" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc01" value="UC-01&#10;Register account" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="390" y="90" width="380" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc02" value="UC-02&#10;Log in" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="390" y="185" width="380" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc10" value="UC-10&#10;Search and view listings" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="390" y="280" width="380" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc18" value="UC-18&#10;Change language" style="ellipse;whiteSpace=wrap;html=1;fillColor=#CCFBF1;strokeColor=#0F766E;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="390" y="375" width="380" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uc03" value="UC-03&#10;Log out" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="390" y="470" width="380" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc04" value="UC-04&#10;Update profile" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="390" y="565" width="380" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc05" value="UC-05&#10;Change password" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="390" y="660" width="380" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc06" value="UC-06&#10;Create listing" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="390" y="755" width="380" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc11" value="UC-11&#10;Express interest and reveal contact" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="390" y="850" width="380" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc12" value="UC-12&#10;Rate listing and owner" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="390" y="945" width="380" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc16" value="UC-16&#10;Manage saved searches" style="ellipse;whiteSpace=wrap;html=1;fillColor=#CCFBF1;strokeColor=#0F766E;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="390" y="1040" width="380" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc17" value="UC-17&#10;Theme and notification preferences" style="ellipse;whiteSpace=wrap;html=1;fillColor=#CCFBF1;strokeColor=#0F766E;fontSize=16;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="390" y="1135" width="380" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="gen" value="inherits" style="endArrow=block;endFill=0;html=1;dashed=1;strokeColor=#475569;strokeWidth=2;fontSize=13;fontColor=#475569;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="ru" target="v">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a01" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#2563EB;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v" target="uc01">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a02" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#2563EB;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v" target="uc02">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a10" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#16A34A;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v" target="uc10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a18" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#0F766E;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="v" target="uc18">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="b03" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#2563EB;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ru" target="uc03">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b04" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#2563EB;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ru" target="uc04">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b05" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#2563EB;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ru" target="uc05">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b06" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#16A34A;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ru" target="uc06">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b11" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#B45309;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ru" target="uc11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b12" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#B45309;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ru" target="uc12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b16" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#0F766E;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ru" target="uc16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b17" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#0F766E;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ru" target="uc17">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="legend" value="Colour key: account (blue), listings and discovery (green), engagement (amber), personalisation (teal).&#10;A Visitor can register, log in, search and change language. A Registered User inherits those&#10;capabilities and can also manage a profile, listings, interests, ratings and preferences." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;fontSize=14;align=left;spacingLeft=10;verticalAlign=middle;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1300" width="1030" height="75" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

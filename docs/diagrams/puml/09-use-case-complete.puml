@@ -1,0 +1,85 @@
+@startuml
+!include style.puml
+title Complete System Use-Case Model (with Generalisation & Include/Extend)
+
+left to right direction
+skinparam nodesep 16
+skinparam ranksep 50
+skinparam actorStyle stick
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #94A3B8
+  FontColor #1E293B
+  FontStyle bold
+}
+skinparam usecase {
+  BackgroundColor #EEF2FF
+  BorderColor #4F46E5
+  FontColor #1E1B4B
+  FontSize 11
+}
+
+actor Visitor as V
+actor "Registered User" as RU
+actor Owner as O
+actor Administrator as A
+
+V <|-- RU
+RU <|-- O
+RU <|-- A
+
+rectangle "Online Paying Guest Accommodation (Spring Boot 3.5 / Java 21)" {
+  package "Accounts & Auth" {
+    usecase "UC-01 Register Account" as UC01
+    usecase "UC-02 Log In" as UC02
+    usecase "UC-03 Log Out" as UC03
+    usecase "UC-04 Update Profile" as UC04
+    usecase "UC-05 Change Password" as UC05
+  }
+  package "Search & Engagement" {
+    usecase "UC-10 Search & View Listings" as UC10
+    usecase "UC-11 Express Interest &\nReveal Owner Contact" as UC11
+    usecase "UC-12 Rate Listing & Owner" as UC12
+    usecase "UC-18 Change Language (6 RTL/LTR)" as UC18
+  }
+  package "Owner Lifecycle" {
+    usecase "UC-06 Create Listing (+Photos)" as UC06
+    usecase "UC-07 Edit Listing & Photos" as UC07
+    usecase "UC-08 Change Listing Status" as UC08
+    usecase "UC-09 Delete Listing" as UC09
+    usecase "UC-13 View Interested Seekers" as UC13
+  }
+  package "Settings & Admin" {
+    usecase "UC-16 Manage Saved Searches" as UC16
+    usecase "UC-17 Theme & Notify Switches" as UC17
+    usecase "UC-14 Admin Dashboard & Users" as UC14
+    usecase "UC-15 Moderate / Remove Listings" as UC15
+  }
+}
+
+V --> UC01
+V --> UC02
+V --> UC10
+V --> UC18
+
+RU --> UC03
+RU --> UC04
+RU --> UC05
+RU --> UC06
+RU --> UC11
+RU --> UC12
+RU --> UC16
+RU --> UC17
+
+O --> UC07
+O --> UC08
+O --> UC09
+O --> UC13
+
+A --> UC14
+A --> UC15
+
+UC10 <.. UC16 : <<extend>>
+UC11 ..> UC02 : <<include>>
+UC06 <.. UC07 : <<extend>>
+@enduml

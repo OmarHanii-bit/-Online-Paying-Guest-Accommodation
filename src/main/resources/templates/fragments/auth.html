@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<aside th:fragment="aside" class="auth-aside">
+    <div>
+        <a class="brand" th:href="@{/}">
+            <span class="brand-mark">PG</span>
+            <span class="brand-name">
+                <span th:text="${appName}">PG Accommodation</span>
+                <small th:text="${@messages.t('Longer-term rooms')}">Longer-term rooms</small>
+            </span>
+        </a>
+        <h2 class="mt-24" th:text="${@messages.t('A calmer way to find a room.')}">A calmer way to find a room.</h2>
+        <p th:text="${@messages.t('Clear listings, direct contact and a shortlist that stays with your account. No agency fees and no noise.')}">
+            Clear listings, direct contact and a shortlist that stays with your account. No agency fees and no noise.
+        </p>
+    </div>
+    <div>
+        <p class="auth-quote" th:text="${@messages.t('Built for students and workers who need a straightforward longer-term room.')}">
+            Built for students and workers who need a straightforward longer-term room.
+        </p>
+    </div>
+</aside>
+
+</body>
+</html>

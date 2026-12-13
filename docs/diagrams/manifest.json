@@ -1,0 +1,149 @@
+[
+  {
+    "id": "fig-01",
+    "tool": "Draw.io",
+    "source": "docs/diagrams/drawio/01-system-architecture.drawio",
+    "png": "docs/diagrams/png/01-system-architecture.png",
+    "caption": "System Architecture & Applied Architectural Patterns (Client-Server, Data-Centred, MVC)"
+  },
+  {
+    "id": "fig-02",
+    "tool": "Draw.io",
+    "source": "docs/diagrams/drawio/02-use-case-public.drawio",
+    "png": "docs/diagrams/png/02-use-case-public.png",
+    "caption": "Use-Case Diagram (a) — Visitor and Registered User"
+  },
+  {
+    "id": "fig-03",
+    "tool": "Draw.io",
+    "source": "docs/diagrams/drawio/03-use-case-owner-admin.drawio",
+    "png": "docs/diagrams/png/03-use-case-owner-admin.png",
+    "caption": "Use-Case Diagram (b) — Owner and Administrator"
+  },
+  {
+    "id": "fig-04",
+    "tool": "Draw.io",
+    "source": "docs/diagrams/drawio/04-erd-physical.drawio",
+    "png": "docs/diagrams/png/04-erd-physical.png",
+    "caption": "Updated Physical Entity-Relationship Diagram (Crow's Foot, 7 Tables)"
+  },
+  {
+    "id": "fig-05",
+    "tool": "Draw.io",
+    "source": "docs/diagrams/drawio/05-implementation-class-mvc.drawio",
+    "png": "docs/diagrams/png/05-implementation-class-mvc.png",
+    "caption": "Implementation Class Diagram — MVC Pattern & Applied Design Patterns"
+  },
+  {
+    "id": "fig-06",
+    "tool": "Draw.io",
+    "source": "docs/diagrams/drawio/06-deployment.drawio",
+    "png": "docs/diagrams/png/06-deployment.png",
+    "caption": "Deployment Architecture Diagram (Local, Docker & Cloud Topology)"
+  },
+  {
+    "id": "fig-07",
+    "tool": "Draw.io",
+    "source": "docs/diagrams/drawio/07-dfd-level0.drawio",
+    "png": "docs/diagrams/png/07-dfd-level0.png",
+    "caption": "Data-Flow Diagram — Level 0 (System Context)"
+  },
+  {
+    "id": "fig-08",
+    "tool": "Draw.io",
+    "source": "docs/diagrams/drawio/08-dfd-level1.drawio",
+    "png": "docs/diagrams/png/08-dfd-level1.png",
+    "caption": "Data-Flow Diagram — Level 1 (Core Processes & Data Stores)"
+  },
+  {
+    "id": "fig-09",
+    "tool": "PlantUML",
+    "source": "docs/diagrams/puml/09-use-case-complete.puml",
+    "png": "docs/diagrams/png/09-use-case-complete.png",
+    "caption": "Complete System Use-Case Model (Actor Generalisation & Include/Extend)"
+  },
+  {
+    "id": "fig-10",
+    "tool": "PlantUML",
+    "source": "docs/diagrams/puml/10-domain-class.puml",
+    "png": "docs/diagrams/png/10-domain-class.png",
+    "caption": "Updated Domain Class Diagram (Entities, Enums & Converters)"
+  },
+  {
+    "id": "fig-11",
+    "tool": "PlantUML",
+    "source": "docs/diagrams/puml/11-design-patterns-class.puml",
+    "png": "docs/diagrams/png/11-design-patterns-class.png",
+    "caption": "Applied OO Design Patterns Class Diagram (Singleton, Delegation, Observer)"
+  },
+  {
+    "id": "fig-12",
+    "tool": "PlantUML",
+    "source": "docs/diagrams/puml/12-activity-seeker-swimlane.puml",
+    "png": "docs/diagrams/png/12-activity-seeker-swimlane.png",
+    "caption": "Activity Diagram (Swimlane) — Discovery, Interest & Contact Gate"
+  },
+  {
+    "id": "fig-13",
+    "tool": "PlantUML",
+    "source": "docs/diagrams/puml/13-activity-listing-upload.puml",
+    "png": "docs/diagrams/png/13-activity-listing-upload.png",
+    "caption": "Activity Diagram — Publish / Edit Listing & Magic-Byte Photo Validation"
+  },
+  {
+    "id": "fig-14",
+    "tool": "PlantUML",
+    "source": "docs/diagrams/puml/14-activity-auth-moderation.puml",
+    "png": "docs/diagrams/png/14-activity-auth-moderation.png",
+    "caption": "Activity Diagram — Authentication & Admin Moderation"
+  },
+  {
+    "id": "fig-15",
+    "tool": "PlantUML",
+    "source": "docs/diagrams/puml/15-ssd-search-interest-rating.puml",
+    "png": "docs/diagrams/png/15-ssd-search-interest-rating.png",
+    "caption": "System Sequence Diagram (SSD) — Search, Express Interest & Submit Rating"
+  },
+  {
+    "id": "fig-16",
+    "tool": "PlantUML",
+    "source": "docs/diagrams/puml/16-ssd-owner-admin.puml",
+    "png": "docs/diagrams/png/16-ssd-owner-admin.png",
+    "caption": "System Sequence Diagram (SSD) — Owner Lifecycle & Admin Moderation"
+  },
+  {
+    "id": "fig-17",
+    "tool": "PlantUML",
+    "source": "docs/diagrams/puml/17-seq-detailed-interest-observer.puml",
+    "png": "docs/diagrams/png/17-seq-detailed-interest-observer.png",
+    "caption": "Detailed MVC Sequence Diagram — Express Interest, Observer & Map Delegation"
+  },
+  {
+    "id": "fig-18",
+    "tool": "PlantUML",
+    "source": "docs/diagrams/puml/18-seq-detailed-listing-upload.puml",
+    "png": "docs/diagrams/png/18-seq-detailed-listing-upload.png",
+    "caption": "Detailed MVC Sequence Diagram — Publish Listing with Photo Validation Loop"
+  },
+  {
+    "id": "fig-19",
+    "tool": "PlantUML",
+    "source": "docs/diagrams/puml/19-state-listing-account.puml",
+    "png": "docs/diagrams/png/19-state-listing-account.png",
+    "caption": "State Machine Diagram — Listing & User Account Lifecycles"
+  },
+  {
+    "id": "fig-20",
+    "tool": "PlantUML",
+    "source": "docs/diagrams/puml/20-object-diagram-bonus.puml",
+    "png": "docs/diagrams/png/20-object-diagram-bonus.png",
+    "caption": "Object Diagram (Bonus) — Runtime Snapshot During Interest Disclosure"
+  },
+  {
+    "id": "fig-21",
+    "tool": "Draw.io",
+    "source": "docs/diagrams/drawio/21-communication-diagram-bonus.drawio",
+    "png": "docs/diagrams/png/21-communication-diagram-bonus.png",
+    "caption": "Communication Diagram (Bonus) — Express Interest & Observer Dispatch"
+  }
+]

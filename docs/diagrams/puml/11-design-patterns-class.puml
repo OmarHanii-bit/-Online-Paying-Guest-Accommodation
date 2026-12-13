@@ -1,0 +1,102 @@
+@startuml
+!include style.puml
+set separator none
+title Applied Object-Oriented Design Patterns (Singleton, Delegation, Observer)
+
+top to bottom direction
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 22
+skinparam ranksep 32
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #15803D
+  HeaderBackgroundColor #DCFCE7
+  FontColor #0F172A
+  FontSize 12
+  AttributeFontSize 10
+  MethodFontSize 10
+}
+skinparam interface {
+  BackgroundColor #F8FAFC
+  BorderColor #2563EB
+  HeaderBackgroundColor #DBEAFE
+  FontColor #1E3A8A
+}
+
+package "1. Singleton (Creational) — com.opga.config" {
+  class AppConfig {
+    - {static} INSTANCE: AppConfig
+    + {static} PAGE_SIZE: int = 9
+    + {static} MAX_PHOTOS_PER_LISTING: int = 5
+    - AppConfig()
+    + {static} getInstance(): AppConfig
+    + supportedCurrencies(): List<String>
+    + supportedRoomTypes(): List<String>
+  }
+}
+
+package "2. Delegation (Structural) — com.opga.service.map & notification" {
+  class MapLinkService {
+    - defaultDelegate: MapProviderDelegate
+    - googleDelegate: MapProviderDelegate
+    - appleDelegate: MapProviderDelegate
+    + setDelegate(MapProviderDelegate): void
+    + generateLink(String): String
+    + googleUrl(String): String
+    + appleUrl(String): String
+  }
+  interface MapProviderDelegate {
+    + providerName(): String
+    + buildUrl(String): String
+  }
+  class GoogleMapsDelegate
+  class AppleMapsDelegate
+
+  class NotificationService {
+    - channel: NotificationChannel
+    + setChannel(NotificationChannel): void
+    + notifyUser(Long, String, String): void
+  }
+  interface NotificationChannel {
+    + channelName(): String
+    + dispatch(Long, String, String): void
+  }
+  class IntentNotificationChannel
+}
+
+package "3. Observer (Behavioral) — com.opga.service.observer" {
+  class ListingSubject {
+    - observers: CopyOnWriteArrayList<ListingObserver>
+    + subscribe(ListingObserver): void
+    + unsubscribe(ListingObserver): void
+    + notifyObservers(ListingEvent): void
+  }
+  interface ListingObserver {
+    + onListingChanged(ListingEvent): void
+  }
+  class ListingEvent <<record>> {
+    + listingId(): long
+    + actorId(): long
+    + ownerId(): long
+    + type(): EventType
+  }
+  class AuditLogObserver
+  class InterestNotificationObserver
+  class ListingMetricsObserver
+}
+
+MapLinkService o--> "1" MapProviderDelegate : delegates
+MapProviderDelegate <|.. GoogleMapsDelegate
+MapProviderDelegate <|.. AppleMapsDelegate
+
+NotificationService o--> "1" NotificationChannel : delegates
+NotificationChannel <|.. IntentNotificationChannel
+
+ListingSubject o--> "*" ListingObserver : notifies
+ListingObserver <|.. AuditLogObserver
+ListingObserver <|.. InterestNotificationObserver
+ListingObserver <|.. ListingMetricsObserver
+InterestNotificationObserver --> NotificationService : delegates intent
+ListingSubject ..> ListingEvent : publishes
+@enduml

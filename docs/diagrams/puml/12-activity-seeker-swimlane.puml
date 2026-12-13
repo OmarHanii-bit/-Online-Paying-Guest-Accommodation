@@ -1,0 +1,41 @@
+@startuml
+!include style.puml
+title Activity Diagram (Swimlane) — Discovery, Interest & Contact Gate
+
+|Seeker|
+start
+:Enter search filters (area, type, currency, min/max price);
+|Spring MVC & Security|
+:Normalise filters via SearchForm;
+if (Price bound set without currency?) then (yes)
+  :Warn "Choose a currency to filter by price." & ignore bounds;
+else (no)
+endif
+|MySQL 8|
+:Query available listings + active owners via idx_listings_search;
+|Seeker|
+:Review listing cards, map links & separate community/demo scores;
+:Open listing detail;
+if (Authenticated & pressed "I'm interested"?) then (no)
+  |Spring MVC & Security|
+  :Hide owner phone & e-mail (canSeeContact = false);
+  stop
+else (yes)
+  |Spring MVC & Security|
+  :Verify CSRF token & AccountStatusFilter;
+  :Acquire pessimistic write lock (findByIdForUpdate);
+  if (Listing available & actor != owner?) then (no)
+    :Flash error & redirect;
+    stop
+  else (yes)
+    |MySQL 8|
+    :Idempotent INSERT into interests (UNIQUE listing_id, user_id);
+    |Spring MVC & Security|
+    :Notify ListingSubject (INTEREST_ADDED);
+    :Redirect to detail (canSeeContact = true);
+    |Seeker|
+    :View owner phone & e-mail and contact directly;
+    stop
+  endif
+endif
+@enduml

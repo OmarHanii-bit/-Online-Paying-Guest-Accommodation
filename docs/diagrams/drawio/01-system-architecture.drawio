@@ -1,0 +1,107 @@
+<mxfile host="app.diagrams.net" agent="OPGA-Phase2" version="24.0.0">
+  <diagram id="sys-arch" name="System Architecture and Patterns">
+    <mxGraphModel dx="1760" dy="1060" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1760" pageHeight="1040" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="System Architecture &amp; Applied Architectural Patterns (Client-Server · Data-Centred · MVC)" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="120" y="16" width="1520" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Pattern 1: Client-Server (Client Tier) -->
+        <mxCell id="p1-box" value="&lt;b&gt;[1] Client-Server Tier (Thin Clients)&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Desktop &amp; Mobile Browsers&lt;/b&gt;&lt;br&gt;HTML5 + Bootstrap 5.3 (LTR/RTL)&lt;br&gt;Obsidian Black CSS (Dark / Light)&lt;br&gt;6 Languages (EN, AR, FR, IT, DE, ES)&lt;br&gt;No-JS progressive enhancement" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;fontSize=15;fontColor=#1E1B4B;verticalAlign=top;spacingTop=14;spacingLeft=12;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="25" y="100" width="275" height="270" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="p1-actors" value="&lt;b&gt;User Roles&lt;/b&gt;&lt;br&gt;• Visitor / Seeker&lt;br&gt;• Listing Owner&lt;br&gt;• Administrator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=1.5;fontSize=15;fontColor=#1E293B;align=left;spacingLeft=14;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="25" y="420" width="275" height="130" as="geometry"/>
+        </mxCell>
+
+        <!-- Central Server Monolith -->
+        <mxCell id="server-box" value="&lt;b&gt;[3] MVC Layered Modular Monolith — Spring Boot 3.5.16 (Java 21 · Embedded Tomcat)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=2;fontSize=17;fontStyle=1;fontColor=#0F172A;verticalAlign=top;spacingTop=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="80" width="900" height="840" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sec-layer" value="&lt;b&gt;Cross-Cutting Security Filter Chain&lt;/b&gt;&lt;br&gt;Spring Security 6 · BCrypt (cost 12) · CSRF Token Validation · AccountStatusFilter (revokes blocked sessions) · CSP &amp; Security Headers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=14;fontColor=#7F1D1D;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="450" y="130" width="840" height="85" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mvc-ctrl" value="&lt;b&gt;MVC Controllers (com.opga.web)&lt;/b&gt;&lt;br&gt;HomeController · AuthController · ListingController · OwnerController · AdminController · SettingsController · LanguageController&lt;br&gt;GlobalModelAdvice · GlobalExceptionHandler · AppErrorController · ViewHelper" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=2;fontSize=14;fontColor=#1E3A8A;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="450" y="245" width="840" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mvc-view" value="&lt;b&gt;MVC Views (Thymeleaf + Bootstrap 5.3)&lt;/b&gt;&lt;br&gt;layout.html · home · listings/{index, show, form, mine, interests} · auth/* · settings/index · admin/* · error/{400,403,404,500}&lt;br&gt;JsonMessageSource + AppLocaleResolver (6 languages, Arabic RTL)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4338CA;strokeWidth=2;fontSize=14;fontColor=#1E1B4B;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="450" y="375" width="840" height="95" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="svc-layer" value="&lt;b&gt;Application Services &amp; Applied OO Design Patterns (com.opga.service)&lt;/b&gt;&lt;br&gt;UserService · ListingService · AdminService · SavedSearchService · PreferenceService · StorageService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontSize=14;fontColor=#14532D;align=left;spacingLeft=14;verticalAlign=top;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="450" y="500" width="840" height="165" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pat-singleton" value="&lt;b&gt;Singleton&lt;/b&gt;&lt;br&gt;AppConfig (Holder)&lt;br&gt;Constraints &amp; limits" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#15803D;strokeWidth=1.5;fontSize=13;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="470" y="565" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="pat-delegation" value="&lt;b&gt;Delegation&lt;/b&gt;&lt;br&gt;MapLinkService → MapProviderDelegate&lt;br&gt;NotificationService → NotificationChannel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#15803D;strokeWidth=1.5;fontSize=13;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="735" y="565" width="270" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="pat-observer" value="&lt;b&gt;Observer&lt;/b&gt;&lt;br&gt;ListingSubject → AuditLogObserver,&lt;br&gt;InterestNotificationObserver, Metrics" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#15803D;strokeWidth=1.5;fontSize=13;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="565" width="240" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="domain-layer" value="&lt;b&gt;MVC Model / Domain &amp; Persistence (com.opga.domain + com.opga.repository)&lt;/b&gt;&lt;br&gt;JPA Entities: User, Listing, ListingPhoto, Interest, ListingRating, UserPreference, SavedSearch + Enum Converters&lt;br&gt;Spring Data JPA Repositories + ListingSpecifications (dynamic search) + Flyway V1__baseline_schema.sql" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontSize=14;fontColor=#78350F;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="450" y="695" width="840" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="jdbc-pool" value="&lt;b&gt;HikariCP Connection Pool (max 5) + Hibernate 6 (open-in-view=false, ddl-auto=none)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#475569;strokeWidth=1.5;fontSize=14;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="450" y="830" width="840" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Pattern 2: Data-Centred Repository -->
+        <mxCell id="repo-title" value="&lt;b&gt;[2] Data-Centred Repository&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=2;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="340" width="310" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mysql-db" value="&lt;b&gt;MySQL 8 / MariaDB&lt;/b&gt;&lt;br&gt;pg_accommodation_java&lt;br&gt;7 Relational Tables&lt;br&gt;UNIQUE &amp; CHECK Rules&lt;br&gt;ON DELETE CASCADE" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=16;fillColor=#DCFCE7;strokeColor=#15803D;strokeWidth=2;fontSize=15;fontColor=#14532D;" vertex="1" parent="1">
+          <mxGeometry x="1415" y="420" width="280" height="200" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uploads-fs" value="&lt;b&gt;Upload Storage Volume&lt;/b&gt;&lt;br&gt;UPLOAD_DIR (outside classpath)&lt;br&gt;Magic-byte validated (JPG/PNG/WebP)&lt;br&gt;UUID filenames · max 5 × 5 MB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontSize=14;fontColor=#78350F;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="675" width="310" height="125" as="geometry"/>
+        </mxCell>
+
+        <!-- Pattern Summary Legend -->
+        <mxCell id="legend" value="&lt;b&gt;Architectural Pattern Synergy:&lt;/b&gt;  [1] &lt;b&gt;Client-Server&lt;/b&gt; centralises auth, CSRF &amp; contact-privacy gates on Tomcat;  [2] &lt;b&gt;Data-Centred (Repository)&lt;/b&gt; ensures immediate ACID consistency across search, interests, ratings &amp; moderation in one MySQL 8 store;  [3] &lt;b&gt;MVC&lt;/b&gt; isolates Thymeleaf views from business rules &amp; SQL." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;fontSize=14;fontColor=#78350F;align=left;spacingLeft=14;spacingRight=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="945" width="1670" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="e1" value="HTTPS + CSRF" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#334155;strokeWidth=2;fontSize=13;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-box" target="sec-layer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="uses" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#4F46E5;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="p1-actors" target="p1-box">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="HTML response" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;strokeColor=#4338CA;strokeWidth=2;fontSize=13;fontColor=#312E81;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="mvc-view" target="p1-box">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="prepared SQL" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#15803D;strokeWidth=2;fontSize=13;fontColor=#14532D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.6;entryDx=0;entryDy=0;" edge="1" parent="1" source="jdbc-pool" target="mysql-db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1355" y="860"/>
+              <mxPoint x="1355" y="540"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="validated image I/O" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;startArrow=block;strokeColor=#D97706;strokeWidth=2;fontSize=13;fontColor=#78350F;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="svc-layer" target="uploads-fs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1335" y="624"/>
+              <mxPoint x="1335" y="738"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

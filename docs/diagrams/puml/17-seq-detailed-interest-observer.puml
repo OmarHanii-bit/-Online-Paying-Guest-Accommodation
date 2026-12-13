@@ -1,0 +1,39 @@
+@startuml
+!include style.puml
+title Detailed MVC Sequence — Express Interest, Observer & Map Delegation
+autonumber
+
+actor Seeker
+participant "ListingController" as C
+participant "ListingService" as S
+participant "ListingRepository" as LR
+participant "InterestRepository" as IR
+participant "ListingSubject" as SUB
+participant "InterestNotificationObserver" as OBS
+participant "NotificationService" as NS
+participant "MapLinkService" as MAPS
+
+Seeker -> C : POST /listings/{id}/interest + CSRF
+C -> S : addInterest(id, seekerId)
+S -> LR : findByIdForUpdate(id) [SELECT FOR UPDATE]
+alt Listing unavailable or actor is owner
+  S --> C : BusinessException / ForbiddenException
+  C --> Seeker : 302 /listings/{id} + error flash
+else Eligible seeker
+  S -> IR : existsByListingIdAndUserId(id, seekerId)
+  opt First interest
+    S -> IR : saveAndFlush(Interest)
+    S -> SUB : notifyObservers(INTEREST_ADDED)
+    SUB -> OBS : onListingChanged(event)
+    OBS -> NS : notifyUser(ownerId, "INTEREST_ADDED", summary)
+  end
+  C --> Seeker : 302 /listings/{id} + success flash
+end
+
+Seeker -> C : GET /listings/{id}
+C -> S : detail(id, seekerId, isAdmin)
+S -> IR : existsByListingIdAndUserId(id, seekerId)
+S -> MAPS : googleUrl(address) & appleUrl(address)
+S --> C : ListingDetailView(canSeeContact=true, googleMapUrl, appleMapUrl)
+C --> Seeker : detail view with owner contact & map links
+@enduml

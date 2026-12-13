@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:attr="lang=${currentLanguage.dbValue()},dir=${dir},data-theme=${theme ?: 'dark'}">
+<head th:replace="~{fragments/layout :: head(${detail.listing().title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="main" class="shell">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <div class="mt-16">
+        <a class="btn btn-ghost btn-sm" th:href="@{/listings}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span th:text="${@messages.t('Back to listings')}">Back to listings</span>
+        </a>
+    </div>
+
+    <div class="detail-grid mt-16">
+        <div>
+            <div class="detail-gallery" th:if="${!listing.photos.isEmpty()}">
+                <img class="primary" th:src="@{/uploads/{name}(name=${listing.photos[0].fileName})}"
+                     th:alt="${listing.title}" fetchpriority="high">
+                <img class="thumb" th:each="photo, stat : ${listing.photos}" th:if="${stat.index > 0}"
+                     th:src="@{/uploads/{name}(name=${photo.fileName})}" th:alt="${listing.title}" loading="lazy">
+            </div>
+            <div class="detail-gallery" th:if="${listing.photos.isEmpty()}">
+                <span class="media-fallback" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                        <path d="M4 20V9l8-5 8 5v11" stroke-linejoin="round"/>
+                        <path d="M9 20v-6h6v6" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </div>
+
+            <div class="detail-title-row">
+                <div>
+                    <div class="chip-row mb-8">
+                        <span class="pill">
+                            <span class="status-dot" th:classappend="${#strings.toLowerCase(listing.status.name())}"></span>
+                            <span th:text="${@view.statusLabel(listing.status)}">Available</span>
+                        </span>
+                        <span class="chip" th:text="${@view.roomTypeLabel(listing.roomType)}">Private</span>
+                        <span class="chip" th:text="${listing.area}">Maadi</span>
+                    </div>
+                    <h1 th:text="${listing.title}">Sunlit private room in Maadi</h1>
+                </div>
+                <div class="detail-price">
+                    <span th:text="${@view.money(listing.price, listing.currency)}">EGP 8,500.00</span>
+                    <small th:text="${@messages.t('per month')}">per month</small>
+                </div>
+            </div>
+
+            <div class="address-line">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" stroke-linejoin="round"/>
+                    <circle cx="12" cy="9" r="2.5"/>
+                </svg>
+                <span th:text="${listing.address}">12 Road 9, Maadi, Cairo</span>
+            </div>
+            <div class="map-links">
+                <a class="map-link" th:href="${detail.googleMapUrl()}" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3-6-3Z" stroke-linejoin="round"/>
+                        <path d="M9 3v15M15 6v15"/>
+                    </svg>
+                    <span th:text="${@messages.t('Open in Google Maps')}">Open in Google Maps</span>
+                </a>
+                <a class="map-link" th:href="${detail.appleMapUrl()}" target="_blank" rel="noopener noreferrer">
+                    <span th:text="${@messages.t('Open in Apple Maps')}">Open in Apple Maps</span>
+                </a>
+            </div>
+
+            <div class="panel panel-pad">
+                <h2 class="mb-16" th:text="${@messages.t('About this room')}">About this room</h2>
+                <p class="prose" th:text="${listing.description}">A quiet private room close to the metro.</p>
+            </div>
+
+            <div class="panel panel-pad mt-24" th:if="${detail.owner() or (currentUser != null and currentUser.admin())}">
+                <div class="flex-between flex-wrap gap-12">
+                    <div>
+                        <h3 class="mb-8" th:text="${@messages.t('Manage this listing')}">Manage this listing</h3>
+                        <p class="muted small mb-0" th:text="${@messages.t('Update the details, change availability, or review interest.')}">
+                            Update the details, change availability, or review interest.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-8">
+                        <a class="btn btn-ghost btn-sm" th:if="${detail.owner()}"
+                           th:href="@{/listings/{id}/edit(id=${listing.id})}" th:text="${@messages.t('Edit listing')}">Edit listing</a>
+                        <a class="btn btn-ghost btn-sm" th:if="${detail.owner()}"
+                           th:href="@{/my-listings/{id}/interests(id=${listing.id})}" th:text="${@messages.t('View interests')}">View interests</a>
+                        <a class="btn btn-ghost btn-sm" th:if="${currentUser?.admin()}"
+                           th:href="@{/admin/listings}" th:text="${@messages.t('Review listings')}">Review listings</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="aside-card">
+            <div class="aside-block">
+                <div class="owner-line">
+                    <span class="avatar" th:text="${@view.initials(listing.owner.name)}">NH</span>
+                    <div>
+                        <strong th:text="${listing.owner.name}">Nour Hassan</strong>
+                        <span>
+                            <span th:text="${@messages.t('Member since')}">Member since</span>
+                            <span th:text="${@view.date(listing.owner.createdAt)}">Jan 2026</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div th:if="${detail.canSeeContact()}">
+                    <p class="sub" th:text="${@messages.t('Contact the owner directly.')}">Contact the owner directly.</p>
+                    <div class="contact-list">
+                        <a th:href="|tel:${listing.owner.phone}|">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M6 3h3l2 5-2.5 1.5a13 13 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z" stroke-linejoin="round"/>
+                            </svg>
+                            <span th:text="${listing.owner.phone}">+20 100 000 0000</span>
+                        </a>
+                        <a th:href="|mailto:${listing.owner.email}|">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                                <path d="m4 7 8 6 8-6" stroke-linejoin="round"/>
+                            </svg>
+                            <span th:text="${listing.owner.email}">owner@example.test</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div th:if="${!detail.canSeeContact()}">
+                    <div th:if="${currentUser == null}">
+                        <p class="sub" th:text="${@messages.t('Log in to express interest and see the owner contact details.')}">
+                            Log in to express interest and see the owner contact details.
+                        </p>
+                        <a class="btn btn-primary btn-block" th:href="@{/login}"
+                           th:text="${@messages.t('Log in to continue')}">Log in to continue</a>
+                    </div>
+                    <div th:if="${currentUser != null and !detail.owner()}">
+                        <p class="sub" th:text="${@messages.t('Interested? The owner contact details are revealed once you express interest.')}">
+                            Interested? The owner contact details are revealed once you express interest.
+                        </p>
+                        <form method="post" th:action="@{/listings/{id}/interest(id=${listing.id})}">
+                            <button class="btn btn-primary btn-block" type="submit"
+                                    th:text="${@messages.t('I am interested')}">I am interested</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="alert alert-success mt-16" th:if="${detail.interested()}">
+                    <span th:text="${@messages.t('Your interest has been recorded. Owner contact details are now available.')}">
+                        Your interest has been recorded. Owner contact details are now available.
+                    </span>
+                </div>
+            </div>
+
+            <div class="aside-block">
+                <h3 th:text="${@messages.t('Ratings')}">Ratings</h3>
+                <p class="sub" th:text="${@messages.t('Community scores are separate from sample scores.')}">
+                    Community scores are separate from sample scores.
+                </p>
+
+                <div class="rating-box mb-16">
+                    <span class="label" th:text="${@messages.t('Community ratings')}">Community ratings</span>
+                    <div th:if="${detail.ratings().hasCommunity()}">
+                        <div class="rating-score">
+                            <strong th:text="${@view.average(detail.ratings().communityListingAverage())}">4.8</strong>
+                            <span>/ 5</span>
+                        </div>
+                        <div class="stars" aria-hidden="true">★★★★★</div>
+                        <div class="rating-split">
+                            <span th:text="${@messages.t('Listing: %1$s/5 · Owner: %2$s/5 · %3$s ratings',
+                                @view.average(detail.ratings().communityListingAverage()),
+                                @view.average(detail.ratings().communityOwnerAverage()),
+                                detail.ratings().communityCount())}">
+                                Listing: 4.8/5 · Owner: 4.6/5 · 12 ratings
+                            </span>
+                        </div>
+                    </div>
+                    <p class="muted small mb-0" th:unless="${detail.ratings().hasCommunity()}"
+                       th:text="${@messages.t('No community ratings yet.')}">No community ratings yet.</p>
+                </div>
+
+                <div class="rating-box" th:if="${detail.ratings().hasDemo()}">
+                    <span class="label" th:text="${@messages.t('Illustrative sample scores')}">Illustrative sample scores</span>
+                    <div class="rating-split">
+                        <span class="demo" th:text="${@messages.t('Demo ratings: %1$s/5 listing · %2$s/5 owner (sample)',
+                            @view.average(detail.ratings().demoListingAverage()),
+                            @view.average(detail.ratings().demoOwnerAverage()))}">
+                            Demo ratings: 4.7/5 listing · 4.5/5 owner (sample)
+                        </span>
+                        <span class="muted" th:text="|${detail.ratings().demoCount()} ${@messages.t('sample ratings')}|">
+                            3 sample ratings
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="aside-block" th:if="${currentUser != null and !detail.owner()}">
+                <h3 th:text="${detail.viewerListingScore() == null ? @messages.t('Rate this listing') : @messages.t('Your ratings')}">
+                    Rate this listing
+                </h3>
+                <p class="sub" th:text="${@messages.t('Rate the room and the owner from 1 to 5 stars. You can update your scores later.')}">
+                    Rate the room and the owner from 1 to 5 stars. You can update your scores later.
+                </p>
+                <form method="post" th:action="@{/listings/{id}/ratings(id=${listing.id})}">
+                    <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="field">
+                            <label for="listingScore" th:text="${@messages.t('Listing')}">Listing</label>
+                            <select class="select" id="listingScore" name="listingScore" required>
+                                <option th:each="score : ${#numbers.sequence(5, 1)}"
+                                        th:value="${score}" th:text="${score + ' ★'}"
+                                        th:selected="${detail.viewerListingScore() == score}">5 ★</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="ownerScore" th:text="${@messages.t('Owner')}">Owner</label>
+                            <select class="select" id="ownerScore" name="ownerScore" required>
+                                <option th:each="score : ${#numbers.sequence(5, 1)}"
+                                        th:value="${score}" th:text="${score + ' ★'}"
+                                        th:selected="${detail.viewerOwnerScore() == score}">5 ★</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-soft btn-block mt-16" type="submit"
+                            th:text="${detail.viewerListingScore() == null ? @messages.t('Save ratings') : @messages.t('Update ratings')}">
+                        Save ratings
+                    </button>
+                </form>
+            </div>
+
+            <div class="aside-block" th:if="${currentUser == null}">
+                <h3 th:text="${@messages.t('Want to rate this room?')}">Want to rate this room?</h3>
+                <p class="sub" th:text="${@messages.t('Create an account to rate listings and contact owners.')}">
+                    Create an account to rate listings and contact owners.
+                </p>
+                <div class="flex flex-wrap gap-8">
+                    <a class="btn btn-primary btn-sm" th:href="@{/register}" th:text="${@messages.t('Create an account')}">Create an account</a>
+                    <a class="btn btn-ghost btn-sm" th:href="@{/login}" th:text="${@messages.t('Log in')}">Log in</a>
+                </div>
+            </div>
+
+            <div class="aside-block" th:if="${currentUser != null and currentUser.admin() and !detail.owner()}">
+                <h3 th:text="${@messages.t('Administrator view')}">Administrator view</h3>
+                <p class="sub" th:text="${@messages.t('Contact details are visible to administrators for moderation.')}">
+                    Contact details are visible to administrators for moderation.
+                </p>
+            </div>
+        </aside>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

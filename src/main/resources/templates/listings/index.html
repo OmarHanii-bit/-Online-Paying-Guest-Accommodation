@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:attr="lang=${currentLanguage.dbValue()},dir=${dir},data-theme=${theme ?: 'dark'}">
+<head th:replace="~{fragments/layout :: head('Find a room')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="main" class="shell">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-head">
+        <div>
+            <span class="eyebrow" th:text="${@messages.t('Find a room')}">Find a room</span>
+            <h1 th:text="${@messages.t('Accommodation')}">Accommodation</h1>
+            <p th:text="${@messages.t('Available rooms from active owners. Filter by area, room type and monthly price.')}">
+                Available rooms from active owners. Filter by area, room type and monthly price.
+            </p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-primary" th:if="${currentUser != null}" th:href="@{/listings/new}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                </svg>
+                <span th:text="${@messages.t('Post accommodation')}">Post accommodation</span>
+            </a>
+            <a class="btn btn-ghost" th:if="${currentUser == null}" th:href="@{/login}"
+               th:text="${@messages.t('Log in')}">Log in</a>
+        </div>
+    </div>
+
+    <form id="filterForm" method="get" th:action="@{/listings}" th:object="${filters}"
+          class="filter-panel" role="search">
+        <div class="field">
+            <label for="filterArea" th:text="${@messages.t('Area')}">Area</label>
+            <input class="input" id="filterArea" type="search" th:field="*{area}"
+                   th:placeholder="${@messages.t('Maadi, Zamalek, Nasr City…')}">
+        </div>
+        <div class="field">
+            <label for="filterRoomType" th:text="${@messages.t('Room type')}">Room type</label>
+            <select class="select" id="filterRoomType" th:field="*{roomType}">
+                <option value="" th:text="${@messages.t('Any')}">Any</option>
+                <option value="private" th:text="${@messages.t('Private')}">Private</option>
+                <option value="shared" th:text="${@messages.t('Shared')}">Shared</option>
+                <option value="studio" th:text="${@messages.t('Studio')}">Studio</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="filterCurrency" th:text="${@messages.t('Currency')}">Currency</label>
+            <select class="select" id="filterCurrency" th:field="*{currency}">
+                <option value="" th:text="${@messages.t('Any')}">Any</option>
+                <option value="EGP">EGP</option>
+                <option value="EUR">EUR</option>
+                <option value="USD">USD</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="filterMinPrice" th:text="${@messages.t('Minimum price')}">Minimum price</label>
+            <input class="input" id="filterMinPrice" type="number" min="0" step="0.01" th:field="*{minPrice}"
+                   placeholder="0">
+        </div>
+        <div class="field">
+            <label for="filterMaxPrice" th:text="${@messages.t('Maximum price')}">Maximum price</label>
+            <input class="input" id="filterMaxPrice" type="number" min="0" step="0.01" th:field="*{maxPrice}"
+                   placeholder="10000">
+        </div>
+        <div class="filter-actions">
+            <button class="btn btn-primary" type="submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/>
+                </svg>
+                <span th:text="${@messages.t('Search')}">Search</span>
+            </button>
+            <a class="btn btn-ghost" th:href="@{/listings}" th:text="${@messages.t('Reset')}">Reset</a>
+        </div>
+    </form>
+
+    <div class="flash-stack" th:if="${!filterErrors.isEmpty()}" th:each="message : ${filterErrors}">
+        <div class="alert alert-warning" role="status">
+            <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 4 21 20H3L12 4Z" stroke-linejoin="round"/>
+                <path d="M12 9v5M12 17v.5" stroke-linecap="round"/>
+            </svg>
+            <span th:text="${message}">Choose a currency to filter by price.</span>
+        </div>
+    </div>
+
+    <div class="result-bar mt-24">
+        <div>
+            <span th:text="${page.totalElements}">0</span>
+            <span th:text="${@messages.t('listings found')}">listings found</span>
+            <span class="muted" th:if="${filters.hasFilters()}">
+                · <span th:text="${@messages.t('Filters applied')}">Filters applied</span>
+            </span>
+        </div>
+        <label class="sort-form">
+            <span th:text="${@messages.t('Sort by')}">Sort by</span>
+            <select class="select" name="sort" form="filterForm" data-auto-submit>
+                <option value="newest" th:selected="${filters.sort == 'newest'}"
+                        th:text="${@messages.t('Newest first')}">Newest first</option>
+                <option value="price-asc" th:selected="${filters.sort == 'price-asc'}"
+                        th:text="${@messages.t('Price: low to high')}">Price: low to high</option>
+                <option value="price-desc" th:selected="${filters.sort == 'price-desc'}"
+                        th:text="${@messages.t('Price: high to low')}">Price: high to low</option>
+                <option value="area" th:selected="${filters.sort == 'area'}"
+                        th:text="${@messages.t('Area A–Z')}">Area A–Z</option>
+            </select>
+        </label>
+    </div>
+
+    <div class="card-grid" th:if="${!page.isEmpty()}">
+        <th:block th:each="card : ${page.content}">
+            <article th:replace="~{fragments/cards :: card(${card})}"></article>
+        </th:block>
+    </div>
+
+    <div class="empty" th:if="${page.isEmpty()}">
+        <span class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/>
+            </svg>
+        </span>
+        <h3 th:text="${@messages.t('No rooms match those filters')}">No rooms match those filters</h3>
+        <p th:text="${@messages.t('Try a wider area, a different room type, or clear the price range.')}">
+            Try a wider area, a different room type, or clear the price range.
+        </p>
+        <a class="btn btn-primary mt-8" th:href="@{/listings}"
+           th:text="${@messages.t('Clear filters')}">Clear filters</a>
+    </div>
+
+    <nav class="pager" th:if="${page.totalPages > 1}" th:aria-label="${#messages.msg('Pagination')}">
+        <a th:classappend="${page.first} ? 'disabled'" th:if="${!page.first}"
+           th:href="@{/listings(area=${filters.area},roomType=${filters.roomType},currency=${filters.currency},minPrice=${filters.minPrice},maxPrice=${filters.maxPrice},sort=${filters.sort},page=${page.number - 1})}">
+            <span th:text="${@messages.t('Previous')}">Previous</span>
+        </a>
+        <th:block th:each="index : ${#numbers.sequence(0, page.totalPages - 1)}">
+            <span class="current" th:if="${index == page.number}" th:text="${index + 1}">1</span>
+            <a th:unless="${index == page.number}"
+               th:href="@{/listings(area=${filters.area},roomType=${filters.roomType},currency=${filters.currency},minPrice=${filters.minPrice},maxPrice=${filters.maxPrice},sort=${filters.sort},page=${index})}"
+               th:text="${index + 1}">2</a>
+        </th:block>
+        <a th:if="${page.hasNext}"
+           th:href="@{/listings(area=${filters.area},roomType=${filters.roomType},currency=${filters.currency},minPrice=${filters.minPrice},maxPrice=${filters.maxPrice},sort=${filters.sort},page=${page.number + 1})}">
+            <span th:text="${@messages.t('Next')}">Next</span>
+        </a>
+    </nav>
+
+    <section class="panel panel-pad mt-24" th:if="${currentUser != null}">
+        <div class="flex-between flex-wrap gap-12">
+            <div>
+                <h3 class="mb-8" th:text="${@messages.t('Save this search')}">Save this search</h3>
+                <p class="muted small mb-0" th:text="${@messages.t('Saved searches appear in settings and can be reopened in one click.')}">
+                    Saved searches appear in settings and can be reopened in one click.
+                </p>
+            </div>
+            <form method="post" th:action="@{/listings/searches}" class="flex flex-wrap gap-8" style="align-items:center;">
+                <input type="hidden" name="area" th:value="${filters.area}">
+                <input type="hidden" name="roomType" th:value="${filters.roomType}">
+                <input type="hidden" name="currency" th:value="${filters.currency}">
+                <input type="hidden" name="minPrice" th:value="${filters.minPrice}">
+                <input type="hidden" name="maxPrice" th:value="${filters.maxPrice}">
+                <label class="sr-only" for="searchLabel" th:text="${@messages.t('Search name')}">Search name</label>
+                <input class="input" id="searchLabel" name="label" type="text" maxlength="80" required
+                       th:placeholder="${@messages.t('e.g. Maadi private rooms')}">
+                <button class="btn btn-soft" type="submit" th:text="${@messages.t('Save search')}">Save search</button>
+            </form>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

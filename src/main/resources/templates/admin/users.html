@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:attr="lang=${currentLanguage.dbValue()},dir=${dir},data-theme=${theme ?: 'dark'}">
+<head th:replace="~{fragments/layout :: head('Manage users')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main id="main" class="shell">
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    <div class="page-head">
+        <div>
+            <span class="eyebrow" th:text="${@messages.t('Administration')}">Administration</span>
+            <h1 th:text="${@messages.t('Manage users')}">Manage users</h1>
+            <p th:text="${@messages.t('Block an account to end its sessions and hide its listings. Deleting removes the user and every related row.')}">
+                Block an account to end its sessions and hide its listings. Deleting removes the user and every related row.
+            </p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-ghost btn-sm" th:href="@{/admin}" th:text="${@messages.t('Overview')}">Overview</a>
+            <a class="btn btn-ghost btn-sm" th:href="@{/admin/listings}" th:text="${@messages.t('Review listings')}">Review listings</a>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+            <tr>
+                <th th:text="${@messages.t('Name')}">Name</th>
+                <th th:text="${@messages.t('Contact')}">Contact</th>
+                <th th:text="${@messages.t('Role')}">Role</th>
+                <th th:text="${@messages.t('Status')}">Status</th>
+                <th th:text="${@messages.t('Joined')}">Joined</th>
+                <th th:text="${@messages.t('Actions')}">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${users}">
+                <td>
+                    <span class="avatar" style="display:inline-grid; margin-inline-end:8px;"
+                          th:text="${@view.initials(user.name)}">NH</span>
+                    <strong th:text="${user.name}">Nour Hassan</strong>
+                    <div class="muted small" th:if="${user.id == currentUser.id()}"
+                         th:text="${@messages.t('This is your account')}">This is your account</div>
+                </td>
+                <td>
+                    <a th:href="|mailto:${user.email}|" th:text="${user.email}">owner@example.test</a>
+                    <div class="muted small" th:text="${user.phone}">+20 100 000 0000</div>
+                </td>
+                <td>
+                    <span class="pill" th:classappend="${user.admin} ? 'pill-accent'"
+                          th:text="${user.admin ? @messages.t('Administrator') : @messages.t('User')}">User</span>
+                </td>
+                <td>
+                    <span class="pill" th:classappend="${user.status.name() == 'ACTIVE' ? 'pill-success' : 'pill-danger'}"
+                          th:text="${user.status.name() == 'ACTIVE' ? @messages.t('Active') : @messages.t('Blocked')}">Active</span>
+                </td>
+                <td class="muted" th:text="${@view.date(user.createdAt)}">1 Jan 2026</td>
+                <td>
+                    <div class="actions" th:if="${user.id != currentUser.id()}">
+                        <form method="post" th:action="@{/admin/users/{id}/moderate(id=${user.id})}"
+                              th:if="${user.status.name() == 'ACTIVE'}">
+                            <input type="hidden" name="operation" value="block">
+                            <button class="btn btn-ghost btn-sm" type="submit" th:text="${@messages.t('Block')}">Block</button>
+                        </form>
+                        <form method="post" th:action="@{/admin/users/{id}/moderate(id=${user.id})}"
+                              th:if="${user.status.name() == 'BLOCKED'}">
+                            <input type="hidden" name="operation" value="unblock">
+                            <button class="btn btn-ghost btn-sm" type="submit" th:text="${@messages.t('Unblock')}">Unblock</button>
+                        </form>
+                        <form method="post" th:action="@{/admin/users/{id}/moderate(id=${user.id})}"
+                              th:attr="data-confirm=${#messages.msg('Delete this user and their listings/interests permanently?')}">
+                            <input type="hidden" name="operation" value="delete">
+                            <button class="btn btn-danger btn-sm" type="submit" th:text="${@messages.t('Delete')}">Delete</button>
+                        </form>
+                    </div>
+                    <span class="muted small" th:if="${user.id == currentUser.id()}"
+                          th:text="${@messages.t('Use another administrator account')}">Use another administrator account</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/app.js}" defer></script>
+</body>
+</html>

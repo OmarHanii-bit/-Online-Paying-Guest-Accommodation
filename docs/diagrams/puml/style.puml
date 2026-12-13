@@ -1,0 +1,51 @@
+' Shared PlantUML style for Phase 2 IEEE SRS (crisp 200 DPI, zero clipping)
+skinparam dpi 200
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #1E293B
+skinparam ArrowFontSize 12
+skinparam NoteBackgroundColor #FFFBEB
+skinparam NoteBorderColor #D97706
+skinparam NoteFontColor #78350F
+skinparam NoteFontSize 11
+skinparam maxMessageSize 170
+skinparam wrapWidth 220
+
+skinparam Activity {
+  BackgroundColor #EEF2FF
+  BorderColor #4F46E5
+  FontColor #1E1B4B
+  FontSize 12
+}
+skinparam ActivityDiamond {
+  BackgroundColor #FEF3C7
+  BorderColor #B45309
+  FontColor #78350F
+  FontSize 11
+}
+skinparam ActivityStartColor #16A34A
+skinparam ActivityEndColor #DC2626
+skinparam SwimlaneBorderColor #64748B
+skinparam SwimlaneTitleBackgroundColor #F1F5F9
+skinparam SwimlaneTitleFontColor #0F172A
+skinparam SwimlaneTitleFontStyle bold
+
+skinparam Sequence {
+  ArrowColor #334155
+  LifeLineBorderColor #94A3B8
+  ParticipantBorderColor #4F46E5
+  ParticipantBackgroundColor #EEF2FF
+  ParticipantFontColor #1E1B4B
+  ParticipantFontSize 12
+  ActorBorderColor #1E293B
+  ActorBackgroundColor #FFFFFF
+  ActorFontColor #0F172A
+  ActorFontSize 12
+  GroupBorderColor #D97706
+  GroupBackgroundColor #FFFBEB
+  GroupFontColor #78350F
+  GroupFontSize 11
+}
