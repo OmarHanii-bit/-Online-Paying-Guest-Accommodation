@@ -144,7 +144,7 @@ Composite index `idx_listings_search(status, area, room_type, currency, price)` 
 | HTTP flows | MockMvc | `WebFlowTest`, `ListingPhotoUploadTest` |
 | Manual smoke | Browser + scripts | 69 checks against clean MariaDB |
 
-**Result:** 30 automated tests, 0 failures; 69 HTTP smoke checks, 0 failures.
+**Result:** 33 automated tests, 0 failures; 69 HTTP smoke checks, 0 failures.
 
 ## 10. Bonus Deliverables
 

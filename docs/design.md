@@ -334,7 +334,7 @@ Docker Compose and platform-specific steps are in [`deployment.md`](deployment.m
 
 ## 16. Verification
 
-The design is exercised by 30 automated tests and a 69-check HTTP smoke suite against a clean MariaDB
+The design is exercised by 33 automated tests and a 69-check HTTP smoke suite against a clean MariaDB
 database. The route inventory, authorization matrix and state model above were checked against the
 implementation during the migration audit. See [`test-report.md`](test-report.md) for exact results and
 limitations.

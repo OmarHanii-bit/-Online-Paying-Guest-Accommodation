@@ -134,7 +134,7 @@ If Maven is available:
 mvn test
 ```
 
-Expected: **30 tests, 0 failures**, H2 in-memory database (does not touch local MySQL).
+Expected: **33 tests, 0 failures**, H2 in-memory database (does not touch local MySQL).
 
 ---
 

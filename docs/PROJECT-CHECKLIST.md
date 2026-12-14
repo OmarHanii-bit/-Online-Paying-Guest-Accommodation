@@ -97,7 +97,7 @@ The following ranking is qualitative and specific to this project's constraints 
 | Documentation (SRS, design, execution, changelog, explanation, team roles) | ✅ Ready | All in `docs/` |
 | Diagrams (Draw.io + PlantUML sources + PNG renders) | ✅ Ready | `docs/diagrams/` |
 | Frontend (all Thymeleaf templates, Bootstrap, Obsidian CSS) | ✅ Ready | `src/main/resources/templates/` |
-| Test evidence (30 tests + 69 smoke checks + screenshots + video) | ✅ Ready | `docs/evidence/` |
+| Test evidence (33 tests + 69 smoke checks + screenshots + video) | ✅ Ready | `docs/evidence/` |
 | Poster (60×100 cm, print-ready) | ✅ Ready | `POSTER.html` |
 | GitHub repository | ⏳ Pending push | `https://github.com/OmarHanii-bit/-Online-Paying-Guest-Accommodation` |
 | Jira workstation | ⏳ Pending import | `pg-accommodation.atlassian.net` |

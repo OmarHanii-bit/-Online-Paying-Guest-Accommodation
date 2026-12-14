@@ -298,7 +298,7 @@ Verification on 11 December 2026:
 
 | Activity | Result |
 | --- | --- |
-| `mvn clean test` | 30 tests, 0 failures, 0 errors, BUILD SUCCESS |
+| `mvn clean test` | 33 tests, 0 failures, 0 errors, BUILD SUCCESS |
 | HTTP smoke suite against a clean MariaDB database | 69 checks passed, 0 failures |
 | Clean database migration and demo seed | 3 users, 8 listings, 2 interests, 11 ratings |
 | Remote CI / public deployment | Not performed in this environment |

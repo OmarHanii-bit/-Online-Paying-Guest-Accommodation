@@ -69,7 +69,7 @@ verification activity.
 
 ## 5. Evidence locations
 
-- [`test-report.md`](test-report.md) — actual 30-test and 69-check results.
+- [`test-report.md`](test-report.md) - actual 33-test and 69-check results.
 - [`evidence/`](evidence/) — raw command output.
 - [`migration-report.md`](migration-report.md) — PHP removal and parity mapping.
 - [`SRS.md`](SRS.md) and [`design.md`](design.md) — requirement and architecture references.

@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-13T18:18:17.097Z",
+  "runAt": "2026-12-14T06:48:55.782Z",
   "baseUrl": "http://127.0.0.1:8080",
   "total": 13,
   "passed": 13,
@@ -9,7 +9,7 @@
       "module": "M3/M7",
       "title": "Home renders in Obsidian dark theme with available listings",
       "status": "PASS",
-      "ms": 1724,
+      "ms": 1737,
       "detail": "theme=dark, cards=6"
     },
     {
@@ -17,7 +17,7 @@
       "module": "M3",
       "title": "Search filters by area, room type, currency and price ceiling",
       "status": "PASS",
-      "ms": 782,
+      "ms": 719,
       "detail": "Maadi private EGP <= 10000 matched"
     },
     {
@@ -25,7 +25,7 @@
       "module": "M3",
       "title": "Price filter without currency shows validation warning",
       "status": "PASS",
-      "ms": 739,
+      "ms": 667,
       "detail": "warning rendered"
     },
     {
@@ -33,7 +33,7 @@
       "module": "M4/M9",
       "title": "Guest detail hides owner contact and exposes delegated Google/Apple map links (FR-16)",
       "status": "PASS",
-      "ms": 798,
+      "ms": 715,
       "detail": "2 delegated map links verified"
     },
     {
@@ -41,15 +41,15 @@
       "module": "M1",
       "title": "Register rejects mismatched password then creates active user",
       "status": "PASS",
-      "ms": 1895,
-      "detail": "registered e2e.1797185871247@test.local"
+      "ms": 1430,
+      "detail": "registered e2e.1797230914140@test.local"
     },
     {
       "id": "TC-06",
       "module": "M1",
       "title": "Log in, update profile, change password, and re-authenticate",
       "status": "PASS",
-      "ms": 5624,
+      "ms": 4126,
       "detail": "profile + password + re-login verified"
     },
     {
@@ -57,7 +57,7 @@
       "module": "M4",
       "title": "Express interest unlocks owner contact details idempotently",
       "status": "PASS",
-      "ms": 1114,
+      "ms": 1035,
       "detail": "owner contact revealed on listing #2"
     },
     {
@@ -65,7 +65,7 @@
       "module": "M5",
       "title": "Submit and update 1-5 star listing and owner ratings",
       "status": "PASS",
-      "ms": 310,
+      "ms": 256,
       "detail": "community rating saved"
     },
     {
@@ -73,7 +73,7 @@
       "module": "M9",
       "title": "Save named search, verify in Settings, switch language (Arabic RTL) and theme",
       "status": "PASS",
-      "ms": 3241,
+      "ms": 3020,
       "detail": "saved search + Arabic RTL + Light/Dark theme verified"
     },
     {
@@ -81,7 +81,7 @@
       "module": "M6",
       "title": "Non-admin accessing /admin receives styled 403 Forbidden",
       "status": "PASS",
-      "ms": 610,
+      "ms": 592,
       "detail": "HTTP 403 enforced"
     },
     {
@@ -89,23 +89,23 @@
       "module": "M2/M4/M9",
       "title": "Owner workspace, FR-17 Settings interest count, create/status/delete listing",
       "status": "PASS",
-      "ms": 4149,
-      "detail": "owner interestCount=3; created & deleted listing #9"
+      "ms": 3575,
+      "detail": "owner interestCount=3; created & deleted listing #10"
     },
     {
       "id": "TC-12",
       "module": "M6",
       "title": "Admin dashboard counts and user moderation (block/unblock/delete cleanup)",
       "status": "PASS",
-      "ms": 2857,
-      "detail": "blocked, unblocked, and cleaned up e2e.1797185871247@test.local"
+      "ms": 2167,
+      "detail": "blocked, unblocked, and cleaned up e2e.1797230914140@test.local"
     },
     {
       "id": "TC-13",
       "module": "M7",
       "title": "Responsive mobile viewport (390px) renders without horizontal overflow",
       "status": "PASS",
-      "ms": 684,
+      "ms": 633,
       "detail": "0px horizontal overflow at 390px"
     }
   ]

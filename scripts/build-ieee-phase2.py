@@ -341,7 +341,7 @@ class IeeeDoc:
         self.p(
             "Normal",
             f"<w:r>{drawing}</w:r>",
-            ppr='<w:keepNext /><w:spacing w:before="80" w:after="30" /><w:jc w:val="center" />',
+            ppr='<w:keepNext /><w:spacing w:before="80" w:after="30" w:line="240" w:lineRule="auto" /><w:jc w:val="center" />',
         )
         cap_rpr = '<w:rPr><w:i /><w:sz w:val="18" /><w:szCs w:val="18" /><w:color w:val="334155" /></w:rPr>'
         self.p(
@@ -744,7 +744,7 @@ def build_report() -> None:
             ],
             [
                 "**3. Observer**\n(Behavioral)",
-                "`ListingSubject` (`CopyOnWriteArrayList<ListingObserver>`) notifies `AuditLogObserver`, `InterestNotificationObserver`, and `ListingMetricsObserver` using immutable `ListingEvent(listingId, actorId, ownerId, EventType)`.",
+                "`ListingSubject` (backed by a `CopyOnWriteArrayList` of `ListingObserver` instances) notifies `AuditLogObserver`, `InterestNotificationObserver`, and `ListingMetricsObserver` using immutable `ListingEvent(listingId, actorId, ownerId, EventType)`.",
                 "**Why:** Decouples core database mutations (`create`, `update`, `changeStatus`, `deleteListing`, `addInterest`, `rate`) from secondary side effects (logging, counters, owner notifications). **Trade-off:** Synchronous notification keeps transactional ordering simple; slow external I/O later would use `@Async`.",
             ],
         ],

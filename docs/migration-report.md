@@ -118,7 +118,7 @@ not repair it, by design.
 
 | Check | Result |
 | --- | --- |
-| `mvn clean test` at repository root | 30 tests, 0 failures, 0 errors, BUILD SUCCESS |
+| `mvn clean test` at repository root | 33 tests, 0 failures, 0 errors, BUILD SUCCESS |
 | Clean MariaDB database + Flyway | Schema created successfully |
 | Demo seed | 3 users, 8 listings, 2 interests, 11 ratings |
 | HTTP smoke suite | 69 checks passed, 0 failures |

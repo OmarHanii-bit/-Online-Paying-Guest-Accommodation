@@ -3,9 +3,9 @@
 
 | Item | Value |
 | --- | --- |
-| Test date | 11 December 2026 |
-| Build | `mvn clean test`, then `mvn -DskipTests package` |
-| Automated result | **30 tests, 0 failures, 0 errors, 0 skipped** |
+| Test date | 14 December 2026 |
+| Build | `mvn package` after removing `target/` (tests executed during the build) |
+| Automated result | **33 tests, 0 failures, 0 errors, 0 skipped** |
 | HTTP smoke result | **69 checks passed, 0 failures** |
 | Database verification | Fresh MariaDB 10.4.32 database + Flyway + demo seed |
 | Overall local status | Pass |
@@ -38,19 +38,20 @@ $env:JAVA_HOME = "$env:TEMP\opga-tools\jdk21\jdk-21.0.13.1+2"
 Result:
 
 ```text
-Tests run: 30, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 33, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 
 | Test class | Tests | Time | Coverage |
 | --- | ---: | ---: | --- |
-| `com.opga.i18n.I18nTest` | 4 | 24.32 s | Catalogue loading, English `%1$s` formatting, translated `{0}` formatting, missing-key fallback |
-| `com.opga.service.ListingServiceTest` | 7 | 0.85 s | Search visibility, filters, price/currency rule, contact gate, interest idempotency, rating update, owner counts |
-| `com.opga.service.SavedSearchAndAdminServiceTest` | 6 | 0.15 s | Saved-search upsert/validation/ownership, admin block/unblock/self-guard, cascade delete, dashboard counts |
-| `com.opga.service.StorageServiceTest` | 5 | 0.06 s | Image storage/deletion, non-image rejection, photo-count limit, size/empty limits, path traversal |
-| `com.opga.web.ListingPhotoUploadTest` | 2 | 3.46 s | Multipart photo upload and detail serving; text file disguised as image rejected |
-| `com.opga.web.WebFlowTest` | 6 | 1.57 s | Public pages, registration validation, login/profile/interest/admin flow, 404, CSRF, language/RTL |
-| **Total** | **30** | | |
+| `com.opga.pattern.DesignPatternsTest` | 3 | 0.67 s | Singleton holder identity, delegation to the map/notification targets, observer fan-out |
+| `com.opga.i18n.I18nTest` | 4 | 11.71 s | Catalogue loading, English `%1$s` formatting, translated `{0}` formatting, missing-key fallback |
+| `com.opga.service.ListingServiceTest` | 7 | 0.50 s | Search visibility, filters, price/currency rule, contact gate, interest idempotency, rating update, owner counts |
+| `com.opga.service.SavedSearchAndAdminServiceTest` | 6 | 0.16 s | Saved-search upsert/validation/ownership, admin block/unblock/self-guard, cascade delete, dashboard counts |
+| `com.opga.service.StorageServiceTest` | 5 | 0.07 s | Image storage/deletion, non-image rejection, photo-count limit, size/empty limits, path traversal |
+| `com.opga.web.ListingPhotoUploadTest` | 2 | 4.73 s | Multipart photo upload and detail serving; text file disguised as image rejected |
+| `com.opga.web.WebFlowTest` | 6 | 3.25 s | Public pages, registration validation, login/profile/interest/admin flow, 404, CSRF, language/RTL |
+| **Total** | **33** | | |
 
 The suite uses `src/test/resources/application-test.properties`: an isolated H2 database, Flyway
 disabled, Hibernate `create-drop`, and a temporary upload directory. It does not read or modify the
@@ -124,6 +125,22 @@ FAILURES=0
 The complete transcript is in
 [`evidence/2026-12-11-http-smoke.txt`](evidence/2026-12-11-http-smoke.txt).
 
+### 3.2 Browser end-to-end checks (14 December 2026)
+
+The Playwright suite was rerun against the rebuilt application after the localisation completion.
+It drove real Chromium sessions through **13 scenarios** covering home rendering, search filters,
+currency validation, guest contact privacy, map links, registration, profile and password changes,
+interest disclosure, ratings, saved searches, Arabic RTL, light/dark themes, role-based 403,
+owner listing lifecycle, admin moderation and a 390 px responsive viewport.
+
+```text
+ALL 13 E2E CHECKS PASSED
+```
+
+Results: [`evidence/e2e-results.json`](evidence/e2e-results.json).
+Recorded walkthrough: [`evidence/demo-walkthrough.mp4`](evidence/demo-walkthrough.mp4)
+(H.264; the source recording is `demo-walkthrough.webm`).
+
 ## 4. Database and build verification
 
 | Check | Result |
@@ -138,9 +155,9 @@ The complete transcript is in
 
 Logs:
 
-- [`evidence/2026-12-11-mvn-test.txt`](evidence/2026-12-11-mvn-test.txt)
-- [`evidence/2026-12-11-mvn-package.txt`](evidence/2026-12-11-mvn-package.txt)
-- [`evidence/2026-12-11-app-startup.log`](evidence/2026-12-11-app-startup.log)
+- [`evidence/2026-12-14-mvn-package.txt`](evidence/2026-12-14-mvn-package.txt)
+- [`evidence/2026-12-14-app-startup.log`](evidence/2026-12-14-app-startup.log)
+- [`evidence/2026-12-11-http-smoke.txt`](evidence/2026-12-11-http-smoke.txt)
 
 ## 5. Defects found and resolved during verification
 
@@ -171,8 +188,8 @@ Logs:
 
 ## 7. Limitations and unperformed tests
 
-- No browser automation (Playwright/Selenium) was run. The smoke suite validates HTTP responses and
-  HTML content, not visual rendering, JavaScript behaviour or cross-browser layout.
+- Browser automation is limited to 13 Playwright scenarios in Chromium/Edge on this machine. It does
+  not cover Firefox, Safari, visual regression or assistive technology behaviour.
 - No load, stress or soak test was run. There is no measured throughput or latency figure.
 - No penetration test or dependency vulnerability scan was run.
 - No WCAG 2.1 AA audit or screen-reader test was run.

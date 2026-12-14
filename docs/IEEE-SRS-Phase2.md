@@ -260,7 +260,7 @@ Priority: **M** = must. All requirements are implemented.
 
 | Activity | Result |
 |----------|--------|
-| `mvn clean test` | 30 tests, 0 failures, 0 errors |
+| `mvn clean test` | 33 tests, 0 failures, 0 errors |
 | HTTP smoke suite | 69 checks passed, 0 failures |
 | Clean DB migration + demo seed | 3 users, 8 listings, 2 interests, 11 ratings |
 | Diagrams rendered | 21 PNG diagrams, zero clipping |

@@ -167,7 +167,7 @@ docs/             SRS, design, migration, testing, deployment and diagrams
 
 ## Status
 
-Implementation and local verification are complete: **30 automated tests** and **69 HTTP smoke
+Implementation and local verification are complete: **33 automated tests** and **69 HTTP smoke
 checks** passed on 2026-12-11. No public deployment or remote Jira/GitHub update has been performed;
 
 ## Phase 2 Documentation
@@ -180,7 +180,7 @@ checks** passed on 2026-12-11. No public deployment or remote Jira/GitHub update
 | Team roles | [`docs/TEAM-ROLES.md`](docs/TEAM-ROLES.md) |
 | Project checklist & scale ranking | [`docs/PROJECT-CHECKLIST.md`](docs/PROJECT-CHECKLIST.md) |
 | Diagram album | [`docs/diagrams/README.md`](docs/diagrams/README.md) |
-| Print-ready poster (60×100 cm) | [`POSTER.html`](POSTER.html) |
+| Print-ready poster (60×100 cm) | [`POSTER.html`](POSTER.html) · [`PDF`](docs/poster/OPGA-Phase2-Poster-60x100.pdf) · [`PNG`](docs/poster/OPGA-Phase2-Poster-60x100.png) |
 
 ## Evaluation Sheet Readiness (Phase 2)
 

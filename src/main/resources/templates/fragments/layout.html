@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Online Paying Guest Accommodation — find and list longer-term rooms for students and workers.">
-    <title th:text="${title + ' · ' + (appName ?: 'PG Accommodation')}">OPGA</title>
+    <title th:text="${@messages.t(title) + ' · ' + (appName ?: 'PG Accommodation')}">OPGA</title>
     <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
