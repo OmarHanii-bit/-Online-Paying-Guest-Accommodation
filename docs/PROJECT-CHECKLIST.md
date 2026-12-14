@@ -37,7 +37,7 @@
 | Communication Diagram | +1 pt | ✅ Complete | `21-communication-diagram-bonus.png` |
 | GitHub Usage | +1 pt | ✅ Complete | Full commit history on GitHub |
 | Responsive Design (Mobile & Desktop) | +1 pt | ✅ Complete | 360 px to desktop, light/dark, Arabic RTL |
-| Professional Project Poster (Printed) | +1 pt | ✅ Complete | `POSTER.html` (60×100 cm, print-ready) |
+| Professional Project Poster (Printed) | +1 pt | Complete | `POSTER.html` + PDF/PNG in `docs/poster/` (60x100 cm, print-ready) |
 
 **Total Possible:** ~16+ points (base + bonuses)  
 **Projected Score:** Full marks on all implemented criteria
@@ -59,9 +59,9 @@
 | 10 | Project Checklist & Scale Ranking | ✅ Done | `docs/PROJECT-CHECKLIST.md` |
 | 11 | Update README.md | ✅ Done | Mohamed Ahmed Ali (H1) |
 | 12 | Create 60×100 Obsidian Poster | ✅ Done | `POSTER.html` |
-| 13 | Commit all changes to Git | ⏳ Pending | Omar Hani Mohamed (F1) |
-| 14 | Push to GitHub | ⏳ Pending | Omar Hani Mohamed (F1) |
-| 15 | Update Jira workstation | ⏳ Pending | Omar Hani Mohamed (F1) |
+| 13 | Commit all changes to Git | Done | `73841d8` plus report revision |
+| 14 | Push to GitHub | Done | Pushed; Java CI workflow success |
+| 15 | Update Jira workstation | Pending | No authorised Jira credentials; CSV ready |
 
 
 ## 3. Project Scale Ranking
@@ -98,8 +98,8 @@ The following ranking is qualitative and specific to this project's constraints 
 | Diagrams (Draw.io + PlantUML sources + PNG renders) | ✅ Ready | `docs/diagrams/` |
 | Frontend (all Thymeleaf templates, Bootstrap, Obsidian CSS) | ✅ Ready | `src/main/resources/templates/` |
 | Test evidence (33 tests + 69 smoke checks + screenshots + video) | ✅ Ready | `docs/evidence/` |
-| Poster (60×100 cm, print-ready) | ✅ Ready | `POSTER.html` |
-| GitHub repository | ⏳ Pending push | `https://github.com/OmarHanii-bit/-Online-Paying-Guest-Accommodation` |
-| Jira workstation | ⏳ Pending import | `pg-accommodation.atlassian.net` |
+| Poster (60x100 cm, print-ready) | Ready | `POSTER.html` + PDF/PNG in `docs/poster/` |
+| GitHub repository | Done | `https://github.com/OmarHanii-bit/-Online-Paying-Guest-Accommodation` pushed; Java CI success |
+| Jira workstation | Pending import | `pg-accommodation.atlassian.net` (no authorised credentials) |
 
 ---

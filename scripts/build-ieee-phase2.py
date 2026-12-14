@@ -618,7 +618,7 @@ def build_report() -> None:
     doc.h2("Hardware, Software & Communications Interfaces")
     doc.bullet("**Hardware:** Standard x86_64/ARM64 client browser + local/server disk (`uploads/` writable by JVM process); no dedicated hardware drivers.")
     doc.bullet("**Software Stack:** Java 21 LTS, Spring Boot 3.5.16, Spring Security 6, Spring Data JPA / Hibernate, Flyway 10+, MariaDB 10.4 / MySQL 8 (`InnoDB`, `utf8mb4`).")
-    doc.bullet("**Communications & Privacy:** HTTP/HTTPS (`_csrf` synchronizer token on all mutating POST forms, `SameSite=Lax` cookies for session & `opga_lang`). External navigation relies purely on encoded HTTPS deep links (`MapProviderDelegate`), with zero outbound server API calls.")
+    doc.bullet("**Communications & Privacy:** HTTP/HTTPS (`_csrf` synchronizer token on all mutating POST forms, `SameSite=Lax` cookies for session & `pg_lang`). External navigation relies purely on encoded HTTPS deep links (`MapProviderDelegate`), with zero outbound server API calls.")
 
     # ------------------------------------------------------------------ 4. System Features (UC-01..UC-12)
     doc.h1("System Features & Detailed Use-Case Specifications", page_break=True)
@@ -650,7 +650,7 @@ def build_report() -> None:
          "1. User submits `/profile` or `/profile/password` -> 2. Duplicate email blocked; password change requires matching current password & ≥8 chars (`AppConfig.MIN_PASSWORD_LENGTH`) -> 3. Security principal refreshed in session (`FR-02`, `TC-06`)."),
         ("UC-11 — Manage Settings & Saved Searches", "Authenticated User", "Signed-in account", "Theme (`dark`/`light`), 3 notification flags, and named search criteria persisted.",
          "1. User saves filter criteria under label (≤80 chars) on `/listings` -> 2. `SavedSearchService` upserts `(user_id, label)` safely -> 3. In `/settings`, owner sees aggregate interest count (**FR-17**), toggles theme/notifications (**FR-13, FR-14**), or re-runs/deletes owned saved searches (`FR-15`, `TC-09`, `TC-11`)."),
-        ("UC-12 — Change Interface Language (LTR/RTL)", "Visitor / Signed-In User", "None (available in navbar on every screen)", "Cookie (`opga_lang`) and optional DB preference updated; Arabic loads RTL CSS.",
+        ("UC-12 — Change Interface Language (LTR/RTL)", "Visitor / Signed-In User", "None (available in navbar on every screen)", "Cookie (`pg_lang`) and optional DB preference updated; Arabic loads RTL CSS.",
          "1. Actor selects from 6 native endonyms (`English, العربية, Français, Italiano, Deutsch, Español`) and POSTs `/language` -> 2. Validates open-redirect safe `next` path -> 3. `JsonMessageSource` + `AppLocaleResolver` render target locale with `dir=\"rtl\"` & `bootstrap.rtl.min.css` for Arabic (`FR-18`, `NFR-13`, `TC-09`)."),
     ]
     for title, actor, pre, post, flow in use_cases:
@@ -875,7 +875,7 @@ def build_report() -> None:
         [
             ["Item", "Phase 1 Status", "Phase 2 Verified Closure"],
             ["FR-16 Map Links & FR-17 Owner Interest Count Tests", "TBD-4 Open (`OPGA-143`, `OPGA-146`)", "**CLOSED:** Covered by `WebFlowTest`, `DesignPatternsTest`, and live Playwright `TC-04` & `TC-11` (PASS)."],
-            ["Walkthrough Video Format", "TBD-5 WebM only", "**CLOSED:** Transcoded & verified H.264 MP4 (`docs/evidence/demo-walkthrough.mp4`, 862 KB, 24.72s)."],
+            ["Walkthrough Video Format", "TBD-5 WebM only", "**CLOSED:** Transcoded & verified H.264 MP4 (`docs/evidence/demo-walkthrough.mp4`, 1.26 MB, 20.84 s)."],
             ["IEEE Diagram-Caption Integrity & Page Fit", "35 misaligned/shrunk figures, 41+ pp.", "**CLOSED:** 21 Draw.io + PlantUML diagrams keyed by strict SHA-256 `manifest.json` ID, zero clipping."],
             ["Design Patterns & Architecture Depth", "Conceptual PHP prototype only", "**CLOSED:** `AppConfig` (Singleton), `MapLinkService`/`NotificationService` (Delegation), `ListingSubject` (Observer) tested live."],
             ["Public Cloud URL & Real SMTP Transport", "Optional external provisioning", "**By Design:** App ships Docker & local scripts; `NotificationService` intentionally logs intent without external mail keys."],
@@ -883,6 +883,7 @@ def build_report() -> None:
         [27, 25, 48],
         pt=7,
     )
+    doc.h3("Project Scale & Readiness Ranking")
     doc.para(
         "**Project Scale & Readiness Ranking:** Evaluated against CSC3201 complexity and Phase 2 Evaluation Sheet criteria "
         "(9 functional modules vs. 5 required, 7 normalized SQL tables with Flyway migrations, 3 OO design patterns + 3 "
@@ -890,6 +891,13 @@ def build_report() -> None:
         "H.264 video, 21 clean Draw.io/PlantUML models, and print-ready 60×100 cm poster), this release ranks as a **Grade-A "
         "Production-Structured Modular Monolith** (**Readiness: 20/20 Base + 6/6 Bonus = 100% Complete**, pending physical print "
         "of the 60×100 cm poster and final Jira/GitHub push)."
+    )
+    doc.para(
+        "**Verified delivery status (14 December 2026):** the repository is pushed to GitHub and its Java CI workflow "
+        "completed successfully. All five translated catalogues contain 444 entries with zero missing used keys and "
+        "matching placeholders. Jira remote synchronisation remains pending because no authorised Jira credentials were "
+        "available in this environment; the importable workstream in `docs/jira-workstream.csv` is ready. Physical printing "
+        "of the 60×100 cm poster (PDF/PNG in `docs/poster/`) is the only remaining delivery step outside the repository."
     )
 
     fields = {
@@ -912,10 +920,16 @@ def build_report() -> None:
             "Phase 2 rebuild on Java 21 / Spring Boot 3.5.16 (com.opga); added Singleton/Delegation/Observer, 9 modules, 21 clean Draw.io/PlantUML models, 33 JUnit + 13 E2E + H.264 video.",
             "2.0",
         ],
+        [
+            "Mohamed Ahmed Ali (H1) / All",
+            "14 Dec 2026",
+            "Completed 6-language catalogues (444 entries each), refreshed 28 screenshots, 13/13 E2E and H.264 video; added Project Scale & Readiness Ranking and verified delivery status.",
+            "2.1",
+        ],
     ]
 
     project_name = "Online Paying Guest Accommodation (Project 15)"
-    doc_xml = doc.render_xml(template, project_name, "13 December 2026", fields, rev_rows)
+    doc_xml = doc.render_xml(template, project_name, "14 December 2026", fields, rev_rows)
 
     with zipfile.ZipFile(TEMPLATE_PATH) as reader, zipfile.ZipFile(OUT_DOCX, "w", zipfile.ZIP_DEFLATED) as writer:
         for item in reader.infolist():

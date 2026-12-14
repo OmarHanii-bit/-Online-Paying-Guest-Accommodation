@@ -167,8 +167,11 @@ docs/             SRS, design, migration, testing, deployment and diagrams
 
 ## Status
 
-Implementation and local verification are complete: **33 automated tests** and **69 HTTP smoke
-checks** passed on 2026-12-11. No public deployment or remote Jira/GitHub update has been performed;
+Implementation and local verification are complete: **33 automated tests**, **69 HTTP smoke
+checks** (2026-12-11) and **13/13 Playwright E2E checks** (2026-12-14) passed. The repository is
+pushed to GitHub and its Java CI workflow completed successfully. Jira remote synchronisation and
+public deployment have not been performed because no authorised credentials or hosting account
+were available.
 
 ## Phase 2 Documentation
 

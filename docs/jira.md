@@ -2,9 +2,10 @@
 
 | Item | Value |
 | --- | --- |
-| Date | 11 December 2026 |
+| Date | 14 December 2026 |
 | Remote Jira site | Not connected, not inspected, not modified |
-| Remote GitHub/Jira updates | None performed |
+| Remote GitHub updates | Repository pushed; Java CI workflow completed successfully |
+| Remote Jira updates | None performed |
 | Local artifact | [`jira-workstream.csv`](jira-workstream.csv) |
 | Proposed issues | 10 epics + 30 stories/tasks = 40 |
 
